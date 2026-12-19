@@ -1,4 +1,4 @@
-import { VALID_HOSTNAME_REGEX } from "@company/server";
+import { VALID_HOSTNAME_REGEX } from "@intranet/server";
 import { describe, expect, it } from "vitest";
 
 describe("VALID_HOSTNAME_REGEX", () => {
@@ -10,12 +10,12 @@ describe("VALID_HOSTNAME_REGEX", () => {
 		"xn--80ak6aa92e.com",
 		"123.example.com",
 		"example",
-		"notploy-server",
+		"intranet-server",
 		"localhost",
 		"app.localhost",
 		"api.lan",
 		"app.local",
-		"gitlab.notploy.local",
+		"gitlab.intranet.local",
 		"server-01.lan",
 		"service.internal.example",
 		"app.home.arpa",

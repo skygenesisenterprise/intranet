@@ -1,4 +1,4 @@
-import type { TrafficStatusClass } from "@company/server/db/schema/traffic";
+import type { TrafficStatusClass } from "@intranet/server/db/schema/traffic";
 import {
 	bucketStartFor,
 	DEFAULT_BUCKET_SECONDS,

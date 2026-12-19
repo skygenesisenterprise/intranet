@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Select, Text, Badge } from "@company/kumo";
+import { Select, Text, Badge } from "@intranet/kumo";
 
 /** Basic Select with visible label - the recommended pattern. */
 export function SelectBasicDemo() {

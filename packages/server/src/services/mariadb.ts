@@ -1,17 +1,17 @@
-import { db } from "@company/server/db";
+import { db } from "@intranet/server/db";
 import {
 	type apiCreateMariaDB,
 	backups,
 	buildAppName,
 	mariadb,
-} from "@company/server/db/schema";
-import { generatePassword } from "@company/server/templates";
-import { buildMariadb } from "@company/server/utils/databases/mariadb";
+} from "@intranet/server/db/schema";
+import { generatePassword } from "@intranet/server/templates";
+import { buildMariadb } from "@intranet/server/utils/databases/mariadb";
 import {
 	pullImage,
 	waitForSwarmServiceConvergence,
-} from "@company/server/utils/docker/utils";
-import { execAsyncRemote } from "@company/server/utils/process/execAsync";
+} from "@intranet/server/utils/docker/utils";
+import { execAsyncRemote } from "@intranet/server/utils/process/execAsync";
 import { TRPCError } from "@trpc/server";
 import { eq, getTableColumns } from "drizzle-orm";
 import { quote } from "shell-quote";

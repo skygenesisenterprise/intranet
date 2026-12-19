@@ -1,8 +1,8 @@
-import type { ComposeSpecification } from "@company/server";
+import type { ComposeSpecification } from "@intranet/server";
 import {
 	addSuffixToServiceNetworks,
 	generateRandomHash,
-} from "@company/server";
+} from "@intranet/server";
 import { expect, test } from "vitest";
 import { parse } from "yaml";
 
@@ -192,10 +192,10 @@ services:
   web:
     image: nginx:latest
     networks:
-      - notploy-network
+      - intranet-network
 `;
 
-test("It shouldn't add suffix to notploy-network in services", () => {
+test("It shouldn't add suffix to intranet-network in services", () => {
 	const composeData = parse(composeFile7) as ComposeSpecification;
 
 	const suffix = generateRandomHash();
@@ -207,7 +207,7 @@ test("It shouldn't add suffix to notploy-network in services", () => {
 	const service = networks.web;
 
 	expect(service).toBeDefined();
-	expect(service?.networks).toContain("notploy-network");
+	expect(service?.networks).toContain("intranet-network");
 });
 
 const composeFile8 = `
@@ -219,7 +219,7 @@ services:
     networks:
       - frontend
       - backend
-      - notploy-network
+      - intranet-network
 
 
   api:
@@ -228,23 +228,23 @@ services:
       frontend:
         aliases:
           - api
-      notploy-network:
+      intranet-network:
         aliases:
           - api
   redis:
     image: redis:alpine
     networks:
-      notploy-network:
+      intranet-network:
   db:
     image: myapi:latest
     networks:
-      notploy-network:
+      intranet-network:
         aliases:
           - apid
 
 `;
 
-test("It shouldn't add suffix to notploy-network in services multiples cases", () => {
+test("It shouldn't add suffix to intranet-network in services multiples cases", () => {
 	const composeData = parse(composeFile8) as ComposeSpecification;
 
 	const suffix = generateRandomHash();
@@ -267,9 +267,9 @@ test("It shouldn't add suffix to notploy-network in services multiples cases", (
 	};
 
 	expect(service).toBeDefined();
-	expect(service?.networks).toContain("notploy-network");
+	expect(service?.networks).toContain("intranet-network");
 
-	expect(redis?.networks).toHaveProperty("notploy-network");
-	expect(dbNetworks["notploy-network"]).toBeDefined();
-	expect(apiNetworks["notploy-network"]).toBeDefined();
+	expect(redis?.networks).toHaveProperty("intranet-network");
+	expect(dbNetworks["intranet-network"]).toBeDefined();
+	expect(apiNetworks["intranet-network"]).toBeDefined();
 });

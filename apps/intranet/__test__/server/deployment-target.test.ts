@@ -1,7 +1,7 @@
 import {
 	validateBuildServer,
 	validateDeploymentTarget,
-} from "@company/server/services/deployment-target";
+} from "@intranet/server/services/deployment-target";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const { mockFindServerById, mockGetAccessibleServerIds } = vi.hoisted(() => ({
@@ -9,7 +9,7 @@ const { mockFindServerById, mockGetAccessibleServerIds } = vi.hoisted(() => ({
 	mockGetAccessibleServerIds: vi.fn(),
 }));
 
-vi.mock("@company/server/services/server", () => ({
+vi.mock("@intranet/server/services/server", () => ({
 	findServerById: mockFindServerById,
 	getAccessibleServerIds: mockGetAccessibleServerIds,
 }));

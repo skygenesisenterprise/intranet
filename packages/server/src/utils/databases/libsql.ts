@@ -1,4 +1,4 @@
-import type { InferResultType } from "@company/server/types/with";
+import type { InferResultType } from "@intranet/server/types/with";
 import type { CreateServiceOptions, PortConfig } from "dockerode";
 import { resolveServiceNetworks } from "../../services/network";
 import {

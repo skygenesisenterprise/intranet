@@ -8,8 +8,8 @@ import {
 	IS_CLOUD,
 	removePreviewDeployment,
 	shouldDeploy,
-} from "@company/server";
-import { db } from "@company/server/db";
+} from "@intranet/server";
+import { db } from "@intranet/server/db";
 import { and, eq } from "drizzle-orm";
 import type { NextApiRequest, NextApiResponse } from "next";
 import { applications, compose, github } from "@/server/db/schema";

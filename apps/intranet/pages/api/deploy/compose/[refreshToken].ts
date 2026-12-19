@@ -1,5 +1,5 @@
-import { IS_CLOUD, shouldDeploy } from "@company/server";
-import { db } from "@company/server/db";
+import { IS_CLOUD, shouldDeploy } from "@intranet/server";
+import { db } from "@intranet/server/db";
 import { eq } from "drizzle-orm";
 import type { NextApiRequest, NextApiResponse } from "next";
 import { compose } from "@/server/db/schema";

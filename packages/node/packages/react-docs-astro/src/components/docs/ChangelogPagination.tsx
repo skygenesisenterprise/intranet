@@ -1,4 +1,4 @@
-import { Pagination } from "@company/kumo";
+import { Pagination } from "@intranet/kumo";
 
 interface ChangelogPaginationProps {
   page: number;

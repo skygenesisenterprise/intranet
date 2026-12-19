@@ -40,7 +40,7 @@ vi.mock("@aws-sdk/client-ssm", () => ({
 	paginateDescribeParameters: paginate,
 }));
 
-vi.mock("@company/server/db", () => ({
+vi.mock("@intranet/server/db", () => ({
 	db: {
 		query: {
 			vaultProvider: {
@@ -50,8 +50,8 @@ vi.mock("@company/server/db", () => ({
 	},
 }));
 
-import { resolveVaultReferences } from "@company/server/utils/vault";
-import { awsParameterStoreClient } from "@company/server/utils/vault/aws-parameter-store";
+import { resolveVaultReferences } from "@intranet/server/utils/vault";
+import { awsParameterStoreClient } from "@intranet/server/utils/vault/aws-parameter-store";
 
 const config = {
 	providerType: "aws-parameter-store" as const,

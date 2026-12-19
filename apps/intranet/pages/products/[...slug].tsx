@@ -68,7 +68,7 @@ export default async function ProductPage({ params }: PageProps) {
 		url: `${SITE_URL}${product.route}`,
 		provider: {
 			"@type": "Organization",
-			name: "Company",
+			name: "Intranet",
 			url: SITE_URL,
 		},
 	};

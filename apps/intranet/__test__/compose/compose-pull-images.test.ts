@@ -1,4 +1,4 @@
-import { createCommand } from "@company/server/utils/builders/compose";
+import { createCommand } from "@intranet/server/utils/builders/compose";
 import { describe, expect, it } from "vitest";
 
 const base = {

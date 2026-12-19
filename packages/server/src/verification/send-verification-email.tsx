@@ -87,7 +87,7 @@ export const sendInvitationEmail = async ({
 	});
 	await sendEmail({
 		email,
-		subject: `You've been invited to join ${organizationName} on Company`,
+		subject: `You've been invited to join ${organizationName} on Intranet`,
 		text: html,
 	});
 };

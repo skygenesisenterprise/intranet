@@ -1,7 +1,7 @@
 import {
 	MOVE_SERVICE_TYPES,
 	previewServiceMove,
-} from "@company/server/services/service-move";
+} from "@intranet/server/services/service-move";
 import { z } from "zod";
 import { createTRPCRouter, protectedProcedure } from "@/server/api/trpc";
 

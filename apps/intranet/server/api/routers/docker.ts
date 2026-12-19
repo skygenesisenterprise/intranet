@@ -21,9 +21,9 @@ import {
 	readContainerFile,
 	uploadFileToContainer,
 	writeContainerFile,
-} from "@company/server";
-import { db } from "@company/server/db";
-import { checkPermission } from "@company/server/services/permission";
+} from "@intranet/server";
+import { db } from "@intranet/server/db";
+import { checkPermission } from "@intranet/server/services/permission";
 import { TRPCError } from "@trpc/server";
 import { desc, eq } from "drizzle-orm";
 import { z } from "zod";
@@ -135,7 +135,7 @@ export const dockerRouter = createTRPCRouter({
 		});
 		const targets = [
 			...(!IS_CLOUD
-				? [{ serverId: null, name: "Notploy instance", local: true }]
+				? [{ serverId: null, name: "Intranet instance", local: true }]
 				: []),
 			...configuredServers
 				.filter((item) => accessibleIds.has(item.serverId) && item.sshKeyId)

@@ -34,19 +34,19 @@ export const getGatewayErrorPageConfig = (
 	env: Record<string, string | undefined> = process.env,
 ): GatewayErrorPageConfig => {
 	const brandName =
-		readString(env.COMPANY_GATEWAY_BRAND_NAME)?.slice(
+		readString(env.INTRANET_GATEWAY_BRAND_NAME)?.slice(
 			0,
 			MAX_BRAND_NAME_LENGTH,
-		) ?? "Company";
-	const locale = readString(env.COMPANY_GATEWAY_LOCALE);
+		) ?? "Intranet";
+	const locale = readString(env.INTRANET_GATEWAY_LOCALE);
 	const isCloud =
-		env.IS_CLOUD === "true" || env.COMPANY_PRODUCT === "cloud";
+		env.IS_CLOUD === "true" || env.INTRANET_PRODUCT === "cloud";
 
 	return {
-		brandName: brandName || "Company",
-		docsUrl: safeHttpUrl(env.COMPANY_GATEWAY_DOCS_URL),
-		statusUrl: safeHttpUrl(env.COMPANY_GATEWAY_STATUS_URL),
-		supportUrl: safeHttpUrl(env.COMPANY_GATEWAY_SUPPORT_URL),
+		brandName: brandName || "Intranet",
+		docsUrl: safeHttpUrl(env.INTRANET_GATEWAY_DOCS_URL),
+		statusUrl: safeHttpUrl(env.INTRANET_GATEWAY_STATUS_URL),
+		supportUrl: safeHttpUrl(env.INTRANET_GATEWAY_SUPPORT_URL),
 		locale: locale && LOCALE_PATTERN.test(locale) ? locale : "en",
 		isCloud,
 	};

@@ -8,7 +8,7 @@ import {
 	renderTorrc,
 	sanitizeOnionError,
 	toContainerSafeName,
-} from "@company/server/utils/onion/config";
+} from "@intranet/server/utils/onion/config";
 import { describe, expect, it } from "vitest";
 
 describe("renderTorrc", () => {
@@ -156,10 +156,10 @@ describe("getOnionServicePaths", () => {
 
 	it("derives a docker-safe container name", () => {
 		expect(getOnionServicePaths("abc123").containerName).toBe(
-			"notploy-onion-abc123",
+			"intranet-onion-abc123",
 		);
-		expect(toContainerSafeName("notploy-onion-a b/c")).toBe(
-			"notploy-onion-a-b-c",
+		expect(toContainerSafeName("intranet-onion-a b/c")).toBe(
+			"intranet-onion-a-b-c",
 		);
 		expect(toContainerSafeName("-leading")).toBe("n-leading");
 	});

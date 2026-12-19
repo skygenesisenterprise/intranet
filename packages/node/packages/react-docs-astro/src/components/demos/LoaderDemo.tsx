@@ -1,4 +1,4 @@
-import { Loader } from "@company/kumo";
+import { Loader } from "@intranet/kumo";
 
 export function LoaderBasicDemo() {
   return <Loader />;

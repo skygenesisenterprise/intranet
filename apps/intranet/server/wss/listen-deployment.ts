@@ -4,13 +4,13 @@ import {
 	findServerById,
 	isManagedCloud,
 	validateRequest,
-} from "@company/server";
-import { encodeBase64 } from "@company/server/utils/docker/utils";
+} from "@intranet/server";
+import { encodeBase64 } from "@intranet/server/utils/docker/utils";
 import {
 	createRedactingLineBuffer,
 	safeErrorMessage,
-} from "@company/server/utils/security/redact";
-import { readValidDirectory } from "@company/server/wss/utils";
+} from "@intranet/server/utils/security/redact";
+import { readValidDirectory } from "@intranet/server/wss/utils";
 import { Client, type ClientChannel } from "ssh2";
 import { WebSocketServer } from "ws";
 import { createCleanup } from "./cleanup";

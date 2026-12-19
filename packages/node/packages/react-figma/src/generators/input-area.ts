@@ -36,7 +36,7 @@ import {
 } from "./shared";
 import themeData from "../generated/theme-data.json";
 import { logComplete } from "../logger";
-import registry from "@company/kumo/ai/component-registry.json";
+import registry from "@intranet/kumo/ai/component-registry.json";
 
 /**
  * Extract Input component from registry (InputArea uses Input's inputVariants)

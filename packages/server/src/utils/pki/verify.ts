@@ -7,10 +7,10 @@ import {
 	type InstanceCertificateInfo,
 	type InstanceIdentityDocument,
 	type InstanceIdentityStatus,
-	isCompanyCapability,
-	isCompanyProduct,
-	COMPANY_IDENTITY_EXTENSION_OID,
-	type CompanyCapability,
+	isIntranetCapability,
+	isIntranetProduct,
+	INTRANET_IDENTITY_EXTENSION_OID,
+	type IntranetCapability,
 } from "./types";
 
 /**
@@ -40,17 +40,17 @@ const validateIdentityDocument = (
 		typeof document.instanceId !== "string" ||
 		!document.instanceId ||
 		typeof document.product !== "string" ||
-		!isCompanyProduct(document.product) ||
+		!isIntranetProduct(document.product) ||
 		!Array.isArray(document.capabilities) ||
 		typeof document.subjectKeyFingerprint !== "string" ||
 		typeof document.createdAt !== "string"
 	) {
-		throw new Error("The Company instance identity document is malformed");
+		throw new Error("The Intranet instance identity document is malformed");
 	}
 
 	const capabilities = document.capabilities.filter(
-		(value): value is CompanyCapability =>
-			typeof value === "string" && isCompanyCapability(value),
+		(value): value is IntranetCapability =>
+			typeof value === "string" && isIntranetCapability(value),
 	);
 
 	return {
@@ -64,7 +64,7 @@ const validateIdentityDocument = (
 };
 
 /**
- * Extracts the Company identity document from an instance certificate. Throws
+ * Extracts the Intranet identity document from an instance certificate. Throws
  * when the certificate does not carry a valid document.
  */
 export const parseIdentityDocument = (
@@ -73,12 +73,12 @@ export const parseIdentityDocument = (
 	// @types/node-forge mistypes the `id` option as a number; at runtime forge
 	// looks it up as the dotted OID string, so the cast is required.
 	const extension = certificate.getExtension({
-		id: COMPANY_IDENTITY_EXTENSION_OID,
+		id: INTRANET_IDENTITY_EXTENSION_OID,
 	} as unknown as { id: number }) as { value?: unknown } | undefined;
 
 	if (!extension || typeof extension.value !== "string") {
 		throw new Error(
-			"The certificate has no Company instance identity extension",
+			"The certificate has no Intranet instance identity extension",
 		);
 	}
 
@@ -87,7 +87,7 @@ export const parseIdentityDocument = (
 		parsed = JSON.parse(extension.value);
 	} catch {
 		throw new Error(
-			"The Company instance identity extension is not valid JSON",
+			"The Intranet instance identity extension is not valid JSON",
 		);
 	}
 
@@ -102,7 +102,7 @@ export const parseIdentityDocumentJson = (
 	try {
 		parsed = JSON.parse(raw);
 	} catch {
-		throw new Error("The Company instance identity document is not valid JSON");
+		throw new Error("The Intranet instance identity document is not valid JSON");
 	}
 	return validateIdentityDocument(parsed);
 };

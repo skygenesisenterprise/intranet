@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-/** Mirrors the payload of https://api.github.com/repos/skygenesisenterprise/notploy/releases */
+/** Mirrors the payload of https://api.github.com/repos/skygenesisenterprise/intranet/releases */
 const release = (tagName: string, extra: Record<string, unknown> = {}) => ({
 	tag_name: tagName,
 	draft: false,
@@ -14,9 +14,9 @@ const completeRelease = (
 	extra: Record<string, unknown> = {},
 ) =>
 	release(tagName, {
-		html_url: `https://github.com/skygenesisenterprise/notploy/releases/tag/${tagName}`,
+		html_url: `https://github.com/skygenesisenterprise/intranet/releases/tag/${tagName}`,
 		published_at: "2026-01-01T00:00:00Z",
-		assets: [{ name: "install.sh" }, { name: "install-notploy.sh" }],
+		assets: [{ name: "install.sh" }, { name: "install-intranet.sh" }],
 		...extra,
 	});
 
@@ -33,7 +33,7 @@ const okResponse = (releases: unknown[]) =>
  */
 const importFresh = async () => {
 	vi.resetModules();
-	return await import("@company/server/services/settings");
+	return await import("@intranet/server/services/settings");
 };
 
 describe("update check", () => {
@@ -47,7 +47,7 @@ describe("update check", () => {
 
 	afterEach(() => {
 		vi.useRealTimers();
-		vi.doUnmock("@company/server/utils/process/execAsync");
+		vi.doUnmock("@intranet/server/utils/process/execAsync");
 		vi.unstubAllGlobals();
 		vi.restoreAllMocks();
 	});
@@ -95,7 +95,7 @@ describe("update check", () => {
 				updateAvailable: true,
 			});
 			expect(fetchMock).toHaveBeenCalledWith(
-				"https://api.github.com/repos/skygenesisenterprise/notploy/releases?per_page=100",
+				"https://api.github.com/repos/skygenesisenterprise/intranet/releases?per_page=100",
 				expect.objectContaining({ method: "GET" }),
 			);
 		});
@@ -267,7 +267,7 @@ describe("update check", () => {
 
 			const result = checkReleaseAssets([
 				{ name: "install.sh" },
-				{ name: "install-notploy.sh" },
+				{ name: "install-intranet.sh" },
 			]);
 			expect(result.available).toBe(true);
 			expect(result.reason).toBeNull();
@@ -509,65 +509,65 @@ describe("update check", () => {
 				.fn()
 				.mockResolvedValueOnce({ stdout: "service\n", stderr: "" })
 				.mockResolvedValueOnce({ stdout: "", stderr: "" });
-			vi.doMock("@company/server/utils/process/execAsync", () => ({
+			vi.doMock("@intranet/server/utils/process/execAsync", () => ({
 				execAsync,
 				execAsyncRemote: vi.fn(),
 			}));
 
 			vi.resetModules();
 			const { reloadDockerResource } = await import(
-				"@company/server/services/settings"
+				"@intranet/server/services/settings"
 			);
 
-			await reloadDockerResource("notploy", undefined, "0.30.7");
+			await reloadDockerResource("intranet", undefined, "0.30.7");
 
 			expect(execAsync).toHaveBeenLastCalledWith(
-				"docker service update --force --image ghcr.io/skygenesisenterprise/notploy:v0.30.7 notploy",
+				"docker service update --force --image ghcr.io/skygenesisenterprise/intranet:v0.30.7 intranet",
 			);
 		});
 	});
 
-	describe("updateNotployServices", () => {
+	describe("updateIntranetServices", () => {
 		it("pulls the image first and moves both swarm roles together", async () => {
 			const execAsync = vi.fn().mockResolvedValue({ stdout: "", stderr: "" });
-			vi.doMock("@company/server/utils/process/execAsync", () => ({
+			vi.doMock("@intranet/server/utils/process/execAsync", () => ({
 				execAsync,
 				execAsyncRemote: vi.fn(),
 			}));
 
 			vi.resetModules();
-			const { updateNotployServices } = await import(
-				"@company/server/services/settings"
+			const { updateIntranetServices } = await import(
+				"@intranet/server/services/settings"
 			);
 
-			await updateNotployServices("0.30.7");
+			await updateIntranetServices("0.30.7");
 
-			const image = "ghcr.io/skygenesisenterprise/notploy:v0.30.7";
+			const image = "ghcr.io/skygenesisenterprise/intranet:v0.30.7";
 			expect(execAsync).toHaveBeenCalledTimes(5);
 			expect(execAsync).toHaveBeenNthCalledWith(1, `docker pull ${image}`);
 			expect(execAsync).toHaveBeenNthCalledWith(
 				4,
-				`docker service update --force --image ${image} --env-add RELEASE_TAG=v0.30.7 notploy-api`,
+				`docker service update --force --image ${image} --env-add RELEASE_TAG=v0.30.7 intranet-api`,
 			);
 			expect(execAsync).toHaveBeenNthCalledWith(
 				5,
-				`docker service update --force --image ${image} --env-add RELEASE_TAG=v0.30.7 notploy`,
+				`docker service update --force --image ${image} --env-add RELEASE_TAG=v0.30.7 intranet`,
 			);
 		});
 
 		it("refuses to pull an arbitrary tag", async () => {
 			const execAsync = vi.fn();
-			vi.doMock("@company/server/utils/process/execAsync", () => ({
+			vi.doMock("@intranet/server/utils/process/execAsync", () => ({
 				execAsync,
 				execAsyncRemote: vi.fn(),
 			}));
 
 			vi.resetModules();
-			const { updateNotployServices } = await import(
-				"@company/server/services/settings"
+			const { updateIntranetServices } = await import(
+				"@intranet/server/services/settings"
 			);
 
-			await expect(updateNotployServices("latest; rm -rf /")).rejects.toThrow(
+			await expect(updateIntranetServices("latest; rm -rf /")).rejects.toThrow(
 				"invalid image tag",
 			);
 			expect(execAsync).not.toHaveBeenCalled();
@@ -575,8 +575,8 @@ describe("update check", () => {
 	});
 
 	it("publishes the self-hosted image on the GitHub Container Registry", async () => {
-		const { NOTPLOY_IMAGE } = await importFresh();
+		const { INTRANET_IMAGE } = await importFresh();
 
-		expect(NOTPLOY_IMAGE).toBe("ghcr.io/skygenesisenterprise/notploy");
+		expect(INTRANET_IMAGE).toBe("ghcr.io/skygenesisenterprise/intranet");
 	});
 });

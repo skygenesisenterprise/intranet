@@ -1,5 +1,5 @@
-import type { ComposeSpecification } from "@company/server";
-import { addSuffixToAllVolumes } from "@company/server";
+import type { ComposeSpecification } from "@intranet/server";
+import { addSuffixToAllVolumes } from "@intranet/server";
 import { expect, test } from "vitest";
 import { parse } from "yaml";
 

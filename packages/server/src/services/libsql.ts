@@ -1,17 +1,17 @@
-import { db } from "@company/server/db";
+import { db } from "@intranet/server/db";
 import {
 	type apiCreateLibsql,
 	backups,
 	buildAppName,
 	libsql,
-} from "@company/server/db/schema";
-import { generatePassword } from "@company/server/templates";
-import { buildLibsql } from "@company/server/utils/databases/libsql";
+} from "@intranet/server/db/schema";
+import { generatePassword } from "@intranet/server/templates";
+import { buildLibsql } from "@intranet/server/utils/databases/libsql";
 import {
 	pullImage,
 	waitForSwarmServiceConvergence,
-} from "@company/server/utils/docker/utils";
-import { execAsyncRemote } from "@company/server/utils/process/execAsync";
+} from "@intranet/server/utils/docker/utils";
+import { execAsyncRemote } from "@intranet/server/utils/process/execAsync";
 import { TRPCError } from "@trpc/server";
 import { eq, getTableColumns } from "drizzle-orm";
 import { quote } from "shell-quote";

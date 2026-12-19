@@ -5248,7 +5248,7 @@
         "*new*",
         "buildings",
         "business",
-        "company",
+        "intranet",
         "locations",
         "places"
       ],
@@ -5290,7 +5290,7 @@
         "*new*",
         "buildings",
         "business",
-        "company",
+        "intranet",
         "locations",
         "places"
       ],
@@ -5310,7 +5310,7 @@
       "figmaCategory": "commerce",
       "tags": [
         "business",
-        "company",
+        "intranet",
         "locations",
         "places"
       ],

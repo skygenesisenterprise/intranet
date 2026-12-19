@@ -3,8 +3,8 @@ import {
 	getIdentityCapabilities,
 	getIdentityProviderHealth,
 	listIdentityProviderDescriptors,
-} from "@company/server/services/identity-provider";
-import type { IdentityProviderRecord } from "@company/server/services/identity-provider";
+} from "@intranet/server/services/identity-provider";
+import type { IdentityProviderRecord } from "@intranet/server/services/identity-provider";
 
 const mockFetch = vi.fn();
 global.fetch = mockFetch as typeof fetch;

@@ -12,7 +12,7 @@
 import {
 	type IdentityOauthConfig,
 	identityOauthConfigSchema,
-} from "@company/server/db/schema/sso";
+} from "@intranet/server/db/schema/sso";
 
 export type { IdentityOauthConfig };
 

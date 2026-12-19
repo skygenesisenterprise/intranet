@@ -5,7 +5,7 @@ import {
 	isValidCidr,
 	isValidIp,
 	parseCidr,
-} from "@company/server/utils/network/cidr";
+} from "@intranet/server/utils/network/cidr";
 import { describe, expect, it } from "vitest";
 
 describe("isValidCidr", () => {

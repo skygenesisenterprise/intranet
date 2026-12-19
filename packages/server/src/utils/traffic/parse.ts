@@ -1,7 +1,7 @@
 import type {
 	TrafficDeviceType,
 	TrafficStatusClass,
-} from "@company/server/db/schema/traffic";
+} from "@intranet/server/db/schema/traffic";
 
 /**
  * Normalisation layer of the HTTP observability pipeline.
@@ -38,7 +38,7 @@ export interface TrafficHttpEvent {
 	bytesOut: number;
 	/** Total request duration (`Duration`, converted from nanoseconds). */
 	durationMs: number;
-	/** `ServiceName`, used to recognise Company's own control plane. */
+	/** `ServiceName`, used to recognise Intranet's own control plane. */
 	serviceName: string | null;
 	protocol: string | null;
 }
@@ -50,8 +50,8 @@ export interface ParsedTrafficLog {
 	invalidLines: number;
 }
 
-/** The Traefik service name of Company's own dashboard, when observed locally. */
-export const COMPANY_SERVICE_NAME = "company-service-app@file";
+/** The Traefik service name of Intranet's own dashboard, when observed locally. */
+export const INTRANET_SERVICE_NAME = "intranet-service-app@file";
 
 const MAX_ROUTE_LENGTH = 240;
 const MAX_ROUTE_SEGMENTS = 8;
@@ -341,7 +341,7 @@ export interface ResolvableProperty {
  * Resolve a request host to the property that owns it.
  *
  * Exact domain first, then the longest matching parent domain when sub-domains
- * are allowed, so `docs.company.com` wins over a declared `company.com` when
+ * are allowed, so `docs.intranet.com` wins over a declared `intranet.com` when
  * both are watched separately.
  */
 export const resolvePropertyId = (

@@ -1,9 +1,9 @@
-import { db } from "@company/server/db";
-import { dnsProvider, dnsZone } from "@company/server/db/schema";
+import { db } from "@intranet/server/db";
+import { dnsProvider, dnsZone } from "@intranet/server/db/schema";
 import {
 	deriveInternalDnsZone,
 	getDomainRequirements,
-} from "@company/server/utils/domain-scope";
+} from "@intranet/server/utils/domain-scope";
 import { and, eq } from "drizzle-orm";
 import { createDnsProviderRecord } from "./dns-provider";
 import { findServerById } from "./server";
@@ -38,7 +38,7 @@ export const findInternalDnsProvider = async (organizationId: string) =>
 	db.query.dnsProvider.findFirst({
 		where: and(
 			eq(dnsProvider.organizationId, organizationId),
-			eq(dnsProvider.providerType, "company-internal"),
+			eq(dnsProvider.providerType, "intranet-internal"),
 		),
 	});
 
@@ -74,8 +74,8 @@ export const ensureInternalDnsZone = async (
 };
 
 /**
- * Registers a LAN/internal domain in the organization's Company Internal DNS
- * provider so `gitlab.company.lan` or `gitlab.company.local` resolves without
+ * Registers a LAN/internal domain in the organization's Intranet Internal DNS
+ * provider so `gitlab.intranet.lan` or `gitlab.intranet.local` resolves without
  * any external DNS. Public and localhost domains are ignored. The provider is
  * never created implicitly: when none exists the caller receives `no-provider`
  * and can point the user at the DNS settings page.
@@ -98,7 +98,7 @@ export const syncDomainToInternalDns = async ({
 	if (!provider) {
 		return {
 			status: "no-provider",
-			message: "No Company Internal DNS provider is configured",
+			message: "No Intranet Internal DNS provider is configured",
 		};
 	}
 

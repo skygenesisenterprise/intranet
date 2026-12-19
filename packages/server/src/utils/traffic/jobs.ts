@@ -1,7 +1,7 @@
 import {
 	ingestTraefikAccessLog,
 	runTrafficRetention,
-} from "@company/server/services/traffic";
+} from "@intranet/server/services/traffic";
 import { scheduledJobs, scheduleJob } from "node-schedule";
 
 /**

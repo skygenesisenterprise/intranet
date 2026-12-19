@@ -20,8 +20,8 @@ const __dirname = fileURLToPath(new URL(".", import.meta.url));
 // design system's React hit a null dispatcher (`Cannot read properties of null
 // (reading 'useId')`).
 const turbopackAliases = {
-	"@company/status": "../../packages/status/src",
-	"@company/server": "../../packages/server/src",
+	"@intranet/status": "../../packages/status/src",
+	"@intranet/server": "../../packages/server/src",
 	react: "./node_modules/react",
 	"react-dom": "./node_modules/react-dom",
 };
@@ -29,8 +29,8 @@ const turbopackAliases = {
 // Webpack (production build) takes absolute paths and pins React explicitly.
 const webpackAliases = {
 	...turbopackAliases,
-	"@company/status": path.resolve(__dirname, "../../packages/status/src"),
-	"@company/server": path.resolve(__dirname, "../../packages/server/src"),
+	"@intranet/status": path.resolve(__dirname, "../../packages/status/src"),
+	"@intranet/server": path.resolve(__dirname, "../../packages/server/src"),
 	react: path.resolve(__dirname, "node_modules/react"),
 	"react-dom": path.resolve(__dirname, "node_modules/react-dom"),
 };
@@ -51,7 +51,7 @@ const nextConfig = {
 	typescript: {
 		ignoreBuildErrors: true,
 	},
-	transpilePackages: ["@company/server", "@company/status", "@company/server", "@company/status"],
+	transpilePackages: ["@intranet/server", "@intranet/status", "@intranet/server", "@intranet/status"],
 	/**
 	 * The client container only serves the frontend: every `/api/*` call is proxied
 	 * to the API service (GROUP 4), which owns authentication, tRPC/OpenAPI, the
@@ -68,7 +68,7 @@ const nextConfig = {
 		// In production the rewrite below is baked into .next/routes-manifest.json
 		// at build time, so the api role strips it before Next starts (server.ts).
 		// This runtime check covers `next dev`, which reads this file on boot.
-		if (process.env.NOTPLOY_ROLE === "api") return [];
+		if (process.env.INTRANET_ROLE === "api") return [];
 
 		const apiInternalUrl = process.env.API_INTERNAL_URL ?? "http://api:4000";
 		return {

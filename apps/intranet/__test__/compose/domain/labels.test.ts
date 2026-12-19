@@ -1,5 +1,5 @@
-import type { Domain } from "@company/server";
-import { createDomainLabels } from "@company/server";
+import type { Domain } from "@intranet/server";
+import { createDomainLabels } from "@intranet/server";
 import { describe, expect, it } from "vitest";
 
 describe("createDomainLabels", () => {

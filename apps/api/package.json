@@ -1,12 +1,12 @@
 {
-	"name": "@company/api",
+	"name": "@intranet/api",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/skygenesisenterprise/company.git"
+		"url": "git+https://github.com/skygenesisenterprise/intranet.git"
 	},
-	"homepage": "https://github.com/skygenesisenterprise/company",
+	"homepage": "https://github.com/skygenesisenterprise/intranet",
 	"bugs": {
-		"url": "https://github.com/skygenesisenterprise/company/issues"
+		"url": "https://github.com/skygenesisenterprise/intranet/issues"
 	},
 	"version": "0.0.1",
 	"type": "module",
@@ -19,7 +19,7 @@
 	},
 	"dependencies": {
 		"inngest": "3.40.1",
-		"@company/server": "workspace:*",
+		"@intranet/server": "workspace:*",
 		"@hono/node-server": "^1.14.3",
 		"@hono/zod-validator": "0.9.1",
 		"dotenv": "^16.4.5",

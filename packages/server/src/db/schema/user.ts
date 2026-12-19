@@ -1,4 +1,4 @@
-import { paths } from "@company/server/constants";
+import { paths } from "@intranet/server/constants";
 import { relations, sql } from "drizzle-orm";
 import {
 	boolean,

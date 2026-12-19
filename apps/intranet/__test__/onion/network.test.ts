@@ -1,9 +1,9 @@
-import { pickOnionNetwork } from "@company/server/services/onion";
+import { pickOnionNetwork } from "@intranet/server/services/onion";
 import { describe, expect, it } from "vitest";
 
 describe("pickOnionNetwork", () => {
 	it("prefers the default project network", () => {
-		expect(pickOnionNetwork(["notploy-network", "myapp_default"])).toBe(
+		expect(pickOnionNetwork(["intranet-network", "myapp_default"])).toBe(
 			"myapp_default",
 		);
 	});

@@ -1,9 +1,9 @@
-import { getBuildComposeCommand } from "@company/server/utils/builders/compose";
+import { getBuildComposeCommand } from "@intranet/server/utils/builders/compose";
 import { describe, expect, it, vi } from "vitest";
 
 // Isolate the command builder from the compose-file I/O performed by
 // writeDomainsToCompose; we only care about the docker invocation it emits.
-vi.mock("@company/server/utils/docker/domain", () => ({
+vi.mock("@intranet/server/utils/docker/domain", () => ({
 	writeDomainsToCompose: vi.fn().mockResolvedValue(""),
 }));
 

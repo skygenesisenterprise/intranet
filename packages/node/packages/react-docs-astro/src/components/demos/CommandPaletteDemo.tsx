@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { CommandPalette, Button } from "@company/kumo";
+import { CommandPalette, Button } from "@intranet/kumo";
 import {
   GearIcon,
   FileIcon,

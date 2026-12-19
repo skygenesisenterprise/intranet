@@ -1,43 +1,43 @@
 import { join } from "node:path";
-import { paths } from "@company/server/constants";
-import { db } from "@company/server/db";
+import { paths } from "@intranet/server/constants";
+import { db } from "@intranet/server/db";
 import {
 	type apiCreateCompose,
 	buildAppName,
 	cleanAppName,
 	compose,
-} from "@company/server/db/schema";
-import { getBuildComposeCommand } from "@company/server/utils/builders/compose";
-import { randomizeSpecificationFile } from "@company/server/utils/docker/compose";
+} from "@intranet/server/db/schema";
+import { getBuildComposeCommand } from "@intranet/server/utils/builders/compose";
+import { randomizeSpecificationFile } from "@intranet/server/utils/docker/compose";
 import {
 	cloneCompose,
 	loadDockerCompose,
 	loadDockerComposeRemote,
-} from "@company/server/utils/docker/domain";
-import type { ComposeSpecification } from "@company/server/utils/docker/types";
-import { sendBuildErrorNotifications } from "@company/server/utils/notifications/build-error";
-import { sendBuildSuccessNotifications } from "@company/server/utils/notifications/build-success";
+} from "@intranet/server/utils/docker/domain";
+import type { ComposeSpecification } from "@intranet/server/utils/docker/types";
+import { sendBuildErrorNotifications } from "@intranet/server/utils/notifications/build-error";
+import { sendBuildSuccessNotifications } from "@intranet/server/utils/notifications/build-success";
 import {
 	ExecError,
 	execAsync,
 	execAsyncRemote,
-} from "@company/server/utils/process/execAsync";
-import { cloneBitbucketRepository } from "@company/server/utils/providers/bitbucket";
+} from "@intranet/server/utils/process/execAsync";
+import { cloneBitbucketRepository } from "@intranet/server/utils/providers/bitbucket";
 import {
 	cloneGitRepository,
 	getGitCommitInfo,
-} from "@company/server/utils/providers/git";
-import { cloneGiteaRepository } from "@company/server/utils/providers/gitea";
-import { cloneGithubRepository } from "@company/server/utils/providers/github";
-import { cloneGitlabRepository } from "@company/server/utils/providers/gitlab";
-import { getCreateComposeFileCommand } from "@company/server/utils/providers/raw";
-import { redactSecrets } from "@company/server/utils/security/redact";
+} from "@intranet/server/utils/providers/git";
+import { cloneGiteaRepository } from "@intranet/server/utils/providers/gitea";
+import { cloneGithubRepository } from "@intranet/server/utils/providers/github";
+import { cloneGitlabRepository } from "@intranet/server/utils/providers/gitlab";
+import { getCreateComposeFileCommand } from "@intranet/server/utils/providers/raw";
+import { redactSecrets } from "@intranet/server/utils/security/redact";
 import { TRPCError } from "@trpc/server";
 import { eq } from "drizzle-orm";
 import { quote } from "shell-quote";
 import type { z } from "zod";
 import { encodeBase64 } from "../utils/docker/utils";
-import { getCompanyUrl } from "./admin";
+import { getIntranetUrl } from "./admin";
 import {
 	createDeploymentCompose,
 	updateDeployment,
@@ -239,7 +239,7 @@ export const deployCompose = async ({
 }) => {
 	const compose = await findComposeById(composeId);
 
-	const buildLink = `${await getCompanyUrl()}/dashboard/project/${
+	const buildLink = `${await getIntranetUrl()}/dashboard/project/${
 		compose.environment.projectId
 	}/environment/${compose.environmentId}/services/compose/${compose.composeId}?tab=deployments`;
 	const deployment = await createDeploymentCompose({
@@ -474,7 +474,7 @@ export const removeCompose = async (
 
 		if (compose.composeType === "stack") {
 			const command = `
-			docker network disconnect ${compose.appName} company-traefik;
+			docker network disconnect ${compose.appName} intranet-traefik;
 			docker stack rm ${compose.appName};
 			rm -rf ${projectPath}`;
 
@@ -485,7 +485,7 @@ export const removeCompose = async (
 			}
 		} else {
 			const command = `
-			docker network disconnect ${compose.appName} company-traefik;
+			docker network disconnect ${compose.appName} intranet-traefik;
 			env -i PATH="$PATH" docker compose -p ${compose.appName} down ${
 				deleteVolumes ? "--volumes" : ""
 			};

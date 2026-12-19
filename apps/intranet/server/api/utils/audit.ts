@@ -1,5 +1,5 @@
-import type { AuditAction, AuditResourceType } from "@company/server/db/schema";
-import { createAuditLog } from "@company/server/services/proprietary/audit-log";
+import type { AuditAction, AuditResourceType } from "@intranet/server/db/schema";
+import { createAuditLog } from "@intranet/server/services/proprietary/audit-log";
 
 interface AuditCtx {
 	user: { id: string; email: string; role: string };

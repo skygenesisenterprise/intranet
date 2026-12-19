@@ -1,4 +1,4 @@
-import { prepareEnvironmentVariables } from "@company/server/index";
+import { prepareEnvironmentVariables } from "@intranet/server/index";
 import { describe, expect, it } from "vitest";
 
 const projectEnv = `

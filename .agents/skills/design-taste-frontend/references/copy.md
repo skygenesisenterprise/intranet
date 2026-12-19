@@ -119,7 +119,7 @@ other words.
 
 **Body.** Short paragraphs of plain statements. Prefer the specific noun and the real number: "ships
 in a week" over "fast delivery"; "38 seats" over "intimate". Read every sentence and ask whether a
-different company could print it unchanged; if so, sharpen it or cut it.
+different intranet could print it unchanged; if so, sharpen it or cut it.
 
 **Buttons.** Name the action or the thing: "Book a table", "See the plans", "Download for Mac".
 One to three words. The primary action keeps one name everywhere on the page. One primary button per
@@ -140,7 +140,7 @@ When the brief supplies no proof, use what is true by construction:
 - Use facts from the brief (price, place, year, materials, what is included).
 - If a testimonial or logo section is explicitly requested and no real ones exist, build the section
   with plainly fictional sample content and say so in your final report so it is replaced before
-  launch. Do not put real company names or real people in it.
+  launch. Do not put real intranet names or real people in it.
 
 **Sample details are different from proof, and they are expected.** Where the brief gives the shape of
 the content but not every detail (six rooms "from €140", "a short menu", twelve speakers), write the

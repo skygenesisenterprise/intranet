@@ -1,8 +1,8 @@
 import {
   DOKPLOY_DESTINATION_CAPABILITIES,
   DOKPLOY_SOURCE_CAPABILITIES,
-  COMPANY_DESTINATION_CAPABILITIES,
-  COMPANY_SOURCE_CAPABILITIES,
+  INTRANET_DESTINATION_CAPABILITIES,
+  INTRANET_SOURCE_CAPABILITIES,
 } from "./capabilities";
 import { buildCompatibilityReport, buildMigrationPlan } from "./planning";
 import type {
@@ -24,13 +24,13 @@ export interface DockerMetadataInput {
   running?: boolean;
 }
 
-function isCompanyInfra(name: string): boolean {
-  return name === "company" || name.startsWith("company-") || name.startsWith("company.");
+function isIntranetInfra(name: string): boolean {
+  return name === "intranet" || name.startsWith("intranet-") || name.startsWith("intranet.");
 }
 
 function isDokployAttributed(networks: string, labels: string): boolean {
   const nets = networks.split(",").map((s) => s.trim());
-  if (nets.some((n) => /dokploy/i.test(n) && !/company/i.test(n))) return true;
+  if (nets.some((n) => /dokploy/i.test(n) && !/intranet/i.test(n))) return true;
   if (/(^|[, ])com\.dokploy/i.test(labels)) return true;
   return false;
 }
@@ -56,7 +56,7 @@ export function buildInventoryFromDockerMetadata(args: {
   let stoppedIds: string[] = [];
 
   for (const c of args.containers) {
-    if (isCompanyInfra(c.name)) continue;
+    if (isIntranetInfra(c.name)) continue;
     if (/traefik/i.test(c.name) && !/dokploy/i.test(c.name + (c.image ?? ""))) continue;
     const attributed = isDokployAttributed(c.networks, c.labels);
     const domains = collectDomains(c.labels);
@@ -94,7 +94,7 @@ export function buildInventoryFromDockerMetadata(args: {
   }
 
   for (const n of args.networks) {
-    if (/company/i.test(n)) continue;
+    if (/intranet/i.test(n)) continue;
     if (!/dokploy/i.test(n)) continue;
     resources.push({
       id: `network:${n}`,
@@ -106,7 +106,7 @@ export function buildInventoryFromDockerMetadata(args: {
   }
 
   for (const v of args.volumes) {
-    if (/company/i.test(v)) continue;
+    if (/intranet/i.test(v)) continue;
     if (!/dokploy/i.test(v)) continue;
     resources.push({
       id: `volume:${v}`,
@@ -136,7 +136,7 @@ export function buildInventoryFromDockerMetadata(args: {
 
 export class DokploySourceAdapter implements MigrationSourceAdapter {
   readonly product = "dokploy" as const;
-  readonly direction = "dokploy-to-company" as const;
+  readonly direction = "dokploy-to-intranet" as const;
   constructor(private input?: { containers?: DockerMetadataInput[]; networks?: string[]; volumes?: string[] }) {}
   capabilities(): CapabilityMatrix {
     return DOKPLOY_SOURCE_CAPABILITIES;
@@ -153,7 +153,7 @@ export class DokploySourceAdapter implements MigrationSourceAdapter {
   }
   async inventory(detected: DetectedInstallation): Promise<MigrationInventory> {
     return buildInventoryFromDockerMetadata({
-      direction: "dokploy-to-company",
+      direction: "dokploy-to-intranet",
       source: detected,
       containers: this.input?.containers ?? [],
       networks: this.input?.networks ?? [],
@@ -162,11 +162,11 @@ export class DokploySourceAdapter implements MigrationSourceAdapter {
   }
 }
 
-export class CompanyDestinationAdapter implements MigrationDestinationAdapter {
-  readonly product = "company" as const;
-  readonly direction = "dokploy-to-company" as const;
+export class IntranetDestinationAdapter implements MigrationDestinationAdapter {
+  readonly product = "intranet" as const;
+  readonly direction = "dokploy-to-intranet" as const;
   capabilities(): CapabilityMatrix {
-    return COMPANY_DESTINATION_CAPABILITIES;
+    return INTRANET_DESTINATION_CAPABILITIES;
   }
   async verifyDestination(): Promise<{ ok: boolean; errors: string[] }> {
     return { ok: true, errors: [] };
@@ -175,28 +175,28 @@ export class CompanyDestinationAdapter implements MigrationDestinationAdapter {
     return buildMigrationPlan(inventory, compatibility);
   }
   compatibility(inventory: MigrationInventory): CompatibilityReport {
-    return buildCompatibilityReport(inventory, COMPANY_DESTINATION_CAPABILITIES);
+    return buildCompatibilityReport(inventory, INTRANET_DESTINATION_CAPABILITIES);
   }
 }
 
-export class CompanySourceAdapter implements MigrationSourceAdapter {
-  readonly product = "company" as const;
-  readonly direction = "company-to-dokploy" as const;
+export class IntranetSourceAdapter implements MigrationSourceAdapter {
+  readonly product = "intranet" as const;
+  readonly direction = "intranet-to-dokploy" as const;
   capabilities(): CapabilityMatrix {
-    return COMPANY_SOURCE_CAPABILITIES;
+    return INTRANET_SOURCE_CAPABILITIES;
   }
   async detect(): Promise<DetectedInstallation> {
     return {
-      product: "company",
+      product: "intranet",
       version: "unknown",
       installationType: "swarm",
       confidence: "medium",
-      evidence: ["Company source declared by caller"],
+      evidence: ["Intranet source declared by caller"],
     };
   }
   async inventory(detected: DetectedInstallation): Promise<MigrationInventory> {
     return {
-      direction: "company-to-dokploy",
+      direction: "intranet-to-dokploy",
       source: detected,
       resources: [],
       unattributedCount: 0,
@@ -208,7 +208,7 @@ export class CompanySourceAdapter implements MigrationSourceAdapter {
 
 export class DokployDestinationAdapter implements MigrationDestinationAdapter {
   readonly product = "dokploy" as const;
-  readonly direction = "company-to-dokploy" as const;
+  readonly direction = "intranet-to-dokploy" as const;
   constructor(private targetVersion?: string) {}
   capabilities(): CapabilityMatrix {
     return DOKPLOY_DESTINATION_CAPABILITIES;

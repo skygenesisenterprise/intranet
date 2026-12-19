@@ -1,7 +1,7 @@
 import { existsSync, promises as fsPromises } from "node:fs";
 import path from "node:path";
-import { IS_CLOUD, paths } from "@company/server/constants";
-import { db } from "@company/server/db";
+import { IS_CLOUD, paths } from "@intranet/server/constants";
+import { db } from "@intranet/server/db";
 import {
 	type apiCreateDeployment,
 	type apiCreateDeploymentBackup,
@@ -15,13 +15,13 @@ import {
 	deployments,
 	environments,
 	projects,
-} from "@company/server/db/schema";
-import { removeDirectoryIfExistsContent } from "@company/server/utils/filesystem/directory";
+} from "@intranet/server/db/schema";
+import { removeDirectoryIfExistsContent } from "@intranet/server/utils/filesystem/directory";
 import {
 	execAsync,
 	execAsyncRemote,
-} from "@company/server/utils/process/execAsync";
-import { redactSecrets } from "@company/server/utils/security/redact";
+} from "@intranet/server/utils/process/execAsync";
+import { redactSecrets } from "@intranet/server/utils/security/redact";
 import { TRPCError } from "@trpc/server";
 import { format } from "date-fns";
 import {
@@ -198,7 +198,7 @@ export const createDeployment = async (
 			const command = `
 				mkdir -p ${LOGS_PATH}/${application.appName};
             	echo "Initializing deployment" >> ${logFilePath};
-			    echo "Building on ${serverId ? "Build Server" : "Company Server"}" >> ${logFilePath};
+			    echo "Building on ${serverId ? "Build Server" : "Intranet Server"}" >> ${logFilePath};
 			`;
 
 			await execAsyncRemote(server.serverId, command);

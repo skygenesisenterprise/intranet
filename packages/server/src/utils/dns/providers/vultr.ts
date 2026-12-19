@@ -1,4 +1,4 @@
-import type { vultrDnsConfigSchema } from "@company/server/db/schema";
+import type { vultrDnsConfigSchema } from "@intranet/server/db/schema";
 import type { z } from "zod";
 import {
 	createDnsHttp,

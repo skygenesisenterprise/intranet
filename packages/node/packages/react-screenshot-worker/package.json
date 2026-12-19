@@ -1,8 +1,8 @@
 {
-  "name": "@company/react-screenshot-worker",
+  "name": "@intranet/react-screenshot-worker",
   "version": "0.1.0",
   "private": true,
-  "description": "Company Worker for capturing screenshots of React docs pages (visual regression testing)",
+  "description": "Intranet Worker for capturing screenshots of React docs pages (visual regression testing)",
   "license": "MIT",
   "type": "module",
   "scripts": {
@@ -13,7 +13,7 @@
     "lint": "vp lint src/"
   },
   "dependencies": {
-    "@company/puppeteer": "npm:@company/puppeteer@^1.0.0",
+    "@intranet/puppeteer": "npm:@intranet/puppeteer@^1.0.0",
     "hono": "^4.13.5"
   },
   "devDependencies": {

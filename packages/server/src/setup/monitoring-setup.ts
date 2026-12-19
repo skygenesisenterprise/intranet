@@ -1,27 +1,27 @@
-import { findServerById } from "@company/server/services/server";
-import { getWebServerSettings } from "@company/server/services/web-server-settings";
+import { findServerById } from "@intranet/server/services/server";
+import { getWebServerSettings } from "@intranet/server/services/web-server-settings";
 import type { CreateServiceOptions } from "dockerode";
-import { getCompanyImageTag } from "../services/settings";
+import { getIntranetImageTag } from "../services/settings";
 import { isManagedCloud } from "../services/instance-identity";
 import { pullImage, pullRemoteImage } from "../utils/docker/utils";
 import { execAsync, execAsyncRemote } from "../utils/process/execAsync";
 import { getRemoteDocker } from "../utils/servers/remote-docker";
 
 const getMonitoringImage = () => {
-	let imageName = "company/monitoring:latest";
+	let imageName = "intranet/monitoring:latest";
 
 	if (
-		(getCompanyImageTag() !== "latest" ||
+		(getIntranetImageTag() !== "latest" ||
 			process.env.NODE_ENV === "development") &&
 		!isManagedCloud()
 	) {
-		imageName = "company/monitoring:canary";
+		imageName = "intranet/monitoring:canary";
 	}
 
 	return imageName;
 };
 
-// Swarm tasks are company-monitoring.<slot>.<id>, so this only matches the
+// Swarm tasks are intranet-monitoring.<slot>.<id>, so this only matches the
 // pre-v0.30.0 standalone container. A cleanup failure must not block the deploy.
 const removeLegacyContainer = async (
 	docker: Awaited<ReturnType<typeof getRemoteDocker>>,
@@ -70,7 +70,7 @@ const deployMonitoringService = async (
 export const setupMonitoring = async (serverId: string) => {
 	const server = await findServerById(serverId);
 
-	const serviceName = "company-monitoring";
+	const serviceName = "intranet-monitoring";
 	const imageName = getMonitoringImage();
 
 	const settings: CreateServiceOptions = {
@@ -106,7 +106,7 @@ export const setupMonitoring = async (serverId: string) => {
 					},
 					{
 						Type: "bind",
-						Source: "/etc/company/monitoring/monitoring.db",
+						Source: "/etc/intranet/monitoring/monitoring.db",
 						Target: "/app/monitoring.db",
 					},
 				],
@@ -127,7 +127,7 @@ export const setupMonitoring = async (serverId: string) => {
 
 	await execAsyncRemote(
 		serverId,
-		"mkdir -p /etc/company/monitoring && touch /etc/company/monitoring/monitoring.db",
+		"mkdir -p /etc/intranet/monitoring && touch /etc/intranet/monitoring/monitoring.db",
 	);
 	await pullRemoteImage(imageName, serverId);
 	await deployMonitoringService(docker, serviceName, settings);
@@ -136,7 +136,7 @@ export const setupMonitoring = async (serverId: string) => {
 export const setupWebMonitoring = async () => {
 	const webServerSettings = await getWebServerSettings();
 
-	const serviceName = "company-monitoring";
+	const serviceName = "intranet-monitoring";
 	const imageName = getMonitoringImage();
 	const port = webServerSettings?.metricsConfig?.server?.port;
 
@@ -175,7 +175,7 @@ export const setupWebMonitoring = async () => {
 					},
 					{
 						Type: "bind",
-						Source: "/etc/company/monitoring/monitoring.db",
+						Source: "/etc/intranet/monitoring/monitoring.db",
 						Target: "/app/monitoring.db",
 					},
 				],
@@ -204,7 +204,7 @@ export const setupWebMonitoring = async () => {
 	const docker = await getRemoteDocker();
 
 	await execAsync(
-		"mkdir -p /etc/company/monitoring && touch /etc/company/monitoring/monitoring.db",
+		"mkdir -p /etc/intranet/monitoring && touch /etc/intranet/monitoring/monitoring.db",
 	);
 	await pullImage(imageName);
 	await deployMonitoringService(docker, serviceName, settings);

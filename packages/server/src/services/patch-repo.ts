@@ -1,5 +1,5 @@
 import { join } from "node:path";
-import { paths } from "@company/server/constants";
+import { paths } from "@intranet/server/constants";
 import { TRPCError } from "@trpc/server";
 import { quote } from "shell-quote";
 import { execAsync, execAsyncRemote } from "../utils/process/execAsync";

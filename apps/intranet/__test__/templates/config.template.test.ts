@@ -1,6 +1,6 @@
-import type { Schema } from "@company/server/templates";
-import type { CompleteTemplate } from "@company/server/templates/processors";
-import { processTemplate } from "@company/server/templates/processors";
+import type { Schema } from "@intranet/server/templates";
+import type { CompleteTemplate } from "@intranet/server/templates/processors";
+import { processTemplate } from "@intranet/server/templates/processors";
 import { describe, expect, it } from "vitest";
 
 describe("processTemplate", () => {

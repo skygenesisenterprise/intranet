@@ -6,7 +6,7 @@ import {
 	communitySources,
 	db,
 	github,
-} from "@company/server/db";
+} from "@intranet/server/db";
 import {
 	and,
 	count,
@@ -19,7 +19,7 @@ import {
 	or,
 	sql,
 } from "drizzle-orm";
-import { findGitProviderById } from "@company/server/services/git-provider";
+import { findGitProviderById } from "@intranet/server/services/git-provider";
 import {
 	classifyGithubFailure,
 	describeGithubFailure,
@@ -35,9 +35,9 @@ import {
 	mapGithubRepository,
 	resolveAttentionThresholds,
 	summarizeCommunityHealth,
-} from "@company/server/utils/community/mappers";
-import type { Github } from "@company/server/services/github";
-import { authGithub } from "@company/server/utils/providers/github";
+} from "@intranet/server/utils/community/mappers";
+import type { Github } from "@intranet/server/services/github";
+import { authGithub } from "@intranet/server/utils/providers/github";
 import type { Octokit } from "octokit";
 
 /**

@@ -31,7 +31,7 @@ let memberToReturn: ReturnType<typeof mockMemberData> =
 
 let serviceProjectRows: Array<{ projectId: string }> = [];
 
-vi.mock("@company/server/db", () => ({
+vi.mock("@intranet/server/db", () => ({
 	db: {
 		execute: vi.fn(() => Promise.resolve(serviceProjectRows)),
 		query: {
@@ -47,12 +47,12 @@ vi.mock("@company/server/db", () => ({
 	},
 }));
 
-const { db } = await import("@company/server/db");
+const { db } = await import("@intranet/server/db");
 const {
 	checkEnvironmentAccess,
 	checkServicePermissionAndAccess,
 	checkServiceAccess,
-} = await import("@company/server/services/permission");
+} = await import("@intranet/server/services/permission");
 
 const ctx = {
 	user: { id: "user-1" },

@@ -11,7 +11,7 @@ import type {
 	CommunityContributionKind,
 	CommunityEventType,
 	CommunityHealthProfile,
-} from "@company/server/db/schema";
+} from "@intranet/server/db/schema";
 
 /* -------------------------------------------------------------------------- */
 /* Attention rules                                                            */

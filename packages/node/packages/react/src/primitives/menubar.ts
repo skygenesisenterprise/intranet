@@ -6,7 +6,7 @@
  *
  * @example
  * ```tsx
- * import { Menubar } from '@company/kumo/primitives/menubar';
+ * import { Menubar } from '@intranet/kumo/primitives/menubar';
  * ```
  */
 

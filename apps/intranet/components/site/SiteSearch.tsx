@@ -90,7 +90,7 @@ export function SiteSearch({
 				>
 					<Dialog.Title className="sr-only">Search Sky Genesis Enterprise</Dialog.Title>
 					<Dialog.Description id="site-search-description" className="sr-only">
-						Search products, solutions, pricing, infrastructure and company pages.
+						Search products, solutions, pricing, infrastructure and intranet pages.
 					</Dialog.Description>
 					<div className="flex items-center gap-2 border-b border-border px-3">
 						<Search className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />

@@ -7,8 +7,8 @@ import {
 	findEnvironmentsByProjectId,
 	isManagedCloud,
 	updateEnvironmentById,
-} from "@company/server";
-import { db } from "@company/server/db";
+} from "@intranet/server";
+import { db } from "@intranet/server/db";
 import {
 	addNewEnvironment,
 	checkEnvironmentAccess,
@@ -16,7 +16,7 @@ import {
 	checkEnvironmentDeletionPermission,
 	checkPermission,
 	findMemberByUserId,
-} from "@company/server/services/permission";
+} from "@intranet/server/services/permission";
 import { TRPCError } from "@trpc/server";
 import { and, desc, eq, ilike, or, sql } from "drizzle-orm";
 import { z } from "zod";

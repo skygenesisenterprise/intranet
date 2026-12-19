@@ -2,7 +2,7 @@ import os from "node:os";
 import {
 	getServerIpCandidates,
 	validateDomain,
-} from "@company/server/services/domain";
+} from "@intranet/server/services/domain";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
@@ -21,19 +21,19 @@ vi.mock("node:dns", () => ({
 	},
 }));
 
-vi.mock("@company/server/utils/process/execAsync", () => ({
+vi.mock("@intranet/server/utils/process/execAsync", () => ({
 	execAsyncRemote: mocks.execAsyncRemote,
 }));
 
-vi.mock("@company/server/services/server", () => ({
+vi.mock("@intranet/server/services/server", () => ({
 	findServerById: mocks.findServerById,
 }));
 
-vi.mock("@company/server/services/web-server-settings", () => ({
+vi.mock("@intranet/server/services/web-server-settings", () => ({
 	getWebServerSettings: mocks.getWebServerSettings,
 }));
 
-vi.mock("@company/server/wss/utils", () => ({
+vi.mock("@intranet/server/wss/utils", () => ({
 	getPublicIpWithFallback: mocks.getPublicIpWithFallback,
 }));
 
@@ -67,7 +67,7 @@ describe("getServerIpCandidates", () => {
 		);
 	});
 
-	it("includes every address assigned to the local Notploy host", async () => {
+	it("includes every address assigned to the local Intranet host", async () => {
 		mocks.getWebServerSettings.mockResolvedValue({
 			serverIp: "10.0.0.10",
 		});
@@ -158,7 +158,7 @@ describe("validateDomain", () => {
 			reason: expect.stringContaining("local DNS"),
 		});
 		await expect(
-			validateDomain("gitlab.notploy.local"),
+			validateDomain("gitlab.intranet.local"),
 		).resolves.toMatchObject({
 			isValid: true,
 			skipped: true,

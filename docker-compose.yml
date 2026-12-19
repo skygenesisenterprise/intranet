@@ -1,6 +1,6 @@
-# Company — root Docker Compose stack.
+# Intranet — root Docker Compose stack.
 #
-# This is the single entry point for running Company from the repository root.
+# This is the single entry point for running Intranet from the repository root.
 # It builds the root `Dockerfile` and exposes the dashboard in the browser.
 #
 # Exactly four services:
@@ -18,7 +18,7 @@
 # Profiles and environments
 # ---------------------------------------------------------------------------
 #   prod   docker compose --profile prod up -d --build    (default, COMPOSE_PROFILES)
-#   dev    COMPANY_MODE=development COMPANY_BUILD_TARGET=dev \
+#   dev    INTRANET_MODE=development INTRANET_BUILD_TARGET=dev \
 #          NODE_ENV=development docker compose --profile dev up --build --watch
 #
 # `make docker-up` (prod) and `make docker-dev` (dev) set that whole
@@ -27,15 +27,15 @@
 #
 # Each service belongs to both profiles and reads its mode from the environment:
 #
-#   COMPANY_MODE          production | development (entrypoint behaviour)
-#   COMPANY_BUILD_TARGET  api | client (prod) or dev (hot reload)
+#   INTRANET_MODE          production | development (entrypoint behaviour)
+#   INTRANET_BUILD_TARGET  api | client (prod) or dev (hot reload)
 #   NODE_ENV                        production | development
 #
-# `COMPANY_BUILD_TARGET` therefore has a different default per service:
+# `INTRANET_BUILD_TARGET` therefore has a different default per service:
 # unset means "build this service's production target", `dev` means "build the
 # development stage", which ships the sources and dependencies the dev servers need.
 #
-# In development the client bind-mounts `apps/company` and `packages` over the
+# In development the client bind-mounts `apps/intranet` and `packages` over the
 # sources baked into the dev image, exactly like web/docker-compose.yml does for
 # the website: `next dev` sees an edit the moment it is saved, with no `compose
 # watch` process required and no copy delay. The image keeps its own node_modules
@@ -57,9 +57,9 @@
 # NEXT_PUBLIC_API_URL (baked into the browser bundle at build time).
 #
 # Only these two ports are published. PostgreSQL and Redis are reachable exclusively on
-# the `company-internal` network.
+# the `intranet-internal` network.
 
-name: company
+name: intranet
 
 # Shared backend configuration: the `api` service owns the credentials and the
 # migrations, in both modes.
@@ -68,7 +68,7 @@ x-api-environment: &api-environment
   TZ: ${TZ:-UTC}
   # --- PostgreSQL ----------------------------------------------------------
   # `postgres` is the internal service name — never localhost from inside a container.
-  DATABASE_URL: postgres://${POSTGRES_USER:-company}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required — see .env.example}@postgres:5432/${POSTGRES_DB:-company}
+  DATABASE_URL: postgres://${POSTGRES_USER:-intranet}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required — see .env.example}@postgres:5432/${POSTGRES_DB:-intranet}
   POSTGRES_HOST: postgres
   POSTGRES_PORT: "5432"
   # --- Redis ---------------------------------------------------------------
@@ -80,12 +80,12 @@ x-api-environment: &api-environment
   BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?BETTER_AUTH_SECRET is required — see .env.example}
   # Auth callbacks and cookies must use the origin the browser actually visits.
   # localhost:3000 stays trusted for direct access.
-  BETTER_AUTH_URL: ${BETTER_AUTH_URL:-http://dash.company.localhost}
-  BETTER_AUTH_TRUSTED_ORIGINS: ${BETTER_AUTH_TRUSTED_ORIGINS:-http://dash.company.localhost,http://localhost:3000,http://127.0.0.1:3000}
+  BETTER_AUTH_URL: ${BETTER_AUTH_URL:-http://dash.intranet.localhost}
+  BETTER_AUTH_TRUSTED_ORIGINS: ${BETTER_AUTH_TRUSTED_ORIGINS:-http://dash.intranet.localhost,http://localhost:3000,http://127.0.0.1:3000}
   # --- Runtime environment -------------------------------------------------
   # Single image and stack. Makefile sets the mode-specific values.
-  COMPANY_FLAVOR: ${COMPANY_FLAVOR:-company}
-  COMPANY_PRODUCT: ${COMPANY_PRODUCT:-company}
+  INTRANET_FLAVOR: ${INTRANET_FLAVOR:-intranet}
+  INTRANET_PRODUCT: ${INTRANET_PRODUCT:-intranet}
   IS_CLOUD: ${IS_CLOUD:-false}
   # Browser-facing origin of the API, used for the WebSocket connection.
   NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:4000}
@@ -102,21 +102,21 @@ services:
   # GROUP 1 — DATABASE
   #
   # PostgreSQL 16, official image. No host port is published: only the services
-  # attached to `company-internal` can reach it.
+  # attached to `intranet-internal` can reach it.
   # -------------------------------------------------------------------------
   postgres:
     profiles: ["prod", "dev"]
     image: postgres:16-alpine
-    container_name: company-postgres
+    container_name: intranet-postgres
     restart: unless-stopped
     environment:
-      POSTGRES_USER: ${POSTGRES_USER:-company}
+      POSTGRES_USER: ${POSTGRES_USER:-intranet}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required — see .env.example}
-      POSTGRES_DB: ${POSTGRES_DB:-company}
+      POSTGRES_DB: ${POSTGRES_DB:-intranet}
       # Deterministic encoding, independent from the host locale.
       POSTGRES_INITDB_ARGS: ${POSTGRES_INITDB_ARGS:---encoding=UTF8}
     volumes:
-      - company-postgres-data:/var/lib/postgresql/data
+      - intranet-postgres-data:/var/lib/postgresql/data
     healthcheck:
       test:
         [
@@ -128,7 +128,7 @@ services:
       retries: 10
       start_period: 15s
     networks:
-      - company
+      - intranet
 
   # -------------------------------------------------------------------------
   # GROUP 2 — CACHE / QUEUE
@@ -140,7 +140,7 @@ services:
   redis:
     profiles: ["prod", "dev"]
     image: redis:7-alpine
-    container_name: company-redis
+    container_name: intranet-redis
     restart: unless-stopped
     environment:
       REDIS_PASSWORD: ${REDIS_PASSWORD:?REDIS_PASSWORD is required — see .env.example}
@@ -149,7 +149,7 @@ services:
       - -c
       - exec redis-server --appendonly yes --appendfsync everysec --requirepass "$${REDIS_PASSWORD}"
     volumes:
-      - company-redis-data:/data
+      - intranet-redis-data:/data
     healthcheck:
       test:
         [
@@ -161,7 +161,7 @@ services:
       retries: 10
       start_period: 10s
     networks:
-      - company
+      - intranet
 
   # -------------------------------------------------------------------------
   # GROUP 3 — FRONTEND
@@ -169,7 +169,7 @@ services:
   # Next.js dashboard. `next start` in production, `next dev` in development. Both
   # are the same platform image: `platform` is the production target, `dev` ships
   # the sources and dependencies the dev server watches. The target comes from
-  # COMPANY_BUILD_TARGET, the mode from COMPANY_MODE.
+  # INTRANET_BUILD_TARGET, the mode from INTRANET_MODE.
   #
   # Deliberately without DATABASE_URL or REDIS_URL — even a mistakenly reached API
   # route cannot run backend work in this container.
@@ -179,14 +179,14 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-      target: ${COMPANY_BUILD_TARGET:-platform}
+      target: ${INTRANET_BUILD_TARGET:-platform}
       args:
         # Baked into the browser bundle: origin used for the WebSocket connection.
         NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:4000}
-        COMPANY_VERSION: ${COMPANY_VERSION:-latest}
+        INTRANET_VERSION: ${INTRANET_VERSION:-latest}
     # Same image as `api`; role decides what the container runs.
-    image: ${COMPANY_IMAGE:-ghcr.io/skygenesisenterprise/company}:${COMPANY_VERSION:-latest}
-    container_name: company-client
+    image: ${INTRANET_IMAGE:-ghcr.io/skygenesisenterprise/intranet}:${INTRANET_VERSION:-latest}
+    container_name: intranet-client
     restart: unless-stopped
     environment:
       # The dashboard renders pages server-side: getServerSideProps queries the
@@ -195,8 +195,8 @@ services:
       <<: *api-environment
       NODE_ENV: ${NODE_ENV:-production}
       # Selects the frontend role in the shared entrypoint.
-      COMPANY_ROLE: client
-      COMPANY_MODE: ${COMPANY_MODE:-production}
+      INTRANET_ROLE: client
+      INTRANET_MODE: ${INTRANET_MODE:-production}
       PORT: 3000
       HOST: 0.0.0.0
       TZ: ${TZ:-UTC}
@@ -211,11 +211,11 @@ services:
       WATCHPACK_POLLING: "true"
     ports:
       # Host port is configurable; the container always listens on 3000.
-      - "${COMPANY_PORT:-3000}:3000"
+      - "${INTRANET_PORT:-3000}:3000"
       # Also served on port 80 so the dashboard is reachable at
-      # http://dash.company.localhost: browsers resolve every *.localhost
+      # http://dash.intranet.localhost: browsers resolve every *.localhost
       # name to loopback (RFC 6761), so no /etc/hosts entry is needed.
-      - "${COMPANY_DASH_PORT:-80}:3000"
+      - "${INTRANET_DASH_PORT:-80}:3000"
     depends_on:
       api:
         # The client is an independent Next.js process: in development it must
@@ -242,18 +242,18 @@ services:
       # These paths only exist in the `dev` build target; the production target
       # runs from `/app` and never reads `/usr/src/app`, so the mounts are inert
       # there.
-      - ./apps/company:/usr/src/app/apps/company
+      - ./apps/intranet:/usr/src/app/apps/intranet
       - ./packages:/usr/src/app/packages
       # Dependencies and dev build state stay owned by the image: the host
       # node_modules holds native modules built for another platform. Anonymous
       # volumes are initialised from the image, so pnpm's symlinks keep
       # resolving in it.
-      - /usr/src/app/apps/company/node_modules
+      - /usr/src/app/apps/intranet/node_modules
       # Next 16 separates the outputs: `next dev` writes to `.next/dev` while
       # `next build` keeps `.next`. Mount exactly the development subtree, so the
       # dev server owns its compilation cache and never picks up a stale host
       # `.next` (or another platform's production build) through the bind mount.
-      - /usr/src/app/apps/company/.next/dev
+      - /usr/src/app/apps/intranet/.next/dev
     develop:
       # Code changes are live through the bind mount above; only a lockfile change
       # needs a rebuild of the dev image.
@@ -261,20 +261,20 @@ services:
         - action: rebuild
           path: pnpm-lock.yaml
     networks:
-      - company
+      - intranet
 
   # -------------------------------------------------------------------------
   # GROUP 4 — BACKEND
   #
   # Node server: tRPC and OpenAPI routes, better-auth, WebSockets, BullMQ workers
   # and cron jobs. It owns both dependency connections and closes them on SIGTERM.
-  # Same image as `client` (`COMPANY_IMAGE`), role `api`: `node
+  # Same image as `client` (`INTRANET_IMAGE`), role `api`: `node
   # dist/server.mjs` in production, `tsx watch server/server.ts` in development
   # (reloads in place on source changes, `packages/server` included), chosen by
-  # COMPANY_BUILD_TARGET.
+  # INTRANET_BUILD_TARGET.
   #
   # It is the only service with PostgreSQL and Redis credentials, and the only one
-  # that applies migrations: once at startup (COMPANY_RUN_MIGRATIONS=1,
+  # that applies migrations: once at startup (INTRANET_RUN_MIGRATIONS=1,
   # the default) so a deployment never starts against a stale schema. Scaling the
   # API horizontally means setting that to 0 and running `make migrate` once.
   # -------------------------------------------------------------------------
@@ -283,21 +283,21 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-      target: ${COMPANY_BUILD_TARGET:-platform}
+      target: ${INTRANET_BUILD_TARGET:-platform}
       args:
-        COMPANY_VERSION: ${COMPANY_VERSION:-latest}
-        COMPANY_FLAVOR: ${COMPANY_FLAVOR:-company}
-        COMPANY_PRODUCT: ${COMPANY_PRODUCT:-company}
-    image: ${COMPANY_IMAGE:-ghcr.io/skygenesisenterprise/company}:${COMPANY_VERSION:-latest}
-    container_name: company-api
+        INTRANET_VERSION: ${INTRANET_VERSION:-latest}
+        INTRANET_FLAVOR: ${INTRANET_FLAVOR:-intranet}
+        INTRANET_PRODUCT: ${INTRANET_PRODUCT:-intranet}
+    image: ${INTRANET_IMAGE:-ghcr.io/skygenesisenterprise/intranet}:${INTRANET_VERSION:-latest}
+    container_name: intranet-api
     restart: unless-stopped
     environment:
       <<: *api-environment
       # Selects the backend role in the shared entrypoint.
-      COMPANY_ROLE: api
-      COMPANY_MODE: ${COMPANY_MODE:-production}
+      INTRANET_ROLE: api
+      INTRANET_MODE: ${INTRANET_MODE:-production}
       # Single API instance: it owns the migrations of this deployment.
-      COMPANY_RUN_MIGRATIONS: ${COMPANY_RUN_MIGRATIONS:-1}
+      INTRANET_RUN_MIGRATIONS: ${INTRANET_RUN_MIGRATIONS:-1}
       PORT: 4000
       HOST: 0.0.0.0
       NEXT_TELEMETRY_DISABLED: "1"
@@ -305,7 +305,7 @@ services:
       WATCHPACK_POLLING: ${DEV_POLLING:-false}
     ports:
       # Published so the browser can open the WebSocket connection (and for API clients).
-      - "${COMPANY_API_PORT:-4000}:4000"
+      - "${INTRANET_API_PORT:-4000}:4000"
     depends_on:
       postgres:
         condition: service_healthy
@@ -329,8 +329,8 @@ services:
       # node_modules and its build output.
       watch:
         - action: sync
-          path: ./apps/company
-          target: /usr/src/app/apps/company
+          path: ./apps/intranet
+          target: /usr/src/app/apps/intranet
           ignore:
             - .next/
             - node_modules/
@@ -349,20 +349,20 @@ services:
         - action: rebuild
           path: pnpm-lock.yaml
     networks:
-      - company
+      - intranet
 
 volumes:
   # Application data. Deleting these volumes destroys the database and the queued
   # jobs; `docker compose down` alone preserves them.
-  company-postgres-data:
-    name: company-postgres-data
-  company-redis-data:
-    name: company-redis-data
+  intranet-postgres-data:
+    name: intranet-postgres-data
+  intranet-redis-data:
+    name: intranet-redis-data
 
 networks:
   # Single internal bridge network. PostgreSQL and Redis are reachable only through
   # it; it is not `internal: true` because the API needs outbound access (git
   # providers, OAuth, AI providers, notifications).
-  company:
-    name: company-internal
+  intranet:
+    name: intranet-internal
     driver: bridge

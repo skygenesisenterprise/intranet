@@ -1,4 +1,4 @@
-import { shouldDeploy } from "@company/server";
+import { shouldDeploy } from "@intranet/server";
 import { describe, expect, it } from "vitest";
 
 describe("shouldDeploy", () => {

@@ -1,4 +1,4 @@
-import type { gitProvider } from "@company/server/db/schema";
+import type { gitProvider } from "@intranet/server/db/schema";
 import { bitbucketGitProviderAdapter } from "./bitbucket";
 import { giteaGitProviderAdapter } from "./gitea";
 import { githubGitProviderAdapter } from "./github";

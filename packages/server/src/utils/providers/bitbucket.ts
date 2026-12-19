@@ -1,14 +1,14 @@
 import { join } from "node:path";
-import { paths } from "@company/server/constants";
+import { paths } from "@intranet/server/constants";
 import type {
 	apiBitbucketTestConnection,
 	apiFindBitbucketBranches,
-} from "@company/server/db/schema";
+} from "@intranet/server/db/schema";
 import {
 	type Bitbucket,
 	findBitbucketById,
-} from "@company/server/services/bitbucket";
-import type { InferResultType } from "@company/server/types/with";
+} from "@intranet/server/services/bitbucket";
+import type { InferResultType } from "@intranet/server/types/with";
 import { TRPCError } from "@trpc/server";
 import { quote } from "shell-quote";
 import type { z } from "zod";
@@ -292,7 +292,7 @@ export const testBitbucketConnection = async (
  *
  * Bitbucket has no application-install model, so the connection is a static
  * Atlassian API token (or an app password) plus the workspace to act in. That
- * has two consequences the rest of Company has to know about: the identity is
+ * has two consequences the rest of Intranet has to know about: the identity is
  * the Atlassian account, and repositories are always scoped to a workspace —
  * which is why `organizations` and `webhooks` are reported as unsupported.
  */

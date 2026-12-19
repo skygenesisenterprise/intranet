@@ -1,9 +1,9 @@
-import { db } from "@company/server/db";
+import { db } from "@intranet/server/db";
 import {
 	type VaultProviderConfig,
 	vaultProvider,
 	vaultSecret,
-} from "@company/server/db/schema";
+} from "@intranet/server/db/schema";
 import { eq, inArray } from "drizzle-orm";
 import { awsClient } from "./aws";
 import { awsParameterStoreClient } from "./aws-parameter-store";

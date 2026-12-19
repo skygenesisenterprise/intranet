@@ -1,5 +1,5 @@
-import type { ApplicationNested } from "@company/server/utils/builders";
-import { getRailpackCommand } from "@company/server/utils/builders/railpack";
+import type { ApplicationNested } from "@intranet/server/utils/builders";
+import { getRailpackCommand } from "@intranet/server/utils/builders/railpack";
 import { describe, expect, it } from "vitest";
 
 const createApplication = (

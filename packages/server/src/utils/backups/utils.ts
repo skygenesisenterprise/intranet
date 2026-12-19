@@ -1,6 +1,6 @@
-import { logger } from "@company/server/lib/logger";
-import type { BackupSchedule } from "@company/server/services/backup";
-import type { Destination } from "@company/server/services/destination";
+import { logger } from "@intranet/server/lib/logger";
+import type { BackupSchedule } from "@intranet/server/services/backup";
+import type { Destination } from "@intranet/server/services/destination";
 import { scheduledJobs, scheduleJob } from "node-schedule";
 import { quote } from "shell-quote";
 import { keepLatestNBackups } from ".";

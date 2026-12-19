@@ -10,7 +10,7 @@
 		"jsx": "react-jsx",
 		"paths": {
 			"@/*": ["./*"],
-			"@company/server/*": ["../../packages/server/src/*"]
+			"@intranet/server/*": ["../../packages/server/src/*"]
 		}
 	},
 	"exclude": ["node_modules", "dist"]

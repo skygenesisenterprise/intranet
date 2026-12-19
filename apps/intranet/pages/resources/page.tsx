@@ -8,7 +8,7 @@ import Link from "next/link";
 export const metadata: Metadata = pageMetadata({
 	title: "Resources",
 	description:
-		"Company documentation, API reference, tutorials, blog, support routes and service status.",
+		"Intranet documentation, API reference, tutorials, blog, support routes and service status.",
 	path: "/resources",
 });
 
@@ -69,7 +69,7 @@ export default function ResourcesPage() {
 			<CtaBand
 				title="Cannot find an answer?"
 				description="Send the product, region and a short description of the problem. Account-specific requests are handled through the support channel in your agreement."
-				primary={{ href: "/company/contact", label: "Contact us" }}
+				primary={{ href: "/intranet/contact", label: "Contact us" }}
 				secondary={{ href: "/resources/support", label: "Support routes" }}
 			/>
 		</>

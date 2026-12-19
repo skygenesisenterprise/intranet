@@ -3,7 +3,7 @@ import {
 	cleanupAll,
 	isExternalJobsEnabled,
 	sendDockerCleanupNotifications,
-} from "@company/server";
+} from "@intranet/server";
 import { scheduledJobs, scheduleJob } from "node-schedule";
 import { removeJob, schedule } from "./backup";
 

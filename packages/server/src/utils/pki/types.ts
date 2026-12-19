@@ -1,14 +1,14 @@
 /**
- * Company Instance Identity & Certificate Authority — domain model.
+ * Intranet Instance Identity & Certificate Authority — domain model.
  *
  * This module is intentionally separate from:
  *  - `utils/tls/certificate` (application TLS certificates served by Traefik), and
  *  - `utils/identity` (human/IdP identity providers: OIDC, SAML, LDAP).
  *
  * It answers the two distinct questions of issue #75:
- *  - **Identity** — *who is this Company instance?* → a locally generated key
+ *  - **Identity** — *who is this Intranet instance?* → a locally generated key
  *    pair and its X.509 certificate.
- *  - **Entitlement** — *what is it authorized to use?* → a Company-signed token
+ *  - **Entitlement** — *what is it authorized to use?* → a Intranet-signed token
  *    that grants a product and its capabilities.
  *
  * Identity is not licensing: a valid certificate never by itself grants a
@@ -16,19 +16,19 @@
  */
 
 /**
- * Company distribution/flavor running on the host.
+ * Intranet distribution/flavor running on the host.
  *
  * `self` is free and autonomous: it bootstraps a local trust anchor and needs no
- * contact with Company services. `cloud` and `console` are protected products
- * that require a Company-signed entitlement.
+ * contact with Intranet services. `cloud` and `console` are protected products
+ * that require a Intranet-signed entitlement.
  */
-export const companyProducts = ["self", "cloud", "console"] as const;
-export type CompanyProduct = (typeof companyProducts)[number];
+export const intranetProducts = ["self", "cloud", "console"] as const;
+export type IntranetProduct = (typeof intranetProducts)[number];
 
-export const companyProductLabels: Record<CompanyProduct, string> = {
+export const intranetProductLabels: Record<IntranetProduct, string> = {
 	self: "Self-hosted",
-	cloud: "Company Cloud",
-	console: "Company Console",
+	cloud: "Intranet Cloud",
+	console: "Intranet Console",
 };
 
 /**
@@ -39,7 +39,7 @@ export const companyProductLabels: Record<CompanyProduct, string> = {
  * naturally. The set is closed and validated: an unknown capability is never
  * trusted because it arrived in a token.
  */
-export const companyCapabilities = [
+export const intranetCapabilities = [
 	"self.hosted",
 	"self.local-registry",
 	"self.offline",
@@ -50,12 +50,12 @@ export const companyCapabilities = [
 	"console.fleet",
 	"console.remote-management",
 ] as const;
-export type CompanyCapability = (typeof companyCapabilities)[number];
+export type IntranetCapability = (typeof intranetCapabilities)[number];
 
 /** Capabilities granted by default to each product. */
 export const productCapabilities: Record<
-	CompanyProduct,
-	readonly CompanyCapability[]
+	IntranetProduct,
+	readonly IntranetCapability[]
 > = {
 	self: ["self.hosted", "self.local-registry", "self.offline"],
 	cloud: ["cloud.control-plane", "cloud.managed-services", "cloud.fleet"],
@@ -67,28 +67,28 @@ export const productCapabilities: Record<
 };
 
 /**
- * Products that must present a Company-signed entitlement. `self` is deliberately
+ * Products that must present a Intranet-signed entitlement. `self` is deliberately
  * absent: self-hosted must keep working with no online dependency.
  */
-export const protectedProducts: readonly CompanyProduct[] = [
+export const protectedProducts: readonly IntranetProduct[] = [
 	"cloud",
 	"console",
 ];
 
-export const isCompanyProduct = (value: string): value is CompanyProduct =>
-	(companyProducts as readonly string[]).includes(value);
+export const isIntranetProduct = (value: string): value is IntranetProduct =>
+	(intranetProducts as readonly string[]).includes(value);
 
-export const isCompanyCapability = (
+export const isIntranetCapability = (
 	value: string,
-): value is CompanyCapability =>
-	(companyCapabilities as readonly string[]).includes(value);
+): value is IntranetCapability =>
+	(intranetCapabilities as readonly string[]).includes(value);
 
 /**
  * Private-extension OID carrying the instance identity document in the X.509
- * certificate. The pen is a placeholder until Company's IANA PEN is assigned;
+ * certificate. The pen is a placeholder until Intranet's IANA PEN is assigned;
  * it only has to stay stable for the lifetime of issued certificates.
  */
-export const COMPANY_IDENTITY_EXTENSION_OID = "1.3.6.1.4.1.99999.1.1";
+export const INTRANET_IDENTITY_EXTENSION_OID = "1.3.6.1.4.1.99999.1.1";
 
 /** Version of the instance identity extension payload. */
 export const INSTANCE_IDENTITY_EXTENSION_VERSION = 1;
@@ -96,23 +96,23 @@ export const INSTANCE_IDENTITY_EXTENSION_VERSION = 1;
 /**
  * Trust anchor a certificate chains to.
  *  - `local` — the instance's own self-signed CA (self-hosted).
- *  - `company` — a Company-issued CA (cloud/console, managed servers).
+ *  - `intranet` — a Intranet-issued CA (cloud/console, managed servers).
  */
-export type TrustAnchorKind = "local" | "company";
+export type TrustAnchorKind = "local" | "intranet";
 
 /**
  * Payload embedded in the instance certificate extension. It is *self-asserted
  * identity metadata* (signed by the local CA), not an authorization: the
- * authoritative entitlement travels in a separate Company-signed token.
+ * authoritative entitlement travels in a separate Intranet-signed token.
  */
 export interface InstanceIdentityDocument {
 	version: number;
 	/** Stable random identifier of this installation. */
 	instanceId: string;
 	/** Product the instance was bootstrapped as. */
-	product: CompanyProduct;
+	product: IntranetProduct;
 	/** Capabilities the instance believes it is entitled to. */
-	capabilities: CompanyCapability[];
+	capabilities: IntranetCapability[];
 	/** SHA-256 fingerprint (hex) of the instance public key. */
 	subjectKeyFingerprint: string;
 	/** ISO-8601 creation timestamp. */
@@ -122,8 +122,8 @@ export interface InstanceIdentityDocument {
 /** Public metadata extracted from an instance certificate. */
 export interface InstanceCertificateInfo {
 	instanceId: string;
-	product: CompanyProduct;
-	capabilities: CompanyCapability[];
+	product: IntranetProduct;
+	capabilities: IntranetCapability[];
 	subjectKeyFingerprint: string;
 	createdAt: string;
 	serialNumber: string;
@@ -181,8 +181,8 @@ export interface IdentityDiagnostic {
 /** Public, secret-free description of an installation identity. */
 export interface InstanceIdentity {
 	instanceId: string;
-	product: CompanyProduct;
-	capabilities: CompanyCapability[];
+	product: IntranetProduct;
+	capabilities: IntranetCapability[];
 	status: InstanceIdentityStatus;
 	trustAnchor: TrustAnchorKind;
 	createdAt: string;
@@ -195,15 +195,15 @@ export interface InstanceIdentity {
 
 /**
  * A signed authorization that answers "what are you authorized to use?".
- * Produced by Company's entitlement issuing authority and verified locally with
+ * Produced by Intranet's entitlement issuing authority and verified locally with
  * its public key. It is bound to the instance public key so it cannot be copied
  * to another instance.
  */
 export interface EntitlementPayload {
 	version: number;
 	instanceId: string;
-	product: CompanyProduct;
-	capabilities: CompanyCapability[];
+	product: IntranetProduct;
+	capabilities: IntranetCapability[];
 	/** SHA-256 fingerprint (hex) of the instance public key. */
 	subjectKeyFingerprint: string;
 	issuedAt: string;
@@ -219,7 +219,7 @@ export type EntitlementVerification =
 
 export const TRUST_ANCHOR_LABELS: Record<TrustAnchorKind, string> = {
 	local: "Local instance CA",
-	"company": "Company issuing CA",
+	"intranet": "Intranet issuing CA",
 };
 
 export const INSTANCE_IDENTITY_STATUS_LABELS: Record<

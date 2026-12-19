@@ -1,4 +1,4 @@
-import type { Domain } from "@company/server/services/domain";
+import type { Domain } from "@intranet/server/services/domain";
 import type { ApplicationNested } from "../builders";
 import {
 	createServiceConfig,

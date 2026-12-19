@@ -1,5 +1,5 @@
-import type { OverviewDomain } from "@company/server/services/overview";
-import { sortOverviewDomains } from "@company/server/services/overview";
+import type { OverviewDomain } from "@intranet/server/services/overview";
+import { sortOverviewDomains } from "@intranet/server/services/overview";
 import { describe, expect, test } from "vitest";
 
 const makeDomain = (overrides: Partial<OverviewDomain>): OverviewDomain => ({

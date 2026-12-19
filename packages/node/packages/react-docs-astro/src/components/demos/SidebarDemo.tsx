@@ -4,7 +4,7 @@ import {
   DropdownMenu,
   Breadcrumbs,
   type SidebarState,
-} from "@company/kumo";
+} from "@intranet/kumo";
 import {
   HouseIcon,
   GlobeIcon,
@@ -66,14 +66,14 @@ function BrandLogo() {
     <div className="flex w-full min-w-0 items-center gap-2 px-3 transition-[padding] duration-(--sidebar-animation-duration) ease-(--sidebar-easing) group-data-[state=collapsed]/sidebar:px-2">
       <CubeIcon className="size-4 shrink-0 text-kumo-brand" weight="duotone" />
       <span className="flex-1 truncate text-sm font-semibold text-kumo-strong">
-        Company
+        Intranet
       </span>
     </div>
   );
 }
 
 const accounts = [
-  { id: "1", name: "Company", icon: CubeIcon },
+  { id: "1", name: "Intranet", icon: CubeIcon },
   { id: "2", name: "Personal", icon: StackIcon },
   { id: "3", name: "Staging", icon: StackSimpleIcon },
 ];
@@ -121,7 +121,7 @@ function AccountSwitcher() {
   );
 }
 
-/** Initials from an account name: "Workers Prod" → "WP", "Company" → "CO". */
+/** Initials from an account name: "Workers Prod" → "WP", "Intranet" → "CO". */
 function initialsFor(name: string) {
   const words = name.trim().split(/\s+/);
   return (

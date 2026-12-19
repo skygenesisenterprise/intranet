@@ -6,7 +6,7 @@
  *
  * @example
  * ```tsx
- * import { Accordion } from '@company/kumo/primitives/accordion';
+ * import { Accordion } from '@intranet/kumo/primitives/accordion';
  * ```
  */
 

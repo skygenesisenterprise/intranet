@@ -1,20 +1,20 @@
 import {
-	type companyDnsConfigSchema,
+	type intranetDnsConfigSchema,
 	proxiableDnsRecordTypes,
-} from "@company/server/db/schema";
+} from "@intranet/server/db/schema";
 import type { z } from "zod";
 import { type DnsClient, dnsFetch } from "./types";
 
-type CompanyConfig = z.infer<typeof companyDnsConfigSchema>;
+type IntranetConfig = z.infer<typeof intranetDnsConfigSchema>;
 
-type CompanyResponse<T> = {
+type IntranetResponse<T> = {
 	success: boolean;
 	errors: { code: number; message: string }[];
 	result: T;
 	result_info?: { page: number; per_page: number; total_pages: number };
 };
 
-const COMPANY_API = "https://github.com/skygenesisenterprise/company";
+const INTRANET_API = "https://github.com/skygenesisenterprise/intranet";
 
 const inlinePriority = (record: {
 	type: string;
@@ -54,7 +54,7 @@ const buildValue = (record: { type: string; content: string }) => {
 		const [priority, weight, port, target] = parts;
 		if (parts.length !== 4 || !target) {
 			throw new Error(
-				`Company: an SRV value must be "priority weight port target", got "${value}"`,
+				`Intranet: an SRV value must be "priority weight port target", got "${value}"`,
 			);
 		}
 		return {
@@ -71,7 +71,7 @@ const buildValue = (record: { type: string; content: string }) => {
 		const match = /^(\d+)\s+(\S+)\s+"?([^"]+)"?$/.exec(value);
 		if (!match) {
 			throw new Error(
-				`Company: a CAA value must be \`flags tag "value"\`, got "${value}"`,
+				`Intranet: a CAA value must be \`flags tag "value"\`, got "${value}"`,
 			);
 		}
 		return {
@@ -87,11 +87,11 @@ const buildValue = (record: { type: string; content: string }) => {
 };
 
 const cfFetch = async <T>(
-	config: CompanyConfig,
+	config: IntranetConfig,
 	path: string,
 	init: RequestInit = {},
 ): Promise<T> => {
-	const response = await dnsFetch(`${COMPANY_API}${path}`, {
+	const response = await dnsFetch(`${INTRANET_API}${path}`, {
 		...init,
 		headers: {
 			Authorization: `Bearer ${config.apiToken.trim()}`,
@@ -100,17 +100,17 @@ const cfFetch = async <T>(
 		},
 	});
 
-	const body = (await response.json()) as CompanyResponse<T>;
+	const body = (await response.json()) as IntranetResponse<T>;
 	if (!response.ok || !body.success) {
 		const detail = body.errors?.map((e) => e.message).join(", ");
 		throw new Error(
-			`Company: request to ${path} failed${detail ? `: ${detail}` : ` (status ${response.status})`}`,
+			`Intranet: request to ${path} failed${detail ? `: ${detail}` : ` (status ${response.status})`}`,
 		);
 	}
 	return body.result;
 };
 
-export const companyClient: DnsClient<CompanyConfig> = {
+export const intranetClient: DnsClient<IntranetConfig> = {
 	async listZones(config) {
 		const zones: { id: string; name: string }[] = [];
 		let page = 1;

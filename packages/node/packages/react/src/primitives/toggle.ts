@@ -6,7 +6,7 @@
  *
  * @example
  * ```tsx
- * import { Toggle } from '@company/kumo/primitives/toggle';
+ * import { Toggle } from '@intranet/kumo/primitives/toggle';
  * ```
  */
 

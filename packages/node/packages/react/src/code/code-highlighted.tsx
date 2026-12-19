@@ -17,7 +17,7 @@ import type { CodeHighlightedProps } from "./types";
  *
  * @example
  * ```tsx
- * import { ShikiProvider, CodeHighlighted } from "@company/kumo/code";
+ * import { ShikiProvider, CodeHighlighted } from "@intranet/kumo/code";
  *
  * <ShikiProvider
  *   engine="javascript"

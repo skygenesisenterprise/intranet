@@ -1,4 +1,4 @@
-import type { linodeDnsConfigSchema } from "@company/server/db/schema";
+import type { linodeDnsConfigSchema } from "@intranet/server/db/schema";
 import type { z } from "zod";
 import {
 	createDnsHttp,

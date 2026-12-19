@@ -1,5 +1,5 @@
 import path from "node:path";
-import { getStaticCommand } from "@company/server/utils/builders/static";
+import { getStaticCommand } from "@intranet/server/utils/builders/static";
 import { nanoid } from "nanoid";
 import { quote } from "shell-quote";
 import { prepareEnvironmentVariablesForShell } from "../docker/utils";

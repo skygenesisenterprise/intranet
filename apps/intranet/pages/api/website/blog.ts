@@ -1,4 +1,4 @@
-import { validateRequest } from "@company/server";
+import { validateRequest } from "@intranet/server";
 import type { NextApiRequest, NextApiResponse } from "next";
 import { createPost } from "@/lib/ghost-admin";
 

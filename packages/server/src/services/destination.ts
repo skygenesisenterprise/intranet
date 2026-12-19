@@ -1,8 +1,8 @@
-import { db } from "@company/server/db";
+import { db } from "@intranet/server/db";
 import {
 	type apiCreateDestination,
 	destinations,
-} from "@company/server/db/schema";
+} from "@intranet/server/db/schema";
 import { TRPCError } from "@trpc/server";
 import { and, eq } from "drizzle-orm";
 import type { z } from "zod";

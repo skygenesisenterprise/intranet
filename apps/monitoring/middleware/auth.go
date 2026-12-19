@@ -4,7 +4,7 @@ import (
 	"strings"
 
 	"github.com/gofiber/fiber/v2"
-	"github.com/skygenesisenterprise/notploy/apps/monitoring/config"
+	"github.com/skygenesisenterprise/intranet/apps/monitoring/config"
 )
 
 func AuthMiddleware() fiber.Handler {

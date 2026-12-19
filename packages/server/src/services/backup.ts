@@ -1,5 +1,5 @@
-import { db } from "@company/server/db";
-import { type apiCreateBackup, backups } from "@company/server/db/schema";
+import { db } from "@intranet/server/db";
+import { type apiCreateBackup, backups } from "@intranet/server/db/schema";
 import { TRPCError } from "@trpc/server";
 import { eq } from "drizzle-orm";
 import type { z } from "zod";

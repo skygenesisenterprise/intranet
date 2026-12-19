@@ -1,4 +1,4 @@
-import type { godaddyDnsConfigSchema } from "@company/server/db/schema";
+import type { godaddyDnsConfigSchema } from "@intranet/server/db/schema";
 import type { z } from "zod";
 import { createDnsHttp, stripTrailingDot, toSubdomain } from "../http";
 import type { DnsClient, DnsRecordInput } from "../types";

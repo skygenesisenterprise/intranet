@@ -1,14 +1,14 @@
-import * as adminService from "@company/server/services/admin";
-import * as applicationService from "@company/server/services/application";
-import { deployApplication } from "@company/server/services/application";
-import * as deploymentService from "@company/server/services/deployment";
-import * as builders from "@company/server/utils/builders";
-import * as notifications from "@company/server/utils/notifications/build-success";
-import * as execProcess from "@company/server/utils/process/execAsync";
-import * as gitProvider from "@company/server/utils/providers/git";
+import * as adminService from "@intranet/server/services/admin";
+import * as applicationService from "@intranet/server/services/application";
+import { deployApplication } from "@intranet/server/services/application";
+import * as deploymentService from "@intranet/server/services/deployment";
+import * as builders from "@intranet/server/utils/builders";
+import * as notifications from "@intranet/server/utils/notifications/build-success";
+import * as execProcess from "@intranet/server/utils/process/execAsync";
+import * as gitProvider from "@intranet/server/utils/providers/git";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-vi.mock("@company/server/db", () => {
+vi.mock("@intranet/server/db", () => {
 	const createChainableMock = (): any => {
 		const chain = {
 			set: vi.fn(() => chain),
@@ -44,10 +44,10 @@ vi.mock("@company/server/db", () => {
 	};
 });
 
-vi.mock("@company/server/services/application", async () => {
+vi.mock("@intranet/server/services/application", async () => {
 	const actual = await vi.importActual<
-		typeof import("@company/server/services/application")
-	>("@company/server/services/application");
+		typeof import("@intranet/server/services/application")
+	>("@intranet/server/services/application");
 	return {
 		...actual,
 		findApplicationById: vi.fn(),
@@ -55,35 +55,35 @@ vi.mock("@company/server/services/application", async () => {
 	};
 });
 
-vi.mock("@company/server/services/admin", () => ({
-	getNotployUrl: vi.fn(),
+vi.mock("@intranet/server/services/admin", () => ({
+	getIntranetUrl: vi.fn(),
 }));
 
-vi.mock("@company/server/services/deployment", () => ({
+vi.mock("@intranet/server/services/deployment", () => ({
 	createDeployment: vi.fn(),
 	updateDeploymentStatus: vi.fn(),
 	updateDeployment: vi.fn(),
 }));
 
-vi.mock("@company/server/utils/providers/git", async () => {
+vi.mock("@intranet/server/utils/providers/git", async () => {
 	const actual = await vi.importActual<
-		typeof import("@company/server/utils/providers/git")
-	>("@company/server/utils/providers/git");
+		typeof import("@intranet/server/utils/providers/git")
+	>("@intranet/server/utils/providers/git");
 	return {
 		...actual,
 		getGitCommitInfo: vi.fn(),
 	};
 });
 
-vi.mock("@company/server/utils/process/execAsync", () => ({
+vi.mock("@intranet/server/utils/process/execAsync", () => ({
 	execAsync: vi.fn(),
 	ExecError: class ExecError extends Error {},
 }));
 
-vi.mock("@company/server/utils/builders", async () => {
+vi.mock("@intranet/server/utils/builders", async () => {
 	const actual = await vi.importActual<
-		typeof import("@company/server/utils/builders")
-	>("@company/server/utils/builders");
+		typeof import("@intranet/server/utils/builders")
+	>("@intranet/server/utils/builders");
 	return {
 		...actual,
 		mechanizeDockerContainer: vi.fn(),
@@ -91,27 +91,27 @@ vi.mock("@company/server/utils/builders", async () => {
 	};
 });
 
-vi.mock("@company/server/utils/notifications/build-success", () => ({
+vi.mock("@intranet/server/utils/notifications/build-success", () => ({
 	sendBuildSuccessNotifications: vi.fn(),
 }));
 
-vi.mock("@company/server/utils/notifications/build-error", () => ({
+vi.mock("@intranet/server/utils/notifications/build-error", () => ({
 	sendBuildErrorNotifications: vi.fn(),
 }));
 
-vi.mock("@company/server/services/rollbacks", () => ({
+vi.mock("@intranet/server/services/rollbacks", () => ({
 	createRollback: vi.fn(),
 }));
 
-import { db } from "@company/server/db";
-import { cloneGitRepository } from "@company/server/utils/providers/git";
+import { db } from "@intranet/server/db";
+import { cloneGitRepository } from "@intranet/server/utils/providers/git";
 
 const createMockApplication = (overrides = {}) => ({
 	applicationId: "test-app-id",
 	name: "Test App",
 	appName: "test-app",
 	sourceType: "git" as const,
-	customGitUrl: "https://github.com/skygenesisenterprise/notploy.git",
+	customGitUrl: "https://github.com/skygenesisenterprise/intranet.git",
 	customGitBranch: "main",
 	customGitSSHKeyId: null,
 	buildType: "nixpacks" as const,
@@ -149,7 +149,7 @@ describe("deployApplication - Command Generation Tests", () => {
 		vi.mocked(applicationService.findApplicationById).mockResolvedValue(
 			createMockApplication() as any,
 		);
-		vi.mocked(adminService.getNotployUrl).mockResolvedValue(
+		vi.mocked(adminService.getIntranetUrl).mockResolvedValue(
 			"http://localhost:3000",
 		);
 		vi.mocked(deploymentService.createDeployment).mockResolvedValue(
@@ -183,7 +183,7 @@ describe("deployApplication - Command Generation Tests", () => {
 		const command = await cloneGitRepository(app);
 		console.log(command);
 
-		expect(command).toContain("https://github.com/skygenesisenterprise/notploy.git");
+		expect(command).toContain("https://github.com/skygenesisenterprise/intranet.git");
 		expect(command).not.toContain("--recurse-submodules");
 		expect(command).toContain("--branch main");
 		expect(command).toContain("--depth 1");
@@ -195,7 +195,7 @@ describe("deployApplication - Command Generation Tests", () => {
 		const command = await cloneGitRepository(app);
 
 		expect(command).toContain("--recurse-submodules");
-		expect(command).toContain("https://github.com/skygenesisenterprise/notploy.git");
+		expect(command).toContain("https://github.com/skygenesisenterprise/intranet.git");
 	});
 
 	it("should verify nixpacks command is called with correct app", async () => {
@@ -211,7 +211,7 @@ describe("deployApplication - Command Generation Tests", () => {
 		expect(builders.getBuildCommand).toHaveBeenCalledWith(
 			expect.objectContaining({
 				buildType: "nixpacks",
-				customGitUrl: "https://github.com/skygenesisenterprise/notploy.git",
+				customGitUrl: "https://github.com/skygenesisenterprise/intranet.git",
 				buildPath: "/astro",
 			}),
 		);

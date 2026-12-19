@@ -4,7 +4,7 @@ import {
   Select,
   Checkbox,
   KumoLocaleProvider,
-} from "@company/kumo";
+} from "@intranet/kumo";
 
 export function LabelBasicDemo() {
   return (
@@ -69,7 +69,7 @@ export function LabelFormMixedDemo() {
         placeholder="john@example.com"
         type="email"
       />
-      <Input label="Company" required={false} placeholder="Acme Inc." />
+      <Input label="Intranet" required={false} placeholder="Acme Inc." />
       <Select label="Country" placeholder="Select a country">
         <Select.Option value="us">United States</Select.Option>
         <Select.Option value="uk">United Kingdom</Select.Option>

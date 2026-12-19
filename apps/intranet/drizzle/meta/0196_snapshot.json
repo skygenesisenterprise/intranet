@@ -1721,8 +1721,8 @@
           "notNull": false,
           "default": "'{}'"
         },
-        "detachNotployNetwork": {
-          "name": "detachNotployNetwork",
+        "detachIntranetNetwork": {
+          "name": "detachIntranetNetwork",
           "type": "boolean",
           "primaryKey": false,
           "notNull": true,
@@ -4241,8 +4241,8 @@
           "notNull": false,
           "default": "'{}'"
         },
-        "detachNotployNetwork": {
-          "name": "detachNotployNetwork",
+        "detachIntranetNetwork": {
+          "name": "detachIntranetNetwork",
           "type": "boolean",
           "primaryKey": false,
           "notNull": true,
@@ -4522,8 +4522,8 @@
           "notNull": false,
           "default": "'{}'"
         },
-        "detachNotployNetwork": {
-          "name": "detachNotployNetwork",
+        "detachIntranetNetwork": {
+          "name": "detachIntranetNetwork",
           "type": "boolean",
           "primaryKey": false,
           "notNull": true,
@@ -4781,8 +4781,8 @@
           "notNull": false,
           "default": "'{}'"
         },
-        "detachNotployNetwork": {
-          "name": "detachNotployNetwork",
+        "detachIntranetNetwork": {
+          "name": "detachIntranetNetwork",
           "type": "boolean",
           "primaryKey": false,
           "notNull": true,
@@ -5261,8 +5261,8 @@
           "notNull": false,
           "default": "'{}'"
         },
-        "detachNotployNetwork": {
-          "name": "detachNotployNetwork",
+        "detachIntranetNetwork": {
+          "name": "detachIntranetNetwork",
           "type": "boolean",
           "primaryKey": false,
           "notNull": true,
@@ -5704,15 +5704,15 @@
           "notNull": true,
           "default": false
         },
-        "notployRestart": {
-          "name": "notployRestart",
+        "intranetRestart": {
+          "name": "intranetRestart",
           "type": "boolean",
           "primaryKey": false,
           "notNull": true,
           "default": false
         },
-        "notployBackup": {
-          "name": "notployBackup",
+        "intranetBackup": {
+          "name": "intranetBackup",
           "type": "boolean",
           "primaryKey": false,
           "notNull": true,
@@ -6612,8 +6612,8 @@
           "notNull": false,
           "default": "'{}'"
         },
-        "detachNotployNetwork": {
-          "name": "detachNotployNetwork",
+        "detachIntranetNetwork": {
+          "name": "detachIntranetNetwork",
           "type": "boolean",
           "primaryKey": false,
           "notNull": true,
@@ -7119,8 +7119,8 @@
           "notNull": false,
           "default": "'{}'"
         },
-        "detachNotployNetwork": {
-          "name": "detachNotployNetwork",
+        "detachIntranetNetwork": {
+          "name": "detachIntranetNetwork",
           "type": "boolean",
           "primaryKey": false,
           "notNull": true,
@@ -8810,7 +8810,7 @@
           "type": "jsonb",
           "primaryKey": false,
           "notNull": true,
-          "default": "'{\"server\":{\"type\":\"Notploy\",\"refreshRate\":60,\"port\":4500,\"token\":\"\",\"retentionDays\":2,\"cronJob\":\"\",\"urlCallback\":\"\",\"thresholds\":{\"cpu\":0,\"memory\":0}},\"containers\":{\"refreshRate\":60,\"services\":{\"include\":[],\"exclude\":[]}}}'::jsonb"
+          "default": "'{\"server\":{\"type\":\"Intranet\",\"refreshRate\":60,\"port\":4500,\"token\":\"\",\"retentionDays\":2,\"cronJob\":\"\",\"urlCallback\":\"\",\"thresholds\":{\"cpu\":0,\"memory\":0}},\"containers\":{\"refreshRate\":60,\"services\":{\"include\":[],\"exclude\":[]}}}'::jsonb"
         },
         "whitelabelingConfig": {
           "name": "whitelabelingConfig",
@@ -9080,7 +9080,7 @@
         "application",
         "compose",
         "server",
-        "notploy-server"
+        "intranet-server"
       ]
     },
     "public.shellType": {

@@ -1,7 +1,7 @@
 import {
 	apiCreateNetworkProvider,
 	apiUpdateNetworkProvider,
-} from "@company/server/db/schema";
+} from "@intranet/server/db/schema";
 import { describe, expect, it } from "vitest";
 
 const wireguardConfig = {

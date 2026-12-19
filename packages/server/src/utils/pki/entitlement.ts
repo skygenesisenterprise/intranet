@@ -3,9 +3,9 @@ import {
 	type EntitlementPayload,
 	type EntitlementVerification,
 	INSTANCE_IDENTITY_EXTENSION_VERSION,
-	isCompanyCapability,
-	isCompanyProduct,
-	type CompanyCapability,
+	isIntranetCapability,
+	isIntranetProduct,
+	type IntranetCapability,
 } from "./types";
 
 /**
@@ -13,20 +13,20 @@ import {
  *
  * An entitlement answers "what is this instance authorized to use?" and is
  * deliberately *not* part of the certificate: identity and licensing must stay
- * separate. It is produced by Company's entitlement authority and verified
- * locally against Company's public key, so a `cloud`/`console` install cannot be
+ * separate. It is produced by Intranet's entitlement authority and verified
+ * locally against Intranet's public key, so a `cloud`/`console` install cannot be
  * unlocked by an environment variable alone.
  *
  * Token format (compact, shell-verifiable with `openssl dgst -verify`):
  *
- *   company-entitlement-v1.<base64url(payload)>.<base64url(signature)>
+ *   intranet-entitlement-v1.<base64url(payload)>.<base64url(signature)>
  *
  * The signature is RSASSA-PKCS1-v1_5 over the SHA-256 digest of the exact
  * payload bytes, so any canonicalisation drift invalidates verification rather
  * than silently changing the granted capabilities.
  */
 
-export const ENTITLEMENT_TOKEN_PREFIX = "company-entitlement-v1";
+export const ENTITLEMENT_TOKEN_PREFIX = "intranet-entitlement-v1";
 
 const utf8 = (value: string) => Buffer.from(value, "utf8");
 
@@ -87,7 +87,7 @@ export const parseEntitlementPayload = (
 			reason: "The entitlement payload has no instance id",
 		};
 	}
-	if (typeof raw.product !== "string" || !isCompanyProduct(raw.product)) {
+	if (typeof raw.product !== "string" || !isIntranetProduct(raw.product)) {
 		return { valid: false, reason: `Unknown product: ${String(raw.product)}` };
 	}
 	if (!Array.isArray(raw.capabilities)) {
@@ -97,8 +97,8 @@ export const parseEntitlementPayload = (
 		};
 	}
 	const capabilities = raw.capabilities.filter(
-		(item): item is CompanyCapability =>
-			typeof item === "string" && isCompanyCapability(item),
+		(item): item is IntranetCapability =>
+			typeof item === "string" && isIntranetCapability(item),
 	);
 	if (capabilities.length !== raw.capabilities.length) {
 		return {
@@ -150,13 +150,13 @@ export const parseEntitlementPayload = (
 			subjectKeyFingerprint: raw.subjectKeyFingerprint,
 			issuedAt: raw.issuedAt,
 			expiresAt: raw.expiresAt as string | null,
-			issuer: typeof raw.issuer === "string" ? raw.issuer : "Company",
+			issuer: typeof raw.issuer === "string" ? raw.issuer : "Intranet",
 		},
 	};
 };
 
 /**
- * Signs an entitlement payload with an RS256 private key. Used by Company's
+ * Signs an entitlement payload with an RS256 private key. Used by Intranet's
  * entitlement authority and by tests/tooling; never called by a self-hosted
  * instance.
  */
@@ -173,7 +173,7 @@ export const signEntitlement = (
 };
 
 /**
- * Verifies an entitlement token against Company's public key. Never throws: the
+ * Verifies an entitlement token against Intranet's public key. Never throws: the
  * reason is returned so the runtime can emit a precise diagnostic.
  */
 export const verifyEntitlementToken = (
@@ -214,7 +214,7 @@ export const verifyEntitlementToken = (
 	} catch {
 		return {
 			valid: false,
-			reason: "The Company entitlement public key is invalid",
+			reason: "The Intranet entitlement public key is invalid",
 		};
 	}
 

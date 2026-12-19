@@ -1,4 +1,4 @@
-import type { ApplicationNested, Domain } from "@company/server";
+import type { ApplicationNested, Domain } from "@intranet/server";
 import {
 	buildForwardAuthEnv,
 	createRouterConfig,
@@ -6,7 +6,7 @@ import {
 	deriveCookieSecret,
 	forwardAuthCallbackUrl,
 	forwardAuthMiddlewareName,
-} from "@company/server";
+} from "@intranet/server";
 import { beforeAll, describe, expect, test } from "vitest";
 
 const app = {

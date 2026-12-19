@@ -3,11 +3,11 @@ import {
 	findServerById,
 	isManagedCloud,
 	validateRequest,
-} from "@company/server";
+} from "@intranet/server";
 import {
 	createRedactingLineBuffer,
 	safeErrorMessage,
-} from "@company/server/utils/security/redact";
+} from "@intranet/server/utils/security/redact";
 import { spawn } from "node-pty";
 import { Client, type ClientChannel } from "ssh2";
 import { WebSocketServer } from "ws";

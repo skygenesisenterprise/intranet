@@ -33,7 +33,7 @@ export const webServerSettings = pgTable("webServerSettings", {
 	metricsConfig: jsonb("metricsConfig")
 		.$type<{
 			server: {
-				type: "Company" | "Remote";
+				type: "Intranet" | "Remote";
 				refreshRate: number;
 				port: number;
 				token: string;
@@ -56,7 +56,7 @@ export const webServerSettings = pgTable("webServerSettings", {
 		.notNull()
 		.default({
 			server: {
-				type: "Company",
+				type: "Intranet",
 				refreshRate: 60,
 				port: 4500,
 				token: "",
@@ -148,7 +148,7 @@ export const apiUpdateWebServerSettings = createSchema.partial().extend({
 	metricsConfig: z
 		.object({
 			server: z.object({
-				type: z.enum(["Company", "Remote"]),
+				type: z.enum(["Intranet", "Remote"]),
 				refreshRate: z.number(),
 				port: z.number(),
 				token: z.string(),

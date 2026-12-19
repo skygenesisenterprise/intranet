@@ -1,8 +1,8 @@
-import { db } from "@company/server/db";
+import { db } from "@intranet/server/db";
 import {
 	organization,
 	organizationRole,
-} from "@company/server/db/schema";
+} from "@intranet/server/db/schema";
 import { and, eq } from "drizzle-orm";
 
 /**

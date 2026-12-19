@@ -1,10 +1,10 @@
-import { createRateLimiter } from "@company/server/utils/rate-limit";
+import { createRateLimiter } from "@intranet/server/utils/rate-limit";
 import {
 	adminRole,
 	memberRole,
 	ownerRole,
 	statements,
-} from "@company/server/lib/access-control";
+} from "@intranet/server/lib/access-control";
 import { describe, expect, it } from "vitest";
 
 describe("createRateLimiter", () => {

@@ -1,4 +1,4 @@
-import { db } from "@company/server/db";
+import { db } from "@intranet/server/db";
 import {
 	libsql,
 	mariadb,
@@ -6,13 +6,13 @@ import {
 	mysql,
 	postgres,
 	redis,
-} from "@company/server/db/schema";
-import { deployLibsql } from "@company/server/services/libsql";
-import { deployMariadb } from "@company/server/services/mariadb";
-import { deployMongo } from "@company/server/services/mongo";
-import { deployMySql } from "@company/server/services/mysql";
-import { deployPostgres } from "@company/server/services/postgres";
-import { deployRedis } from "@company/server/services/redis";
+} from "@intranet/server/db/schema";
+import { deployLibsql } from "@intranet/server/services/libsql";
+import { deployMariadb } from "@intranet/server/services/mariadb";
+import { deployMongo } from "@intranet/server/services/mongo";
+import { deployMySql } from "@intranet/server/services/mysql";
+import { deployPostgres } from "@intranet/server/services/postgres";
+import { deployRedis } from "@intranet/server/services/redis";
 import { eq } from "drizzle-orm";
 import { quote } from "shell-quote";
 import { removeService } from "../docker/utils";

@@ -1,7 +1,7 @@
-import { db } from "@company/server/db";
-import { notifications } from "@company/server/db/schema";
-import BuildSuccessEmail from "@company/server/emails/emails/build-success";
-import type { Domain } from "@company/server/services/domain";
+import { db } from "@intranet/server/db";
+import { notifications } from "@intranet/server/db/schema";
+import BuildSuccessEmail from "@intranet/server/emails/emails/build-success";
+import type { Domain } from "@intranet/server/services/domain";
 import { render } from "@react-email/components";
 import { format } from "date-fns";
 import { and, eq } from "drizzle-orm";
@@ -48,7 +48,7 @@ export const sendBuildSuccessNotifications = async ({
 		),
 		with: {
 			email: true,
-			company: true,
+			intranet: true,
 			telegram: true,
 			slack: true,
 			resend: true,
@@ -66,7 +66,7 @@ export const sendBuildSuccessNotifications = async ({
 		const {
 			email,
 			resend,
-			company,
+			intranet,
 			telegram,
 			slack,
 			gotify,
@@ -93,7 +93,7 @@ export const sendBuildSuccessNotifications = async ({
 				if (email) {
 					await sendEmailNotification(
 						email,
-						"Build success for company",
+						"Build success for intranet",
 						template,
 					);
 				}
@@ -101,17 +101,17 @@ export const sendBuildSuccessNotifications = async ({
 				if (resend) {
 					await sendResendNotification(
 						resend,
-						"Build success for company",
+						"Build success for intranet",
 						template,
 					);
 				}
 			}
 
-			if (company) {
+			if (intranet) {
 				const decorate = (decoration: string, text: string) =>
-					`${company.decoration ? decoration : ""} ${text}`.trim();
+					`${intranet.decoration ? decoration : ""} ${text}`.trim();
 
-				await sendDiscordNotification(company, {
+				await sendDiscordNotification(intranet, {
 					title: decorate(">", "`✅` Build Successes"),
 					color: 0x57f287,
 					fields: [
@@ -157,7 +157,7 @@ export const sendBuildSuccessNotifications = async ({
 					],
 					timestamp: date.toISOString(),
 					footer: {
-						text: "Company Build Notification",
+						text: "Intranet Build Notification",
 					},
 				});
 			}
@@ -272,7 +272,7 @@ export const sendBuildSuccessNotifications = async ({
 				await sendMattermostNotification(mattermost, {
 					text: `**✅ Build Success**\n\n**Project:** ${projectName}\n**Application:** ${applicationName}\n**Type:** ${applicationType}\n**Date:** ${format(date, "PP")}\n**Time:** ${format(date, "pp")}\n\n[View Build Details](${buildLink})`,
 					channel: mattermost.channel,
-					username: mattermost.username || "Company",
+					username: mattermost.username || "Intranet",
 				});
 			}
 

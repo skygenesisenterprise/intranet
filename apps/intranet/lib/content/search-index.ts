@@ -3,13 +3,13 @@ import {
 	FAMILY_ORDER,
 	getAllProducts,
 } from "@/lib/domain/queries";
-import { companyPages, infrastructurePages, resourcePages, solutions } from "./pages";
+import { intranetPages, infrastructurePages, resourcePages, solutions } from "./pages";
 
 export type SearchEntry = {
 	title: string;
 	href: string;
 	description: string;
-	group: "Products" | "Solutions" | "Pricing" | "Infrastructure" | "Resources" | "Company";
+	group: "Products" | "Solutions" | "Pricing" | "Infrastructure" | "Resources" | "Intranet";
 };
 
 const products: SearchEntry[] = getAllProducts().map((product) => ({
@@ -56,11 +56,11 @@ const resourceEntries: SearchEntry[] = resourcePages.map((page) => ({
 	group: "Resources",
 }));
 
-const companyEntries: SearchEntry[] = companyPages.map((page) => ({
+const intranetEntries: SearchEntry[] = intranetPages.map((page) => ({
 	title: page.title,
 	href: page.path,
 	description: page.description,
-	group: "Company",
+	group: "Intranet",
 }));
 
 export const searchIndex: SearchEntry[] = [
@@ -70,5 +70,5 @@ export const searchIndex: SearchEntry[] = [
 	...pricingEntries,
 	...infrastructureEntries,
 	...resourceEntries,
-	...companyEntries,
+	...intranetEntries,
 ];

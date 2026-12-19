@@ -1,6 +1,6 @@
-import { db } from "@company/server/db";
-import { notifications } from "@company/server/db/schema";
-import CompanyRestartEmail from "@company/server/emails/emails/company-restart";
+import { db } from "@intranet/server/db";
+import { notifications } from "@intranet/server/db/schema";
+import IntranetRestartEmail from "@intranet/server/emails/emails/intranet-restart";
 import { render } from "@react-email/components";
 import { format } from "date-fns";
 import { eq } from "drizzle-orm";
@@ -19,15 +19,15 @@ import {
 	sendTelegramNotification,
 } from "./utils";
 
-export const sendCompanyRestartNotifications = async () => {
+export const sendIntranetRestartNotifications = async () => {
 	try {
 		const date = new Date();
 		const unixDate = ~~(Number(date) / 1000);
 		const notificationList = await db.query.notifications.findMany({
-			where: eq(notifications.companyRestart, true),
+			where: eq(notifications.intranetRestart, true),
 			with: {
 				email: true,
-				company: true,
+				intranet: true,
 				telegram: true,
 				slack: true,
 				resend: true,
@@ -45,7 +45,7 @@ export const sendCompanyRestartNotifications = async () => {
 			const {
 				email,
 				resend,
-				company,
+				intranet,
 				telegram,
 				slack,
 				gotify,
@@ -60,13 +60,13 @@ export const sendCompanyRestartNotifications = async () => {
 			try {
 				if (email || resend) {
 					const template = await render(
-						CompanyRestartEmail({ date: date.toLocaleString() }),
+						IntranetRestartEmail({ date: date.toLocaleString() }),
 					).catch();
 
 					if (email) {
 						await sendEmailNotification(
 							email,
-							"Company Server Restarted",
+							"Intranet Server Restarted",
 							template,
 						);
 					}
@@ -74,18 +74,18 @@ export const sendCompanyRestartNotifications = async () => {
 					if (resend) {
 						await sendResendNotification(
 							resend,
-							"Company Server Restarted",
+							"Intranet Server Restarted",
 							template,
 						);
 					}
 				}
 
-				if (company) {
+				if (intranet) {
 					const decorate = (decoration: string, text: string) =>
-						`${company.decoration ? decoration : ""} ${text}`.trim();
+						`${intranet.decoration ? decoration : ""} ${text}`.trim();
 
-					await sendDiscordNotification(company, {
-						title: decorate(">", "`✅` Company Server Restarted"),
+					await sendDiscordNotification(intranet, {
+						title: decorate(">", "`✅` Intranet Server Restarted"),
 						color: 0x57f287,
 						fields: [
 							{
@@ -106,7 +106,7 @@ export const sendCompanyRestartNotifications = async () => {
 						],
 						timestamp: date.toISOString(),
 						footer: {
-							text: "Company Restart Notification",
+							text: "Intranet Restart Notification",
 						},
 					});
 				}
@@ -116,7 +116,7 @@ export const sendCompanyRestartNotifications = async () => {
 						`${gotify.decoration ? decoration : ""} ${text}\n`;
 					await sendGotifyNotification(
 						gotify,
-						decorate("✅", "Company Server Restarted"),
+						decorate("✅", "Intranet Server Restarted"),
 						`${decorate("🕒", `Date: ${date.toLocaleString()}`)}`,
 					);
 				}
@@ -124,7 +124,7 @@ export const sendCompanyRestartNotifications = async () => {
 				if (ntfy) {
 					await sendNtfyNotification(
 						ntfy,
-						"Company Server Restarted",
+						"Intranet Server Restarted",
 						"white_check_mark",
 						"",
 						`🕒Date: ${date.toLocaleString()}`,
@@ -134,7 +134,7 @@ export const sendCompanyRestartNotifications = async () => {
 				if (telegram) {
 					await sendTelegramNotification(
 						telegram,
-						`<b>✅ Company Server Restarted</b>\n\n<b>Date:</b> ${format(
+						`<b>✅ Intranet Server Restarted</b>\n\n<b>Date:</b> ${format(
 							date,
 							"PP",
 						)}\n<b>Time:</b> ${format(date, "pp")}`,
@@ -148,7 +148,7 @@ export const sendCompanyRestartNotifications = async () => {
 						attachments: [
 							{
 								color: "#00FF00",
-								pretext: ":white_check_mark: *Company Server Restarted*",
+								pretext: ":white_check_mark: *Intranet Server Restarted*",
 								fields: [
 									{
 										title: "Time",
@@ -163,21 +163,21 @@ export const sendCompanyRestartNotifications = async () => {
 
 				if (mattermost) {
 					await sendMattermostNotification(mattermost, {
-						text: `**✅ Company Server Restarted**\n\n**Date:** ${format(date, "PP")}\n**Time:** ${format(date, "pp")}`,
+						text: `**✅ Intranet Server Restarted**\n\n**Date:** ${format(date, "PP")}\n**Time:** ${format(date, "pp")}`,
 						channel: mattermost.channel,
-						username: mattermost.username || "Company",
+						username: mattermost.username || "Intranet",
 					});
 				}
 
 				if (custom) {
 					try {
 						await sendCustomNotification(custom, {
-							title: "Company Server Restarted",
-							message: "Company server has been restarted successfully",
+							title: "Intranet Server Restarted",
+							message: "Intranet server has been restarted successfully",
 							timestamp: date.toISOString(),
 							date: date.toLocaleString(),
 							status: "success",
-							type: "company-restart",
+							type: "intranet-restart",
 						});
 					} catch (error) {
 						console.log(error);
@@ -204,7 +204,7 @@ export const sendCompanyRestartNotifications = async () => {
 							header: {
 								title: {
 									tag: "plain_text",
-									content: "✅ Company Server Restarted",
+									content: "✅ Intranet Server Restarted",
 								},
 								subtitle: {
 									tag: "plain_text",
@@ -262,14 +262,14 @@ export const sendCompanyRestartNotifications = async () => {
 				if (pushover) {
 					await sendPushoverNotification(
 						pushover,
-						"Company Server Restarted",
+						"Intranet Server Restarted",
 						`Date: ${date.toLocaleString()}`,
 					);
 				}
 
 				if (teams) {
 					await sendTeamsNotification(teams, {
-						title: "✅ Company Server Restarted",
+						title: "✅ Intranet Server Restarted",
 						facts: [
 							{ name: "Status", value: "Successful" },
 							{ name: "Restart Time", value: format(date, "PP pp") },
@@ -281,6 +281,6 @@ export const sendCompanyRestartNotifications = async () => {
 			}
 		}
 	} catch (error) {
-		console.error("[Company] Restart notifications failed:", error);
+		console.error("[Intranet] Restart notifications failed:", error);
 	}
 };

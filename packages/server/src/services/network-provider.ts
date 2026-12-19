@@ -1,4 +1,4 @@
-import { db } from "@company/server/db";
+import { db } from "@intranet/server/db";
 import {
 	type apiCreateNetworkProvider,
 	type NetworkPeerInput,
@@ -6,12 +6,12 @@ import {
 	networkPeer,
 	networkProvider,
 	networkProviderTypes,
-} from "@company/server/db/schema";
+} from "@intranet/server/db/schema";
 import {
 	getNetworkCapabilities,
 	getNetworkProviderCategory,
-} from "@company/server/utils/network";
-import { isValidCidr } from "@company/server/utils/network/cidr";
+} from "@intranet/server/utils/network";
+import { isValidCidr } from "@intranet/server/utils/network/cidr";
 import { TRPCError } from "@trpc/server";
 import { asc, eq } from "drizzle-orm";
 import type { z } from "zod";

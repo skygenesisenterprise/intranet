@@ -1,5 +1,5 @@
-import type { OverviewService } from "@company/server/services/overview";
-import { sortOverviewServices } from "@company/server/services/overview";
+import type { OverviewService } from "@intranet/server/services/overview";
+import { sortOverviewServices } from "@intranet/server/services/overview";
 import { describe, expect, test } from "vitest";
 
 const makeService = (overrides: Partial<OverviewService>): OverviewService => ({

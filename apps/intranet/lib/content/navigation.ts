@@ -35,7 +35,7 @@ export type NavSectionId =
 	| "solutions"
 	| "developers"
 	| "resources"
-	| "company";
+	| "intranet";
 
 export interface NavLink {
 	href: string;
@@ -304,7 +304,7 @@ export const mainNav: NavSection[] = [
 						external: true,
 					},
 					{
-						href: "/company/newsroom",
+						href: "/intranet/newsroom",
 						label: "Newsroom",
 						description: "Announcements and press enquiries",
 					},
@@ -325,7 +325,7 @@ export const mainNav: NavSection[] = [
 						external: true,
 					},
 					{
-						href: "/company/contact",
+						href: "/intranet/contact",
 						label: "Contact",
 						description: "Sales, partnership and security routes",
 					},
@@ -358,9 +358,9 @@ export const mainNav: NavSection[] = [
 		],
 	},
 	{
-		id: "company",
-		label: "Company",
-		href: "/company",
+		id: "intranet",
+		label: "Intranet",
+		href: "/intranet",
 		description:
 			"Sky Genesis Enterprise as an organisation: structure, partners and responsibility.",
 		columns: [
@@ -368,22 +368,22 @@ export const mainNav: NavSection[] = [
 				title: "About SGE",
 				links: [
 					{
-						href: "/company/about",
+						href: "/intranet/about",
 						label: "About us",
 						description: "Who we are and what we build",
 					},
 					{
-						href: "/company/careers",
+						href: "/intranet/careers",
 						label: "Careers",
 						description: "Roles, published when they are open",
 					},
 					{
-						href: "/company/newsroom",
+						href: "/intranet/newsroom",
 						label: "Newsroom",
-						description: "Company and product announcements",
+						description: "Intranet and product announcements",
 					},
 					{
-						href: "/company/contact",
+						href: "/intranet/contact",
 						label: "Contact",
 						description: "Choose the route that matches your request",
 					},
@@ -393,7 +393,7 @@ export const mainNav: NavSection[] = [
 				title: "Partners and ecosystem",
 				links: [
 					{
-						href: "/company/partners",
+						href: "/intranet/partners",
 						label: "Our partners",
 						description: "Infrastructure suppliers and service partners",
 					},
@@ -468,7 +468,7 @@ export const mainNav: NavSection[] = [
 			},
 		],
 		footerLinks: [
-			{ href: "/company", label: "Company overview" },
+			{ href: "/intranet", label: "Intranet overview" },
 			{ href: "/contact-sales", label: "Contact sales" },
 		],
 	},

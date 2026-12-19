@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const getWebServerSettings = vi.fn();
 const findFirstServer = vi.fn();
 
-vi.mock("@company/server/db", () => ({
+vi.mock("@intranet/server/db", () => ({
 	db: {
 		query: {
 			server: {
@@ -13,11 +13,11 @@ vi.mock("@company/server/db", () => ({
 	},
 }));
 
-vi.mock("@company/server/db/schema", () => ({
+vi.mock("@intranet/server/db/schema", () => ({
 	server: {},
 }));
 
-vi.mock("@company/server/services/web-server-settings", () => ({
+vi.mock("@intranet/server/services/web-server-settings", () => ({
 	getWebServerSettings: (...args: unknown[]) => getWebServerSettings(...args),
 }));
 

@@ -1,9 +1,9 @@
-import type { Application } from "@company/server/services/application";
-import type { Environment } from "@company/server/services/environment";
-import type { Mount } from "@company/server/services/mount";
-import type { Port } from "@company/server/services/port";
-import type { Project } from "@company/server/services/project";
-import type { Registry } from "@company/server/services/registry";
+import type { Application } from "@intranet/server/services/application";
+import type { Environment } from "@intranet/server/services/environment";
+import type { Mount } from "@intranet/server/services/mount";
+import type { Port } from "@intranet/server/services/port";
+import type { Project } from "@intranet/server/services/project";
+import type { Registry } from "@intranet/server/services/registry";
 import { relations } from "drizzle-orm";
 import { jsonb, pgTable, serial, text } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";

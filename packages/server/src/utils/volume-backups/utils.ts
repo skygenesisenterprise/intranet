@@ -1,15 +1,15 @@
 import path from "node:path";
-import { paths } from "@company/server/constants";
+import { paths } from "@intranet/server/constants";
 import {
 	createDeploymentVolumeBackup,
 	updateDeploymentStatus,
-} from "@company/server/services/deployment";
-import { findDestinationById } from "@company/server/services/destination";
-import { findVolumeBackupById } from "@company/server/services/volume-backups";
+} from "@intranet/server/services/deployment";
+import { findDestinationById } from "@intranet/server/services/destination";
+import { findVolumeBackupById } from "@intranet/server/services/volume-backups";
 import {
 	execAsync,
 	execAsyncRemote,
-} from "@company/server/utils/process/execAsync";
+} from "@intranet/server/utils/process/execAsync";
 import { scheduledJobs, scheduleJob } from "node-schedule";
 import { getS3Credentials, normalizeS3Path } from "../backups/utils";
 import { sendVolumeBackupNotifications } from "../notifications/volume-backup";

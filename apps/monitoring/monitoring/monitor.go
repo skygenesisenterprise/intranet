@@ -18,8 +18,8 @@ import (
 	"github.com/shirou/gopsutil/v3/mem"
 	"github.com/shirou/gopsutil/v3/net"
 
-	"github.com/skygenesisenterprise/notploy/apps/monitoring/config"
-	"github.com/skygenesisenterprise/notploy/apps/monitoring/database"
+	"github.com/skygenesisenterprise/intranet/apps/monitoring/config"
+	"github.com/skygenesisenterprise/intranet/apps/monitoring/database"
 )
 
 type SystemMetrics struct {

@@ -35,26 +35,26 @@ const Ripple = React.memo(function Ripple({
 		{
 			name: "Hostinger",
 			image: "https://avatars.githubusercontent.com/u/2630767?s=200&v=4",
-			link: "https://www.hostinger.com/vps-hosting?ref=company",
+			link: "https://www.hostinger.com/vps-hosting?ref=intranet",
 			type: "hero",
 		},
 		{
 			name: "LinkDR",
 			image: "linkdr-logo.svg",
-			link: "https://linkdr.com/?ref=company",
+			link: "https://linkdr.com/?ref=intranet",
 			type: "supporting",
 		},
 		{
 			name: "Lxaer",
 			image:
-				"https://raw.githubusercontent.com/skygenesisenterprise/company/canary/.github/sponsors/lxaer.png",
-			link: "https://www.lxaer.com?ref=company",
+				"https://raw.githubusercontent.com/skygenesisenterprise/intranet/canary/.github/sponsors/lxaer.png",
+			link: "https://www.lxaer.com?ref=intranet",
 			type: "hero",
 		},
 		{
 			name: "LambdaTest",
 			image: "https://www.lambdatest.com/blue-logo.png",
-			link: "https://www.lambdatest.com/?utm_source=company&utm_medium=sponsor",
+			link: "https://www.lambdatest.com/?utm_source=intranet&utm_medium=sponsor",
 			type: "premium",
 		},
 	];
@@ -62,14 +62,14 @@ const Ripple = React.memo(function Ripple({
 		{
 			name: "Supafort",
 			image: "supafort.png",
-			link: "https://supafort.com/?ref=company",
+			link: "https://supafort.com/?ref=intranet",
 			type: "premium",
 		},
 		{
 			name: "AgentDock",
 			image:
-				"https://raw.githubusercontent.com/skygenesisenterprise/company/refs/heads/canary/.github/sponsors/agentdock.png",
-			link: "https://agentdock.ai/?ref=company",
+				"https://raw.githubusercontent.com/skygenesisenterprise/intranet/refs/heads/canary/.github/sponsors/agentdock.png",
+			link: "https://agentdock.ai/?ref=intranet",
 			type: "premium",
 		},
 	];
@@ -78,8 +78,8 @@ const Ripple = React.memo(function Ripple({
 		{
 			name: "AmericanCloud",
 			image:
-				"https://media.licdn.com/dms/image/v2/D560BAQGQ0rVfEgLUMQ/company-logo_200_200/company-logo_200_200/0/1722459194382/americancloud_logo?e=2147483647&v=beta&t=990H-OldnorPQbgbN3jHihJijOb2aDmhwFl8DU_d680",
-			link: "https://americancloud.com/?ref=company",
+				"https://media.licdn.com/dms/image/v2/D560BAQGQ0rVfEgLUMQ/intranet-logo_200_200/intranet-logo_200_200/0/1722459194382/americancloud_logo?e=2147483647&v=beta&t=990H-OldnorPQbgbN3jHihJijOb2aDmhwFl8DU_d680",
+			link: "https://americancloud.com/?ref=intranet",
 			type: "elite",
 		},
 		{
@@ -94,27 +94,27 @@ const Ripple = React.memo(function Ripple({
 		{
 			name: "Cloudblast",
 			image: "https://cloudblast.io/img/logo-icon.193cf13e.svg",
-			link: "https://cloudblast.io/?ref=company",
+			link: "https://cloudblast.io/?ref=intranet",
 			type: "supporting",
 		},
 		
 		{
 			name: "Synexa",
 			image:
-				"https://raw.githubusercontent.com/skygenesisenterprise/company/refs/heads/canary/.github/sponsors/synexa.png",
-			link: "https://synexa.ai/?ref=company",
+				"https://raw.githubusercontent.com/skygenesisenterprise/intranet/refs/heads/canary/.github/sponsors/synexa.png",
+			link: "https://synexa.ai/?ref=intranet",
 			type: "supporting",
 		},
 		{
 			name: "HahuCloud",
 			image: "hahucloud_logo_1.png",
-			link: "https://www.hahucloud.com/?ref=company",
+			link: "https://www.hahucloud.com/?ref=intranet",
 			type: "supporting",
 		},
 		{
 			name: "Teramont",
 			image: "terramont.ico",
-			link: "https://teramont.net/company",
+			link: "https://teramont.net/intranet",
 			type: "supporting",
 		},
 	];

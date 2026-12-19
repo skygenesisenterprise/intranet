@@ -1,4 +1,4 @@
-import type * as schema from "@company/server/db/schema";
+import type * as schema from "@intranet/server/db/schema";
 import type {
 	BuildQueryResult,
 	DBQueryConfig,

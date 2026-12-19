@@ -12,9 +12,9 @@ import {
 	removeGitProvider,
 	searchGitProviderRepositories,
 	updateGitProvider,
-} from "@company/server";
-import { db } from "@company/server/db";
-import { findMemberByUserId } from "@company/server/services/permission";
+} from "@intranet/server";
+import { db } from "@intranet/server/db";
+import { findMemberByUserId } from "@intranet/server/services/permission";
 import { TRPCError } from "@trpc/server";
 import { desc, eq, inArray } from "drizzle-orm";
 import {

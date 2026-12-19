@@ -4,8 +4,8 @@ import {
 	findPreviewDeploymentsByApplicationId,
 	IS_CLOUD,
 	removePreviewDeployment,
-} from "@company/server";
-import { checkServicePermissionAndAccess } from "@company/server/services/permission";
+} from "@intranet/server";
+import { checkServicePermissionAndAccess } from "@intranet/server/services/permission";
 import { z } from "zod";
 import { audit } from "@/server/api/utils/audit";
 import { apiFindAllByApplication } from "@/server/db/schema";

@@ -1,4 +1,4 @@
-import type { corednsDnsConfigSchema } from "@company/server/db/schema";
+import type { corednsDnsConfigSchema } from "@intranet/server/db/schema";
 import { Buffer } from "node:buffer";
 import type { z } from "zod";
 import { createDnsHttp, stripTrailingDot } from "../http";

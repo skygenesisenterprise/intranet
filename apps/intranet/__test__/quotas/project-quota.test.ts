@@ -41,7 +41,7 @@ updateChain.returning.mockResolvedValue([
 ]);
 const updateMock = vi.fn(() => updateChain);
 
-vi.mock("@company/server/db", () => ({
+vi.mock("@intranet/server/db", () => ({
 	db: {
 		execute: vi.fn(() => Promise.resolve([usage])),
 		update: updateMock,
@@ -56,7 +56,7 @@ vi.mock("@company/server/db", () => ({
 	},
 }));
 
-const { db } = await import("@company/server/db");
+const { db } = await import("@intranet/server/db");
 const {
 	assertProjectQuotaWithinUsage,
 	assertServiceQuotaChange,
@@ -65,11 +65,11 @@ const {
 	getProjectQuotaUsage,
 	parseQuotaValue,
 	ProjectQuotaExceededError,
-} = await import("@company/server/services/project-quota");
+} = await import("@intranet/server/services/project-quota");
 const { updateApplication } = await import(
-	"@company/server/services/application"
+	"@intranet/server/services/application"
 );
-const { updateProjectById } = await import("@company/server/services/project");
+const { updateProjectById } = await import("@intranet/server/services/project");
 
 beforeEach(() => {		vi.clearAllMocks();
 	vi.mocked(db.execute).mockReset();

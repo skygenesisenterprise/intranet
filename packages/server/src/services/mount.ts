@@ -1,21 +1,21 @@
 import path from "node:path";
-import { paths } from "@company/server/constants";
-import { db } from "@company/server/db";
+import { paths } from "@intranet/server/constants";
+import { db } from "@intranet/server/db";
 import {
 	type apiCreateMount,
 	mounts,
 	type ServiceType,
-} from "@company/server/db/schema";
+} from "@intranet/server/db/schema";
 import {
 	createFile,
 	encodeBase64,
 	getCreateFileCommand,
-} from "@company/server/utils/docker/utils";
-import { removeFileOrDirectory } from "@company/server/utils/filesystem/directory";
+} from "@intranet/server/utils/docker/utils";
+import { removeFileOrDirectory } from "@intranet/server/utils/filesystem/directory";
 import {
 	execAsync,
 	execAsyncRemote,
-} from "@company/server/utils/process/execAsync";
+} from "@intranet/server/utils/process/execAsync";
 import { TRPCError } from "@trpc/server";
 import { eq, type SQL, sql } from "drizzle-orm";
 import { quote } from "shell-quote";

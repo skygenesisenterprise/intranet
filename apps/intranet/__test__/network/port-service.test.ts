@@ -34,7 +34,7 @@ const mocks = vi.hoisted(() => {
 	};
 });
 
-vi.mock("@company/server/db", () => ({
+vi.mock("@intranet/server/db", () => ({
 	db: { transaction: mocks.transaction },
 	dbUrl: "postgres://mock:mock@localhost:5432/mock",
 }));
@@ -42,7 +42,7 @@ vi.mock("@company/server/db", () => ({
 import {
 	createPortChecked,
 	updatePortChecked,
-} from "@company/server/services/port";
+} from "@intranet/server/services/port";
 
 const existingPort = {
 	portId: "port-1",

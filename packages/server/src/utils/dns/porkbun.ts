@@ -1,4 +1,4 @@
-import type { porkbunDnsConfigSchema } from "@company/server/db/schema";
+import type { porkbunDnsConfigSchema } from "@intranet/server/db/schema";
 import type { z } from "zod";
 import { type DnsClient, dnsFetch } from "./types";
 

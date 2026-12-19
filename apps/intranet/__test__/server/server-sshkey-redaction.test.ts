@@ -1,4 +1,4 @@
-import { redactServerSshKey } from "@company/server/services/server";
+import { redactServerSshKey } from "@intranet/server/services/server";
 import { describe, expect, it } from "vitest";
 
 describe("redactServerSshKey (server SSH private key disclosure guard)", () => {

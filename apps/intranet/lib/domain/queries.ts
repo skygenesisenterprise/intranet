@@ -18,8 +18,8 @@ import type {
  * so the data source can move behind a public API without touching templates.
  */
 
-export const SITE_URL = "https://company.com";
-export const SITE_NAME = "Company";
+export const SITE_URL = "https://intranet.com";
+export const SITE_NAME = "Intranet";
 
 export const FAMILIES: Record<
 	ProductFamily,
@@ -52,7 +52,7 @@ export const FAMILIES: Record<
 	"developer-platform": {
 		name: "Developer Platform",
 		valueProposition:
-			"Build, deploy and operate applications on Company without running the tooling yourself.",
+			"Build, deploy and operate applications on Intranet without running the tooling yourself.",
 		description:
 			"Deployment, registries, pipelines, functions, jobs, secrets and observability for engineering teams.",
 		route: "/products/developer-platform",
@@ -162,8 +162,8 @@ export const AVAILABILITY_ORDER: ProductAvailability[] = [
 ];
 
 export const DELIVERY_MODEL_META: Record<ProductDeliveryModel, string> = {
-	company_owned: "Company-owned infrastructure",
-	company_operated: "Operated by Company",
+	intranet_owned: "Intranet-owned infrastructure",
+	intranet_operated: "Operated by Intranet",
 	partner_provided: "Partner-provided infrastructure",
 	managed_service: "Managed service",
 	software_service: "Software service",

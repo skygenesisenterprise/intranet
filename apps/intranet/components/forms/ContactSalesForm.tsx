@@ -74,7 +74,7 @@ export function ContactSalesForm() {
 					status: "unavailable",
 					message:
 						payload.message ??
-						"The form backend is not configured for this deployment. Email sales@company.com instead.",
+						"The form backend is not configured for this deployment. Email sales@intranet.com instead.",
 				}));
 				return;
 			}
@@ -84,14 +84,14 @@ export function ContactSalesForm() {
 				errors: payload.errors ?? {},
 				message:
 					payload.message ??
-					"The request could not be sent. Please try again or contact sales@company.com.",
+					"The request could not be sent. Please try again or contact sales@intranet.com.",
 			}));
 		} catch {
 			setState((current) => ({
 				...current,
 				status: "error",
 				message:
-					"The request could not be sent. Check your connection or email sales@company.com.",
+					"The request could not be sent. Check your connection or email sales@intranet.com.",
 			}));
 		}
 	}
@@ -176,19 +176,19 @@ export function ContactSalesForm() {
 			</div>
 
 			<Field
-				id="contact-company"
+				id="contact-intranet"
 				label="Organisation"
-				error={errorFor("company")}
-				focused={fieldFocus === "company"}
+				error={errorFor("intranet")}
+				focused={fieldFocus === "intranet"}
 			>
 				<Input
-					id="contact-company"
-					value={state.values.company}
-					onFocus={() => setFieldFocus("company")}
-					onChange={(event) => update("company", event.target.value)}
+					id="contact-intranet"
+					value={state.values.intranet}
+					onFocus={() => setFieldFocus("intranet")}
+					onChange={(event) => update("intranet", event.target.value)}
 					autoComplete="organization"
-					aria-invalid={Boolean(errorFor("company"))}
-					aria-describedby={errorFor("company") ? "contact-company-error" : undefined}
+					aria-invalid={Boolean(errorFor("intranet"))}
+					aria-describedby={errorFor("intranet") ? "contact-intranet-error" : undefined}
 				/>
 			</Field>
 
@@ -271,7 +271,7 @@ export function ContactSalesForm() {
 						className="mt-0.5 h-4 w-4 rounded border-input accent-[var(--primary)]"
 					/>
 					<span>
-						I agree that Company may use these details to answer this
+						I agree that Intranet may use these details to answer this
 						request, as described in the{" "}
 						<a href="/legal/privacy" className="text-foreground underline underline-offset-4">
 							privacy policy

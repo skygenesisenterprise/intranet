@@ -6,7 +6,7 @@
  *
  * @example
  * ```tsx
- * import { Meter } from '@company/kumo/primitives/meter';
+ * import { Meter } from '@intranet/kumo/primitives/meter';
  * ```
  */
 

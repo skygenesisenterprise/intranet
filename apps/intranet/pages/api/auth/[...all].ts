@@ -1,4 +1,4 @@
-import { auth } from "@company/server/index";
+import { auth } from "@intranet/server/index";
 import { toNodeHandler } from "better-auth/node";
 
 // Disallow body parsing, we will parse it manually

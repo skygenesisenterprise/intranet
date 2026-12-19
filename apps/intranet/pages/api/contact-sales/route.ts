@@ -52,7 +52,7 @@ export async function POST(request: NextRequest) {
 
 	if (isRateLimited(clientKey(request))) {
 		return NextResponse.json(
-			{ message: "Too many requests. Try again later or email sales@company.com." },
+			{ message: "Too many requests. Try again later or email sales@intranet.com." },
 			{ status: 429, headers: { "Retry-After": "600" } },
 		);
 	}
@@ -87,16 +87,16 @@ export async function POST(request: NextRequest) {
 			{
 				code: "FORM_BACKEND_NOT_CONFIGURED",
 				message:
-					"Mail delivery is not configured for this deployment. Please email sales@company.com directly.",
+					"Mail delivery is not configured for this deployment. Please email sales@intranet.com directly.",
 			},
 			{ status: 503 },
 		);
 	}
 
 	const resend = new Resend(apiKey);
-	const { fullName, email, company, interest, region, message } = parsed.data;
-	const from = process.env.RESEND_FROM ?? "Company website <website@company.com>";
-	const recipients = (process.env.SALES_RECIPIENTS ?? "sales@company.com")
+	const { fullName, email, intranet, interest, region, message } = parsed.data;
+	const from = process.env.RESEND_FROM ?? "Intranet website <website@intranet.com>";
+	const recipients = (process.env.SALES_RECIPIENTS ?? "sales@intranet.com")
 		.split(",")
 		.map((value) => value.trim())
 		.filter(Boolean);
@@ -106,18 +106,18 @@ export async function POST(request: NextRequest) {
 			from,
 			to: recipients,
 			replyTo: email,
-			subject: `[Website] ${interest} — ${company}`,
+			subject: `[Website] ${interest} — ${intranet}`,
 			text: [
 				`Name: ${fullName}`,
 				`Email: ${email}`,
-				`Organisation: ${company}`,
+				`Organisation: ${intranet}`,
 				`Interest: ${interest}`,
 				`Region: ${region}`,
 				"",
 				message,
 				"",
 				"---",
-				"Sent from the company.com contact-sales form.",
+				"Sent from the intranet.com contact-sales form.",
 			].join("\n"),
 		});
 
@@ -126,7 +126,7 @@ export async function POST(request: NextRequest) {
 			return NextResponse.json(
 				{
 					message:
-						"The message could not be delivered. Please email sales@company.com.",
+						"The message could not be delivered. Please email sales@intranet.com.",
 				},
 				{ status: 502 },
 			);
@@ -136,7 +136,7 @@ export async function POST(request: NextRequest) {
 		return NextResponse.json(
 			{
 				message:
-					"The message could not be delivered. Please email sales@company.com.",
+					"The message could not be delivered. Please email sales@intranet.com.",
 			},
 			{ status: 502 },
 		);

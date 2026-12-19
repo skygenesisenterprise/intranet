@@ -8,17 +8,17 @@
  */
 
 // import { getServerAuthSession } from "@/server/auth";
-import { db } from "@company/server/db";
-import type { statements } from "@company/server/lib/access-control";
+import { db } from "@intranet/server/db";
+import type { statements } from "@intranet/server/lib/access-control";
 import {
 	type CicdAction,
 	type CicdTokenScope,
 	cicdScopeAllows,
 	parseCicdTokenScope,
-} from "@company/server/lib/cicd-scope";
-import { validateRequest, type RequestApiKey } from "@company/server/lib/auth";
-import { checkPermission } from "@company/server/services/permission";
-import type { OpenApiMeta } from "@notploy/trpc-openapi";
+} from "@intranet/server/lib/cicd-scope";
+import { validateRequest, type RequestApiKey } from "@intranet/server/lib/auth";
+import { checkPermission } from "@intranet/server/services/permission";
+import type { OpenApiMeta } from "@intranet/trpc-openapi";
 import { initTRPC, TRPCError } from "@trpc/server";
 import type { CreateNextContextOptions } from "@trpc/server/adapters/next";
 import type { Session, User } from "better-auth";
@@ -272,7 +272,7 @@ export const cicdProcedure = t.procedure.use(({ ctx, next }) => {
 		throw new TRPCError({
 			code: "UNAUTHORIZED",
 			message:
-				"This endpoint requires a Notploy CI/CD API token. Send it as `x-api-key` or `Authorization: Bearer <token>`.",
+				"This endpoint requires a Intranet CI/CD API token. Send it as `x-api-key` or `Authorization: Bearer <token>`.",
 		});
 	}
 

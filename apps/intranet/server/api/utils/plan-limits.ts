@@ -1,10 +1,10 @@
-import { db } from "@company/server/db";
+import { db } from "@intranet/server/db";
 import {
 	environments,
 	member,
 	organization,
 	schedules,
-} from "@company/server/db/schema";
+} from "@intranet/server/db/schema";
 import { TRPCError } from "@trpc/server";
 import { eq } from "drizzle-orm";
 import { getCurrentPlan, getCurrentPlanForUser } from "@/server/utils/billing";

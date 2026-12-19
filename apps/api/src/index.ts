@@ -17,8 +17,8 @@ const app = new Hono();
 
 // Initialize Inngest client
 export const inngest = new Inngest({
-	id: "company-deployments",
-	name: "Company Deployment Service",
+	id: "intranet-deployments",
+	name: "Intranet Deployment Service",
 });
 
 export const deploymentFunction = inngest.createFunction(

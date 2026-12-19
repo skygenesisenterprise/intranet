@@ -1,4 +1,4 @@
-import { syncOrganizationCommunity } from "@company/server/services/community";
+import { syncOrganizationCommunity } from "@intranet/server/services/community";
 import { scheduleJob, scheduledJobs } from "node-schedule";
 
 /**

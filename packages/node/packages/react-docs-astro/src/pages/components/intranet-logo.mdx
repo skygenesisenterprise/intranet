@@ -1,29 +1,29 @@
 ---
 layout: ~/layouts/MdxDocLayout.astro
-title: "CompanyLogo"
-description: "Official Company logo component with glyph and full logo variants."
-sourceFile: "components/company-logo"
+title: "IntranetLogo"
+description: "Official Intranet logo component with glyph and full logo variants."
+sourceFile: "components/intranet-logo"
 ---
 
 import ComponentExample from "~/components/docs/ComponentExample.astro";
 import ComponentSection from "~/components/docs/ComponentSection.astro";
 import {
-  CompanyLogoBasicDemo,
-  CompanyLogoGlyphDemo,
-  CompanyLogoColorVariantsDemo,
-  CompanyLogoGlyphVariantsDemo,
-  CompanyLogoSizesDemo,
-  CompanyLogoCopyDemo,
-  PoweredByCompanyBasicDemo,
-  PoweredByCompanyVariantsDemo,
-  PoweredByCompanyFooterDemo,
-} from "~/components/demos/CompanyLogoDemo";
+  IntranetLogoBasicDemo,
+  IntranetLogoGlyphDemo,
+  IntranetLogoColorVariantsDemo,
+  IntranetLogoGlyphVariantsDemo,
+  IntranetLogoSizesDemo,
+  IntranetLogoCopyDemo,
+  PoweredByIntranetBasicDemo,
+  PoweredByIntranetVariantsDemo,
+  PoweredByIntranetFooterDemo,
+} from "~/components/demos/IntranetLogoDemo";
 
 {/* Hero Demo */}
 
 <ComponentSection>
-  <ComponentExample demo="CompanyLogoBasicDemo">
-    <CompanyLogoBasicDemo client:visible />
+  <ComponentExample demo="IntranetLogoBasicDemo">
+    <IntranetLogoBasicDemo client:visible />
   </ComponentExample>
 </ComponentSection>
 
@@ -37,20 +37,20 @@ import {
 
 ```tsx
 import {
-  CompanyLogo,
-  PoweredByCompany,
-  generateCompanyLogoSvg,
-} from "@company/kumo";
+  IntranetLogo,
+  PoweredByIntranet,
+  generateIntranetLogoSvg,
+} from "@intranet/kumo";
 ```
 
 ### Granular
 
 ```tsx
 import {
-  CompanyLogo,
-  PoweredByCompany,
-  generateCompanyLogoSvg,
-} from "@company/kumo/components/company-logo";
+  IntranetLogo,
+  PoweredByIntranet,
+  generateIntranetLogoSvg,
+} from "@intranet/kumo/components/intranet-logo";
 ```
 
 </ComponentSection>
@@ -62,10 +62,10 @@ import {
 ## Usage
 
 ```tsx
-import { CompanyLogo } from "@company/kumo";
+import { IntranetLogo } from "@intranet/kumo";
 
 export default function Example() {
-  return <CompanyLogo className="w-36" />;
+  return <IntranetLogo className="w-36" />;
 }
 ```
 
@@ -83,21 +83,21 @@ export default function Example() {
   Use <code>variant="glyph"</code> to display just the cloud icon without the
   wordmark.
 </p>
-<ComponentExample demo="CompanyLogoGlyphDemo">
-  <CompanyLogoGlyphDemo client:visible />
+<ComponentExample demo="IntranetLogoGlyphDemo">
+  <IntranetLogoGlyphDemo client:visible />
 </ComponentExample>
 
 ### Color Variants
 
 <p>The logo supports three color schemes: brand colors, black, and white.</p>
-<ComponentExample demo="CompanyLogoColorVariantsDemo">
-  <CompanyLogoColorVariantsDemo client:visible />
+<ComponentExample demo="IntranetLogoColorVariantsDemo">
+  <IntranetLogoColorVariantsDemo client:visible />
 </ComponentExample>
 
 ### Glyph Color Variants
 
-<ComponentExample demo="CompanyLogoGlyphVariantsDemo">
-  <CompanyLogoGlyphVariantsDemo client:visible />
+<ComponentExample demo="IntranetLogoGlyphVariantsDemo">
+  <IntranetLogoGlyphVariantsDemo client:visible />
 </ComponentExample>
 
 ### Sizing
@@ -106,47 +106,47 @@ export default function Example() {
   Size the logo using CSS width classes. The height adjusts automatically to
   maintain aspect ratio.
 </p>
-<ComponentExample demo="CompanyLogoSizesDemo">
-  <CompanyLogoSizesDemo client:visible />
+<ComponentExample demo="IntranetLogoSizesDemo">
+  <IntranetLogoSizesDemo client:visible />
 </ComponentExample>
 
 ### Brand Assets Menu
 
   <p>
-    Combine with DropdownMenu to create a brand assets menu. Use <code>generateCompanyLogoSvg()</code> to
+    Combine with DropdownMenu to create a brand assets menu. Use <code>generateIntranetLogoSvg()</code> to
     get copy-paste ready SVG markup.
   </p>
-  <ComponentExample demo="CompanyLogoCopyDemo">
-    <CompanyLogoCopyDemo client:visible />
+  <ComponentExample demo="IntranetLogoCopyDemo">
+    <IntranetLogoCopyDemo client:visible />
   </ComponentExample>
 </ComponentSection>
 
-{/* PoweredByCompany */}
+{/* PoweredByIntranet */}
 
 <ComponentSection>
 
-## PoweredByCompany
+## PoweredByIntranet
 
   <p>
-    A pre-built "Powered by Company" badge component for footers and attribution.
+    A pre-built "Powered by Intranet" badge component for footers and attribution.
   </p>
 
 ### Basic Usage
 
-<ComponentExample demo="PoweredByCompanyBasicDemo">
-  <PoweredByCompanyBasicDemo client:visible />
+<ComponentExample demo="PoweredByIntranetBasicDemo">
+  <PoweredByIntranetBasicDemo client:visible />
 </ComponentExample>
 
 ### Color Variants
 
-<ComponentExample demo="PoweredByCompanyVariantsDemo">
-  <PoweredByCompanyVariantsDemo client:visible />
+<ComponentExample demo="PoweredByIntranetVariantsDemo">
+  <PoweredByIntranetVariantsDemo client:visible />
 </ComponentExample>
 
 ### Footer Example
 
-  <ComponentExample demo="PoweredByCompanyFooterDemo">
-    <PoweredByCompanyFooterDemo client:visible />
+  <ComponentExample demo="PoweredByIntranetFooterDemo">
+    <PoweredByIntranetFooterDemo client:visible />
   </ComponentExample>
 </ComponentSection>
 
@@ -157,24 +157,24 @@ export default function Example() {
 ## SVG Generation
 
   <p>
-    Use <code>generateCompanyLogoSvg()</code> to get copy-paste ready SVG markup for non-React contexts.
+    Use <code>generateIntranetLogoSvg()</code> to get copy-paste ready SVG markup for non-React contexts.
   </p>
 
 ```tsx
-import { generateCompanyLogoSvg } from "@company/kumo";
+import { generateIntranetLogoSvg } from "@intranet/kumo";
 
 // Generate glyph SVG (cloud only)
-const glyphSvg = generateCompanyLogoSvg({ variant: "glyph" });
+const glyphSvg = generateIntranetLogoSvg({ variant: "glyph" });
 
 // Generate full logo SVG
-const fullSvg = generateCompanyLogoSvg({ variant: "full" });
+const fullSvg = generateIntranetLogoSvg({ variant: "full" });
 
 // Generate black logo
-const blackSvg = generateCompanyLogoSvg({ color: "black" });
+const blackSvg = generateIntranetLogoSvg({ color: "black" });
 
 // Copy to clipboard
 await navigator.clipboard.writeText(
-  generateCompanyLogoSvg({ variant: "glyph", color: "color" }),
+  generateIntranetLogoSvg({ variant: "glyph", color: "color" }),
 );
 ```
 
@@ -187,7 +187,7 @@ await navigator.clipboard.writeText(
 ## API Reference
 
   <p>
-    CompanyLogo extends <code>SVGSVGElement</code> and accepts all standard SVG attributes.
+    IntranetLogo extends <code>SVGSVGElement</code> and accepts all standard SVG attributes.
   </p>
   <div class="overflow-x-auto">
     <table class="w-full text-left text-sm">
@@ -222,7 +222,7 @@ await navigator.clipboard.writeText(
     </table>
   </div>
 
-### PoweredByCompany
+### PoweredByIntranet
 
   <p>
     Extends <code>HTMLAnchorElement</code> and accepts all standard anchor attributes.
@@ -247,7 +247,7 @@ await navigator.clipboard.writeText(
         <tr>
           <td class="py-3 pr-4 font-mono text-kumo-default">href</td>
           <td class="py-3 pr-4 font-mono">string</td>
-          <td class="py-3 pr-4 font-mono">"https://github.com/skygenesisenterprise/company"</td>
+          <td class="py-3 pr-4 font-mono">"https://github.com/skygenesisenterprise/intranet"</td>
           <td class="py-3">Link destination. Opens in a new tab by default.</td>
         </tr>
       </tbody>

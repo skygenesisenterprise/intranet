@@ -1,12 +1,12 @@
-import { findAllDeploymentsByApplicationId } from "@company/server/services/deployment";
+import { findAllDeploymentsByApplicationId } from "@intranet/server/services/deployment";
 import {
 	findRegistryByIdWithCredentials,
 	type Registry,
 	resolveRegistryCredentials,
 	safeDockerLoginCommand,
-} from "@company/server/services/registry";
-import { createRollback } from "@company/server/services/rollbacks";
-import { registryProviderLabels } from "@company/server/utils/registry";
+} from "@intranet/server/services/registry";
+import { createRollback } from "@intranet/server/services/rollbacks";
+import { registryProviderLabels } from "@intranet/server/utils/registry";
 import { quote } from "shell-quote";
 import type { ApplicationNested } from "../builders";
 

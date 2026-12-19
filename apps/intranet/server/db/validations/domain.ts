@@ -1,7 +1,7 @@
 import {
 	INVALID_HOSTNAME_MESSAGE,
 	VALID_HOSTNAME_REGEX,
-} from "@company/server/utils/hostname-validation";
+} from "@intranet/server/utils/hostname-validation";
 import { z } from "zod";
 
 export const domain = z

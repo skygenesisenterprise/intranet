@@ -2,7 +2,7 @@ import { ContactSalesForm } from "@/components/forms/ContactSalesForm";
 import { CtaBand, LinkList, Section } from "@/components/site/Sections";
 import { PageHeader } from "@/components/site/PageHeader";
 import { Button } from "@/components/ui/button";
-import { companyBySlug, companyPages } from "@/lib/content/pages";
+import { intranetBySlug, intranetPages } from "@/lib/content/pages";
 import { links } from "@/lib/content/site";
 import { pageMetadata } from "@/lib/domain/queries";
 import type { Metadata } from "next";
@@ -12,14 +12,14 @@ import { notFound } from "next/navigation";
 type PageProps = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
-	return companyPages.map((page) => ({
+	return intranetPages.map((page) => ({
 		slug: page.path.split("/").pop() ?? "",
 	}));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
 	const { slug } = await params;
-	const page = companyBySlug.get(slug);
+	const page = intranetBySlug.get(slug);
 	if (!page) return { title: "Page not found", robots: { index: false } };
 	return pageMetadata({
 		title: page.title,
@@ -28,9 +28,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 	});
 }
 
-export default async function CompanyDetailPage({ params }: PageProps) {
+export default async function IntranetDetailPage({ params }: PageProps) {
 	const { slug } = await params;
-	const page = companyBySlug.get(slug);
+	const page = intranetBySlug.get(slug);
 	if (!page) notFound();
 
 	return (
@@ -40,7 +40,7 @@ export default async function CompanyDetailPage({ params }: PageProps) {
 				title={page.title}
 				description={page.description}
 				breadcrumbs={[
-					{ name: "Company", path: "/company" },
+					{ name: "Intranet", path: "/intranet" },
 					{ name: page.title, path: page.path },
 				]}
 				actions={
@@ -79,8 +79,8 @@ export default async function CompanyDetailPage({ params }: PageProps) {
 							<ul className="mt-3 space-y-2 text-sm text-muted-foreground">
 								<li>
 									Sales:{" "}
-									<a href="mailto:sales@company.com" className="text-foreground underline underline-offset-4">
-										sales@company.com
+									<a href="mailto:sales@intranet.com" className="text-foreground underline underline-offset-4">
+										sales@intranet.com
 									</a>
 								</li>
 								<li>
@@ -91,7 +91,7 @@ export default async function CompanyDetailPage({ params }: PageProps) {
 										rel="noreferrer"
 										className="text-foreground underline underline-offset-4"
 									>
-										status.company.com
+										status.intranet.com
 									</a>
 								</li>
 								<li>
@@ -102,7 +102,7 @@ export default async function CompanyDetailPage({ params }: PageProps) {
 										rel="noreferrer"
 										className="text-foreground underline underline-offset-4"
 									>
-										docs.company.com
+										docs.intranet.com
 									</a>
 								</li>
 							</ul>
@@ -142,7 +142,7 @@ export default async function CompanyDetailPage({ params }: PageProps) {
 				title="Commercial question?"
 				description="Use the sales route for new capacity, partnerships and enterprise procurement."
 				primary={{ href: "/contact-sales", label: "Contact sales" }}
-				secondary={{ href: "/company", label: "Company overview" }}
+				secondary={{ href: "/intranet", label: "Intranet overview" }}
 			/>
 		</>
 	);

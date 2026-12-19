@@ -1,12 +1,12 @@
 {
-	"name": "@company/website",
+	"name": "@intranet/website",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/skygenesisenterprise/company.git"
+		"url": "git+https://github.com/skygenesisenterprise/intranet.git"
 	},
-	"homepage": "https://github.com/skygenesisenterprise/company",
+	"homepage": "https://github.com/skygenesisenterprise/intranet",
 	"bugs": {
-		"url": "https://github.com/skygenesisenterprise/company/issues"
+		"url": "https://github.com/skygenesisenterprise/intranet/issues"
 	},
 	"license": "Apache-2.0",
 	"version": "1.0.0",
@@ -69,7 +69,7 @@
 		"@tabler/icons-react": "3.21.0",
 		"@tailwindcss/postcss": "^4.3.5",
 		"@tryghost/content-api": "^1.11.21",
-		"@company/react": "workspace:*",
+		"@intranet/react": "workspace:*",
 		"@trpc/client": "11.19.0",
 		"@trpc/next": "11.19.0",
 		"@trpc/react-query": "11.19.0",

@@ -17,12 +17,12 @@ export const links = {
 		support: 'https://docs.skygenesisenterprise.com/support',
 		differences: 'https://docs.skygenesisenterprise.com/docs/core/differences',
 	},
-	status: 'https://status.company.com',
-	console: 'https://dash.company.com',
-	blog: 'https://blog.company.com',
-	github: 'https://github.com/skygenesisenterprise/company',
+	status: 'https://status.intranet.com',
+	console: 'https://dash.intranet.com',
+	blog: 'https://blog.intranet.com',
+	github: 'https://github.com/skygenesisenterprise/intranet',
 	githubOrg: 'https://github.com/skygenesisenterprise',
-	trust: '/company/trust',
+	trust: '/intranet/trust',
 	skyGenesis: 'https://skygenesisenterprise.com/',
 	l0ck7: 'https://lk7cloud.com/',
 } as const
@@ -54,8 +54,8 @@ export const footerSections: { title: string; links: NavLink[] }[] = [
 		links: [
 			{ href: '/pricing', label: 'Plans' },
 			{ href: '/contact-sales', label: 'Contact sales' },
-			{ href: '/company/partners', label: 'Partners' },
-			{ href: '/company/partners', label: 'Find a partner' },
+			{ href: '/intranet/partners', label: 'Partners' },
+			{ href: '/intranet/partners', label: 'Find a partner' },
 			{ href: '/solutions/startups', label: 'Startups' },
 			{ href: '/products/security-identity', label: 'Under attack?' },
 			{ href: '/products/domain-services', label: 'Domain name search' },
@@ -66,16 +66,16 @@ export const footerSections: { title: string; links: NavLink[] }[] = [
 		links: [
 			{ href: '/solutions/ai-research', label: 'Project Galileo' },
 			{ href: '/solutions/small-business', label: 'Athenian Project' },
-			{ href: '/solutions/enterprise', label: 'company for Campaigns' },
+			{ href: '/solutions/enterprise', label: 'intranet for Campaigns' },
 			{ href: '/solutions/startups', label: 'Project Fairshot' },
-			{ href: '/company/about', label: 'Impact' },
+			{ href: '/intranet/about', label: 'Impact' },
 		],
 	},
 	{
 		title: 'Resources',
 		links: [
 			{ href: '/resources/blog', label: 'App Innovation report' },
-			{ href: '/resources', label: 'company Radar' },
+			{ href: '/resources', label: 'intranet Radar' },
 			{ href: '/resources', label: 'Case studies' },
 			{ href: links.status, label: 'Status', external: true },
 			{ href: '/resources/support', label: 'Support' },
@@ -95,22 +95,22 @@ export const footerSections: { title: string; links: NavLink[] }[] = [
 		],
 	},
 	{
-		title: 'Company',
+		title: 'Intranet',
 		links: [
-			{ href: '/company/about', label: 'About' },
-			{ href: '/company/careers', label: 'Careers' },
-			{ href: '/company/about', label: 'Investors' },
-			{ href: '/company/newsroom', label: 'Press' },
-			{ href: '/company/newsroom', label: 'Press kit' },
-			{ href: '/company/infrastructure', label: 'Infrastructure' },
-			{ href: '/company/trust', label: 'Trust & Compliance' },
+			{ href: '/intranet/about', label: 'About' },
+			{ href: '/intranet/careers', label: 'Careers' },
+			{ href: '/intranet/about', label: 'Investors' },
+			{ href: '/intranet/newsroom', label: 'Press' },
+			{ href: '/intranet/newsroom', label: 'Press kit' },
+			{ href: '/intranet/infrastructure', label: 'Infrastructure' },
+			{ href: '/intranet/trust', label: 'Trust & Compliance' },
 		],
 	},
 	{
 		title: 'Compliance',
 		links: [
 			{ href: '/legal/privacy', label: 'Compliance resources' },
-			{ href: '/company/trust', label: 'Trust Hub' },
+			{ href: '/intranet/trust', label: 'Trust Hub' },
 			{ href: '/legal/privacy', label: 'Data Protection' },
 			{ href: '/legal/acceptable-use', label: 'Responsible AI' },
 			{ href: '/legal/terms', label: 'Transparency report' },
@@ -129,10 +129,10 @@ export const footerSections: { title: string; links: NavLink[] }[] = [
 ];
 
 export const organisation = {
-	name: 'Company',
+	name: 'Intranet',
 	legalName: 'Sky Genesis Enterprise',
 	positioning: 'European Integrated Cloud Infrastructure',
 	supporting: 'European roots. Global ambitions.',
 	description:
-		'Company is a European integrated cloud infrastructure provider building compute, storage, networking, developer and security services on owned and partner infrastructure.',
+		'Intranet is a European integrated cloud infrastructure provider building compute, storage, networking, developer and security services on owned and partner infrastructure.',
 } as const

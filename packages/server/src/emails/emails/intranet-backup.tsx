@@ -19,13 +19,13 @@ export type TemplateProps = {
 	backupSize?: string;
 };
 
-export const CompanyBackupEmail = ({
+export const IntranetBackupEmail = ({
 	type = "success",
 	errorMessage,
 	date = "2023-05-01T00:00:00.000Z",
 	backupSize,
 }: TemplateProps) => {
-	const previewText = `Company instance backup was ${type === "success" ? "successful ✅" : "failed ❌"}`;
+	const previewText = `Intranet instance backup was ${type === "success" ? "successful ✅" : "failed ❌"}`;
 
 	return (
 		<Html>
@@ -37,22 +37,22 @@ export const CompanyBackupEmail = ({
 						<Section className="mt-[32px]">
 							<Img
 								src={
-									"https://raw.githubusercontent.com/skygenesisenterprise/company/refs/heads/master/apps/company/logo.png"
+									"https://raw.githubusercontent.com/skygenesisenterprise/intranet/refs/heads/master/apps/intranet/logo.png"
 								}
 								width="100"
 								height="50"
-								alt="Company"
+								alt="Intranet"
 								className="my-0 mx-auto"
 							/>
 						</Section>
 						<Heading className="text-black text-[24px] font-normal text-center p-0 my-[30px] mx-0">
-							Company Instance Backup
+							Intranet Instance Backup
 						</Heading>
 						<Text className="text-black text-[14px] leading-[24px]">
 							Hello,
 						</Text>
 						<Text className="text-black text-[14px] leading-[24px]">
-							Your Company instance backup was{" "}
+							Your Intranet instance backup was{" "}
 							{type === "success"
 								? "successful ✅"
 								: "failed. Please check the error message below. ❌"}
@@ -61,10 +61,10 @@ export const CompanyBackupEmail = ({
 						<Section className="flex text-black text-[14px] leading-[24px] bg-[#F4F4F5] rounded-lg p-2">
 							<Text className="!leading-3 font-bold">Details: </Text>
 							<Text className="!leading-3">
-								Backup Type: <strong>Complete Company Instance</strong>
+								Backup Type: <strong>Complete Intranet Instance</strong>
 							</Text>
 							<Text className="!leading-3">
-								Content: <strong>/etc/company + PostgreSQL Database</strong>
+								Content: <strong>/etc/intranet + PostgreSQL Database</strong>
 							</Text>
 							{backupSize && (
 								<Text className="!leading-3">
@@ -94,4 +94,4 @@ export const CompanyBackupEmail = ({
 	);
 };
 
-export default CompanyBackupEmail;
+export default IntranetBackupEmail;

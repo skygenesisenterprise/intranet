@@ -1,5 +1,5 @@
-import type { ComposeSpecification } from "@company/server";
-import { addSuffixToNetworksRoot, generateRandomHash } from "@company/server";
+import type { ComposeSpecification } from "@intranet/server";
+import { addSuffixToNetworksRoot, generateRandomHash } from "@intranet/server";
 import { expect, test } from "vitest";
 import { parse } from "yaml";
 
@@ -286,13 +286,13 @@ services:
   web:
     image: nginx:latest
     networks:
-      - notploy-network
+      - intranet-network
 
 networks:
-  notploy-network:
+  intranet-network:
 `;
 
-test("It shouldn't add suffix to notploy-network", () => {
+test("It shouldn't add suffix to intranet-network", () => {
 	const composeData = parse(composeFile7) as ComposeSpecification;
 
 	const suffix = generateRandomHash();
@@ -304,6 +304,6 @@ test("It shouldn't add suffix to notploy-network", () => {
 
 	expect(networks).toBeDefined();
 	for (const networkKey of Object.keys(networks)) {
-		expect(networkKey).toContain("notploy-network");
+		expect(networkKey).toContain("intranet-network");
 	}
 });

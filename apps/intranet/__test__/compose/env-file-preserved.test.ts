@@ -1,10 +1,10 @@
-import { getBuildComposeCommand } from "@company/server/utils/builders/compose";
+import { getBuildComposeCommand } from "@intranet/server/utils/builders/compose";
 import { describe, expect, it, vi } from "vitest";
 
 // Compose now has a `createEnvFile` toggle (default true), mirroring the
-// Application builder's flag: when disabled, Notploy never writes `.env`,
+// Application builder's flag: when disabled, Intranet never writes `.env`,
 // so a repo-tracked file survives untouched.
-vi.mock("@company/server/utils/docker/domain", () => ({
+vi.mock("@intranet/server/utils/docker/domain", () => ({
 	writeDomainsToCompose: vi.fn().mockResolvedValue(""),
 }));
 
@@ -34,7 +34,7 @@ describe("getBuildComposeCommand createEnvFile toggle", () => {
 		expect(command).not.toContain("base64 -d >");
 	});
 
-	it("createEnvFile: true (default) writes Notploy's vars", async () => {
+	it("createEnvFile: true (default) writes Intranet's vars", async () => {
 		const command = await getBuildComposeCommand({
 			...baseCompose,
 			createEnvFile: true,

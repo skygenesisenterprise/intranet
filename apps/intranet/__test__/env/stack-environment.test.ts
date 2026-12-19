@@ -1,4 +1,4 @@
-import { getEnvironmentVariablesObject } from "@company/server/index";
+import { getEnvironmentVariablesObject } from "@intranet/server/index";
 import { describe, expect, it } from "vitest";
 
 const projectEnv = `

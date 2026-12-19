@@ -28,7 +28,7 @@ const mockMemberData = (
 let memberToReturn: ReturnType<typeof mockMemberData> =
 	mockMemberData("member");
 
-vi.mock("@company/server/db", () => ({
+vi.mock("@intranet/server/db", () => ({
 	db: {
 		query: {
 			member: {
@@ -44,9 +44,9 @@ vi.mock("@company/server/db", () => ({
 }));
 
 const { resolvePermissions } = await import(
-	"@company/server/services/permission"
+	"@intranet/server/services/permission"
 );
-const { statements } = await import("@company/server/lib/access-control");
+const { statements } = await import("@intranet/server/lib/access-control");
 
 const ctx = {
 	user: { id: "user-1" },

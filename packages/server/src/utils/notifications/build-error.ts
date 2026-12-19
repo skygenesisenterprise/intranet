@@ -1,7 +1,7 @@
-import { db } from "@company/server/db";
-import { notifications } from "@company/server/db/schema";
-import BuildFailedEmail from "@company/server/emails/emails/build-failed";
-import { redactSecrets } from "@company/server/utils/security/redact";
+import { db } from "@intranet/server/db";
+import { notifications } from "@intranet/server/db/schema";
+import BuildFailedEmail from "@intranet/server/emails/emails/build-failed";
+import { redactSecrets } from "@intranet/server/utils/security/redact";
 import { render } from "@react-email/components";
 import { format } from "date-fns";
 import { and, eq } from "drizzle-orm";
@@ -50,7 +50,7 @@ export const sendBuildErrorNotifications = async ({
 		),
 		with: {
 			email: true,
-			company: true,
+			intranet: true,
 			telegram: true,
 			slack: true,
 			resend: true,
@@ -68,7 +68,7 @@ export const sendBuildErrorNotifications = async ({
 		const {
 			email,
 			resend,
-			company,
+			intranet,
 			telegram,
 			slack,
 			gotify,
@@ -95,7 +95,7 @@ export const sendBuildErrorNotifications = async ({
 				if (email) {
 					await sendEmailNotification(
 						email,
-						"Build failed for company",
+						"Build failed for intranet",
 						template,
 					);
 				}
@@ -103,19 +103,19 @@ export const sendBuildErrorNotifications = async ({
 				if (resend) {
 					await sendResendNotification(
 						resend,
-						"Build failed for company",
+						"Build failed for intranet",
 						template,
 					);
 				}
 			}
 
-			if (company) {
+			if (intranet) {
 				const decorate = (decoration: string, text: string) =>
-					`${company.decoration ? decoration : ""} ${text}`.trim();
+					`${intranet.decoration ? decoration : ""} ${text}`.trim();
 
 				const limitCharacter = 800;
 				const truncatedErrorMessage = errorMessage.substring(0, limitCharacter);
-				await sendDiscordNotification(company, {
+				await sendDiscordNotification(intranet, {
 					title: decorate(">", "`⚠️` Build Failed"),
 					color: 0xed4245,
 					fields: [
@@ -160,7 +160,7 @@ export const sendBuildErrorNotifications = async ({
 					],
 					timestamp: date.toISOString(),
 					footer: {
-						text: "Company Build Notification",
+						text: "Intranet Build Notification",
 					},
 				});
 			}
@@ -273,7 +273,7 @@ ${errorMessage}
 
 [View Build Details](${buildLink})`,
 					channel: mattermost.channel,
-					username: mattermost.username || "Company Bot",
+					username: mattermost.username || "Intranet Bot",
 				});
 			}
 

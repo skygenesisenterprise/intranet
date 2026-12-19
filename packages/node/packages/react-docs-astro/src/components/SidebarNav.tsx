@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { cn, Button } from "@company/kumo";
+import { cn, Button } from "@intranet/kumo";
 import {
   CaretDownIcon,
   MagnifyingGlassIcon,
@@ -47,7 +47,7 @@ const componentItems: NavItem[] = [
   { label: "Button Group", href: "/components/button-group" },
   { label: "Checkbox", href: "/components/checkbox" },
   { label: "Clipboard Text", href: "/components/clipboard-text" },
-  { label: "Company Logo", href: "/components/company-logo" },
+  { label: "Intranet Logo", href: "/components/intranet-logo" },
   { label: "CodeHighlighted", href: "/components/code-highlighted" },
   { label: "Collapsible", href: "/components/collapsible" },
   { label: "Combobox", href: "/components/combobox" },
@@ -97,8 +97,8 @@ const chartItems: NavItem[] = [
 ];
 
 // Blocks are CLI-installed components that you own and can customize
-// Use `npx @company/kumo blocks` to see available blocks
-// Use `npx @company/kumo add <block>` to install
+// Use `npx @intranet/kumo blocks` to see available blocks
+// Use `npx @intranet/kumo add <block>` to install
 const blockItems: NavItem[] = [
   { label: "Page Header", href: "/blocks/page-header" },
   { label: "Resource List", href: "/blocks/resource-list" },

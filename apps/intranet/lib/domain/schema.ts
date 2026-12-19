@@ -35,8 +35,8 @@ export const ProductAvailability = z.enum([
 export type ProductAvailability = z.infer<typeof ProductAvailability>;
 
 export const ProductDeliveryModel = z.enum([
-	"company_owned",
-	"company_operated",
+	"intranet_owned",
+	"intranet_operated",
 	"partner_provided",
 	"managed_service",
 	"software_service",

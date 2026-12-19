@@ -4,7 +4,7 @@ import {
 	getDefaultGatewayError,
 	getGatewayErrorByCode,
 	resolveGatewayError,
-} from "@company/server";
+} from "@intranet/server";
 import { describe, expect, test } from "vitest";
 
 describe("gateway error registry", () => {

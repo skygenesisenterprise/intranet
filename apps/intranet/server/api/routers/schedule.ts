@@ -3,28 +3,28 @@ import {
 	isExternalJobsEnabled,
 	removeScheduleJob,
 	scheduleJob,
-} from "@company/server";
-import { db } from "@company/server/db";
-import { deployments } from "@company/server/db/schema/deployment";
+} from "@intranet/server";
+import { db } from "@intranet/server/db";
+import { deployments } from "@intranet/server/db/schema/deployment";
 import {
 	createScheduleSchema,
 	schedules,
 	updateScheduleSchema,
-} from "@company/server/db/schema/schedule";
-import { runCommand } from "@company/server/index";
+} from "@intranet/server/db/schema/schedule";
+import { runCommand } from "@intranet/server/index";
 import {
 	checkPermission,
 	checkServicePermissionAndAccess,
 	findMemberByUserId,
-} from "@company/server/services/permission";
+} from "@intranet/server/services/permission";
 import {
 	assertHostScheduleAccess,
 	createSchedule,
 	deleteSchedule,
 	findScheduleById,
 	updateSchedule,
-} from "@company/server/services/schedule";
-import { findServerById } from "@company/server/services/server";
+} from "@intranet/server/services/schedule";
+import { findServerById } from "@intranet/server/services/server";
 import { TRPCError } from "@trpc/server";
 import { asc, desc, eq } from "drizzle-orm";
 import { z } from "zod";
@@ -64,7 +64,7 @@ export const scheduleRouter = createTRPCRouter({
 			}
 			const newSchedule = await createSchedule({
 				...input,
-				...(input.scheduleType === "notploy-server" && {
+				...(input.scheduleType === "intranet-server" && {
 					organizationId: ctx.session.activeOrganizationId,
 				}),
 			});
@@ -213,7 +213,7 @@ export const scheduleRouter = createTRPCRouter({
 					"application",
 					"compose",
 					"server",
-					"notploy-server",
+					"intranet-server",
 				]),
 			}),
 		)
@@ -240,7 +240,7 @@ export const scheduleRouter = createTRPCRouter({
 					}
 				}
 
-				if (input.scheduleType === "notploy-server") {
+				if (input.scheduleType === "intranet-server") {
 					const member = await findMemberByUserId(
 						ctx.user.id,
 						ctx.session.activeOrganizationId,
@@ -257,7 +257,7 @@ export const scheduleRouter = createTRPCRouter({
 				application: eq(schedules.applicationId, input.id),
 				compose: eq(schedules.composeId, input.id),
 				server: eq(schedules.serverId, input.id),
-				"notploy-server": eq(
+				"intranet-server": eq(
 					schedules.organizationId,
 					ctx.session.activeOrganizationId,
 				),

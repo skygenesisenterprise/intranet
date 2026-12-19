@@ -1,44 +1,44 @@
 #!/bin/bash
 
-# Notploy version to install and maintain
+# Intranet version to install and maintain
 DOCKER_VERSION="28.5.2"
 
-# Official Notploy CLI. It is published independently from the server image, so
+# Official Intranet CLI. It is published independently from the server image, so
 # installs and `update` runs refresh it from npm after the server converges.
-NOTPLOY_CLI_PACKAGE="${NOTPLOY_CLI_PACKAGE:-@company/cli}"
-NOTPLOY_CLI_VERSION="${NOTPLOY_CLI_VERSION:-latest}"
-NOTPLOY_CLI_HOME="${NOTPLOY_CLI_HOME:-/usr/local/lib/company-cli}"
-NOTPLOY_CLI_BIN="${NOTPLOY_CLI_BIN:-/usr/local/bin/company}"
-NOTPLOY_CLI_NODE_VERSION="${NOTPLOY_CLI_NODE_VERSION:-24.4.0}"
-NOTPLOY_CLI_PNPM_VERSION="${NOTPLOY_CLI_PNPM_VERSION:-12.15.0}"
+INTRANET_CLI_PACKAGE="${INTRANET_CLI_PACKAGE:-@intranet/cli}"
+INTRANET_CLI_VERSION="${INTRANET_CLI_VERSION:-latest}"
+INTRANET_CLI_HOME="${INTRANET_CLI_HOME:-/usr/local/lib/intranet-cli}"
+INTRANET_CLI_BIN="${INTRANET_CLI_BIN:-/usr/local/bin/intranet}"
+INTRANET_CLI_NODE_VERSION="${INTRANET_CLI_NODE_VERSION:-24.4.0}"
+INTRANET_CLI_PNPM_VERSION="${INTRANET_CLI_PNPM_VERSION:-12.15.0}"
 
 # ---------------------------------------------------------------------------
 # Installation modes
 #
 # `--self` (default) is free and autonomous: a local trust anchor and instance
-# identity are generated on this host, with no contact with Notploy services.
-# `--cloud` and `--console` are protected products: they require a Notploy-signed
+# identity are generated on this host, with no contact with Intranet services.
+# `--cloud` and `--console` are protected products: they require a Intranet-signed
 # entitlement. A local flag is not a security boundary, so these modes fail
 # closed when no verifiable entitlement is provided.
 # ---------------------------------------------------------------------------
 # Product resolution:
-#   1. explicit NOTPLOY_PRODUCT (self | cloud | console), else
-#   2. NOTPLOY_FLAVOR (self/selfhosted | cloud | console), else
+#   1. explicit INTRANET_PRODUCT (self | cloud | console), else
+#   2. INTRANET_FLAVOR (self/selfhosted | cloud | console), else
 #   3. the legacy IS_CLOUD=true signal (cloud), else
 #   4. self-hosted.
 # ---------------------------------------------------------------------------
 
-NOTPLOY_PRODUCT="${NOTPLOY_PRODUCT:-}"
-if [ -z "$NOTPLOY_PRODUCT" ]; then
-    case "${NOTPLOY_FLAVOR:-}" in
-        self | selfhosted) NOTPLOY_PRODUCT="self" ;;
-        cloud) NOTPLOY_PRODUCT="cloud" ;;
-        console) NOTPLOY_PRODUCT="console" ;;
+INTRANET_PRODUCT="${INTRANET_PRODUCT:-}"
+if [ -z "$INTRANET_PRODUCT" ]; then
+    case "${INTRANET_FLAVOR:-}" in
+        self | selfhosted) INTRANET_PRODUCT="self" ;;
+        cloud) INTRANET_PRODUCT="cloud" ;;
+        console) INTRANET_PRODUCT="console" ;;
         *)
             if [ "${IS_CLOUD:-false}" = "true" ]; then
-                NOTPLOY_PRODUCT="cloud"
+                INTRANET_PRODUCT="cloud"
             else
-                NOTPLOY_PRODUCT="self"
+                INTRANET_PRODUCT="self"
             fi
             ;;
     esac
@@ -50,10 +50,10 @@ ACTION="install"
 #   ""   -> migrate automatically when a supported Dokploy installation is detected
 #   "1"  -> explicitly force the migration (--migrate)
 #   "-1" -> force a fresh installation, never touching Dokploy (--fresh)
-MIGRATION_REQUESTED="${NOTPLOY_MIGRATION:-}"
-DRY_RUN="${NOTPLOY_DRY_RUN:-0}"
-ASSUME_YES="${NOTPLOY_ASSUME_YES:-0}"
-OUTPUT_JSON="${NOTPLOY_OUTPUT_JSON:-0}"
+MIGRATION_REQUESTED="${INTRANET_MIGRATION:-}"
+DRY_RUN="${INTRANET_DRY_RUN:-0}"
+ASSUME_YES="${INTRANET_ASSUME_YES:-0}"
+OUTPUT_JSON="${INTRANET_OUTPUT_JSON:-0}"
 
 # Normalize the environment-provided migration choice before arguments override it.
 case "$MIGRATION_REQUESTED" in
@@ -62,15 +62,15 @@ case "$MIGRATION_REQUESTED" in
     *) MIGRATION_REQUESTED="" ;;
 esac
 
-# `NOTPLOY_SOURCE_ONLY=1` turns this script into a library: the container
+# `INTRANET_SOURCE_ONLY=1` turns this script into a library: the container
 # entrypoint sources it to reuse the exact same identity bootstrap instead of
 # duplicating the PKI logic. Argument parsing and installation are then skipped.
-if [ "${NOTPLOY_SOURCE_ONLY:-0}" != "1" ]; then
+if [ "${INTRANET_SOURCE_ONLY:-0}" != "1" ]; then
     while [ $# -gt 0 ]; do
         case "$1" in
-            --self) NOTPLOY_PRODUCT="self" ;;
-            --cloud) NOTPLOY_PRODUCT="cloud" ;;
-            --console) NOTPLOY_PRODUCT="console" ;;
+            --self) INTRANET_PRODUCT="self" ;;
+            --cloud) INTRANET_PRODUCT="cloud" ;;
+            --console) INTRANET_PRODUCT="console" ;;
             --force-identity) FORCE_IDENTITY=1 ;;
             --migrate|--migration) MIGRATION_REQUESTED="1" ;;
             --fresh|--no-migration) MIGRATION_REQUESTED="-1" ;;
@@ -83,7 +83,7 @@ if [ "${NOTPLOY_SOURCE_ONLY:-0}" != "1" ]; then
 Usage: install.sh [--self|--cloud|--console] [--force-identity] [options] [update]
 
 Installation options:
-  --self|--cloud|--console   Select the Notploy product to install.
+  --self|--cloud|--console   Select the Intranet product to install.
   --force-identity           Regenerate the local instance identity and PKI.
 
 Platforms:
@@ -91,7 +91,7 @@ Platforms:
   Windows Server 2022/2025/2026 uses the standalone install.ps1 instead.
 
 Migration options:
-  --migrate                  Perform the Dokploy → Notploy migration (the default
+  --migrate                  Perform the Dokploy → Intranet migration (the default
                              whenever Dokploy is detected).
   --fresh                    Force a fresh installation even if Dokploy is present;
                              Dokploy is never modified.
@@ -101,18 +101,18 @@ Migration options:
   --json                     Emit the detection result as JSON and exit.
 
 Environment:
-  NOTPLOY_MIGRATION          Same as --migrate (1) or --fresh (0).
-  NOTPLOY_CONFIG_MODE        Permissions for the config dir (default 700; 750 when
-                             NOTPLOY_CONFIG_GROUP is set).
-  NOTPLOY_CONFIG_GROUP       Group granted access to the config dir (optional).
-  NOTPLOY_DOKPLOY_AUTH_SECRET  Dokploy's BETTER_AUTH_SECRET, to supply it explicitly
+  INTRANET_MIGRATION          Same as --migrate (1) or --fresh (0).
+  INTRANET_CONFIG_MODE        Permissions for the config dir (default 700; 750 when
+                             INTRANET_CONFIG_GROUP is set).
+  INTRANET_CONFIG_GROUP       Group granted access to the config dir (optional).
+  INTRANET_DOKPLOY_AUTH_SECRET  Dokploy's BETTER_AUTH_SECRET, to supply it explicitly
                              when it cannot be read from the running container.
-  NOTPLOY_CLI_PACKAGE        CLI package to install (default @company/cli).
-  NOTPLOY_CLI_VERSION        CLI version or dist-tag (default latest).
-  NOTPLOY_CLI_HOME           Managed runtime directory (default /usr/local/lib/company-cli).
-  NOTPLOY_CLI_BIN            CLI launcher path (default /usr/local/bin/company).
-  NOTPLOY_CLI_NODE_VERSION   Node.js version for the managed runtime (default 24.4.0).
-  NOTPLOY_CLI_PNPM_VERSION   pnpm version for the managed runtime (default 12.15.0).
+  INTRANET_CLI_PACKAGE        CLI package to install (default @intranet/cli).
+  INTRANET_CLI_VERSION        CLI version or dist-tag (default latest).
+  INTRANET_CLI_HOME           Managed runtime directory (default /usr/local/lib/intranet-cli).
+  INTRANET_CLI_BIN            CLI launcher path (default /usr/local/bin/intranet).
+  INTRANET_CLI_NODE_VERSION   Node.js version for the managed runtime (default 24.4.0).
+  INTRANET_CLI_PNPM_VERSION   pnpm version for the managed runtime (default 12.15.0).
 
 Safety:
   An active Docker Swarm that this installer did not create is never left or
@@ -129,10 +129,10 @@ USAGE
     done
 fi
 
-case "$NOTPLOY_PRODUCT" in
+case "$INTRANET_PRODUCT" in
     self|cloud|console) ;;
     *)
-        echo "Error: unknown product '$NOTPLOY_PRODUCT' (expected self, cloud or console)" >&2
+        echo "Error: unknown product '$INTRANET_PRODUCT' (expected self, cloud or console)" >&2
         exit 1
         ;;
 esac
@@ -140,23 +140,23 @@ esac
 # Cloud and Console share the cloud runtime behaviour, so keep IS_CLOUD in sync
 # with the product. Exported so the value also reaches the app when install.sh is
 # sourced by the container entrypoint.
-if [ "$NOTPLOY_PRODUCT" != "self" ]; then
+if [ "$INTRANET_PRODUCT" != "self" ]; then
     export IS_CLOUD=true
 fi
 
-NOTPLOY_CONFIG_DIR="${NOTPLOY_CONFIG_PATH:-/etc/company}"
-INSTANCE_IDENTITY_DIR="$NOTPLOY_CONFIG_DIR/identity"
-INSTANCE_VALIDITY_DAYS="${NOTPLOY_INSTANCE_VALIDITY_DAYS:-825}"
-CA_VALIDITY_DAYS="${NOTPLOY_CA_VALIDITY_DAYS:-3650}"
+INTRANET_CONFIG_DIR="${INTRANET_CONFIG_PATH:-/etc/intranet}"
+INSTANCE_IDENTITY_DIR="$INTRANET_CONFIG_DIR/identity"
+INSTANCE_VALIDITY_DAYS="${INTRANET_INSTANCE_VALIDITY_DAYS:-825}"
+CA_VALIDITY_DAYS="${INTRANET_CA_VALIDITY_DAYS:-3650}"
 
 # Permission model. The config directory holds the instance private keys, so it
-# is private by default (0700 root-owned). Set NOTPLOY_CONFIG_GROUP to grant a
+# is private by default (0700 root-owned). Set INTRANET_CONFIG_GROUP to grant a
 # single trusted group access (0750) when a non-root service must read it; the
 # mode is never widened beyond that and never world-readable.
-NOTPLOY_CONFIG_GROUP="${NOTPLOY_CONFIG_GROUP:-}"
-if [ -n "${NOTPLOY_CONFIG_MODE:-}" ]; then
-    CONFIG_DIR_MODE="$NOTPLOY_CONFIG_MODE"
-elif [ -n "$NOTPLOY_CONFIG_GROUP" ]; then
+INTRANET_CONFIG_GROUP="${INTRANET_CONFIG_GROUP:-}"
+if [ -n "${INTRANET_CONFIG_MODE:-}" ]; then
+    CONFIG_DIR_MODE="$INTRANET_CONFIG_MODE"
+elif [ -n "$INTRANET_CONFIG_GROUP" ]; then
     CONFIG_DIR_MODE="750"
 else
     CONFIG_DIR_MODE="700"
@@ -214,17 +214,17 @@ sudo_run() {
     $SUDO_CMD "$@"
 }
 
-# True when the `node` already on PATH can run the Notploy CLI (>= 20.19).
-node_supports_company_cli() {
+# True when the `node` already on PATH can run the Intranet CLI (>= 20.19).
+node_supports_intranet_cli() {
     command -v node >/dev/null 2>&1 || return 1
     node -e 'const [major, minor] = process.versions.node.split(".").map(Number); process.exit(major > 20 || (major === 20 && minor >= 19) ? 0 : 1)' >/dev/null 2>&1
 }
 
 # Provisions the managed pnpm + Node.js runtime used for the CLI. Keeping the
-# runtime under NOTPLOY_CLI_HOME avoids depending on the invoking user's shell
+# runtime under INTRANET_CLI_HOME avoids depending on the invoking user's shell
 # profile and keeps the CLI available for every user on the host.
 ensure_managed_cli_runtime() {
-    local pnpm_home="$NOTPLOY_CLI_HOME"
+    local pnpm_home="$INTRANET_CLI_HOME"
     local pnpm_bin="$pnpm_home/bin/pnpm"
     local node_bin="$pnpm_home/bin/node"
 
@@ -234,9 +234,9 @@ ensure_managed_cli_runtime() {
     fi
 
     if [ ! -x "$pnpm_bin" ]; then
-        echo "Installing pnpm ${NOTPLOY_CLI_PNPM_VERSION} for the Notploy CLI..."
+        echo "Installing pnpm ${INTRANET_CLI_PNPM_VERSION} for the Intranet CLI..."
         if ! curl -fsSL https://get.pnpm.io/install.sh | \
-            $SUDO_CMD env PNPM_HOME="$pnpm_home" PNPM_VERSION="$NOTPLOY_CLI_PNPM_VERSION" SHELL=/bin/sh sh -; then
+            $SUDO_CMD env PNPM_HOME="$pnpm_home" PNPM_VERSION="$INTRANET_CLI_PNPM_VERSION" SHELL=/bin/sh sh -; then
             echo "Error: could not install pnpm into $pnpm_home." >&2
             return 1
         fi
@@ -247,9 +247,9 @@ ensure_managed_cli_runtime() {
     fi
 
     if [ ! -x "$node_bin" ]; then
-        echo "Installing Node.js ${NOTPLOY_CLI_NODE_VERSION} for the Notploy CLI..."
+        echo "Installing Node.js ${INTRANET_CLI_NODE_VERSION} for the Intranet CLI..."
         if ! $SUDO_CMD env PNPM_HOME="$pnpm_home" PATH="$pnpm_home/bin:$PATH" \
-            "$pnpm_bin" runtime set node "$NOTPLOY_CLI_NODE_VERSION" --global -y; then
+            "$pnpm_bin" runtime set node "$INTRANET_CLI_NODE_VERSION" --global -y; then
             echo "Error: could not install Node.js into $pnpm_home." >&2
             return 1
         fi
@@ -262,26 +262,26 @@ ensure_managed_cli_runtime() {
 
 # Installs or refreshes the official CLI and exposes it through a small launcher
 # so it keeps working even when PNPM_HOME is not present in a user's PATH.
-install_company_cli() {
-    local cli_spec="$NOTPLOY_CLI_PACKAGE@$NOTPLOY_CLI_VERSION"
-    local pnpm_home="$NOTPLOY_CLI_HOME"
+install_intranet_cli() {
+    local cli_spec="$INTRANET_CLI_PACKAGE@$INTRANET_CLI_VERSION"
+    local pnpm_home="$INTRANET_CLI_HOME"
     local pnpm_bin="" node_bin="" node_dir="" cli_shim="" launcher=""
 
-    case "$NOTPLOY_CLI_PACKAGE" in
+    case "$INTRANET_CLI_PACKAGE" in
         @*/*) ;;
         *)
-            echo "Error: invalid NOTPLOY_CLI_PACKAGE '$NOTPLOY_CLI_PACKAGE'." >&2
+            echo "Error: invalid INTRANET_CLI_PACKAGE '$INTRANET_CLI_PACKAGE'." >&2
             return 1
             ;;
     esac
-    case "$NOTPLOY_CLI_VERSION" in
+    case "$INTRANET_CLI_VERSION" in
         ""|*[!A-Za-z0-9._-]*)
-            echo "Error: invalid NOTPLOY_CLI_VERSION '$NOTPLOY_CLI_VERSION'." >&2
+            echo "Error: invalid INTRANET_CLI_VERSION '$INTRANET_CLI_VERSION'." >&2
             return 1
             ;;
     esac
 
-    if node_supports_company_cli && command -v pnpm >/dev/null 2>&1; then
+    if node_supports_intranet_cli && command -v pnpm >/dev/null 2>&1; then
         node_bin="$(command -v node)"
         pnpm_bin="$(command -v pnpm)"
     else
@@ -291,51 +291,51 @@ install_company_cli() {
     fi
     node_dir="$(dirname "$node_bin")"
 
-    echo "Installing or updating the official Notploy CLI ($cli_spec)..."
+    echo "Installing or updating the official Intranet CLI ($cli_spec)..."
     if ! $SUDO_CMD mkdir -p "$pnpm_home"; then
         echo "Error: could not create $pnpm_home." >&2
         return 1
     fi
     if ! $SUDO_CMD env PNPM_HOME="$pnpm_home" PATH="$node_dir:$PATH" \
         "$pnpm_bin" i -g "$cli_spec"; then
-        echo "Warning: the Notploy CLI could not be installed or updated." >&2
+        echo "Warning: the Intranet CLI could not be installed or updated." >&2
         echo "Run manually: sudo env PNPM_HOME=$pnpm_home $pnpm_bin i -g $cli_spec" >&2
         return 1
     fi
 
-    cli_shim="$pnpm_home/bin/company"
+    cli_shim="$pnpm_home/bin/intranet"
     if [ ! -e "$cli_shim" ]; then
         cli_shim="$($SUDO_CMD env PNPM_HOME="$pnpm_home" PATH="$node_dir:$PATH" \
-            "$pnpm_bin" bin -g 2>/dev/null)/company"
+            "$pnpm_bin" bin -g 2>/dev/null)/intranet"
     fi
     if [ ! -e "$cli_shim" ]; then
-        echo "Warning: the Notploy CLI was installed but its executable was not found." >&2
+        echo "Warning: the Intranet CLI was installed but its executable was not found." >&2
         return 1
     fi
 
     launcher="$(mktemp)" || return 1
     cat > "$launcher" <<EOF
 #!/bin/sh
-# Managed by the Notploy installer. Updated on every server update.
+# Managed by the Intranet installer. Updated on every server update.
 PATH="$node_dir:\$PATH"
 export PATH
 exec "$cli_shim" "\$@"
 EOF
-    if ! $SUDO_CMD mkdir -p "$(dirname "$NOTPLOY_CLI_BIN")" || \
-        ! $SUDO_CMD rm -f "$NOTPLOY_CLI_BIN" || \
-        ! $SUDO_CMD cp "$launcher" "$NOTPLOY_CLI_BIN" || \
-        ! $SUDO_CMD chmod 0755 "$NOTPLOY_CLI_BIN"; then
+    if ! $SUDO_CMD mkdir -p "$(dirname "$INTRANET_CLI_BIN")" || \
+        ! $SUDO_CMD rm -f "$INTRANET_CLI_BIN" || \
+        ! $SUDO_CMD cp "$launcher" "$INTRANET_CLI_BIN" || \
+        ! $SUDO_CMD chmod 0755 "$INTRANET_CLI_BIN"; then
         rm -f "$launcher"
-        echo "Warning: could not install the Notploy launcher at $NOTPLOY_CLI_BIN." >&2
+        echo "Warning: could not install the Intranet launcher at $INTRANET_CLI_BIN." >&2
         return 1
     fi
     rm -f "$launcher"
 
-    if ! "$NOTPLOY_CLI_BIN" --version >/dev/null 2>&1; then
-        echo "Warning: the Notploy CLI is installed but the launcher failed to run." >&2
+    if ! "$INTRANET_CLI_BIN" --version >/dev/null 2>&1; then
+        echo "Warning: the Intranet CLI is installed but the launcher failed to run." >&2
         return 1
     fi
-    echo "Notploy CLI ready: $("$NOTPLOY_CLI_BIN" --version 2>/dev/null)"
+    echo "Intranet CLI ready: $("$INTRANET_CLI_BIN" --version 2>/dev/null)"
 }
 
 capabilities_for_product() {
@@ -367,15 +367,15 @@ base64url_decode() {
     printf '%s' "$data" | base64 -d
 }
 
-# Verifies the compact token `company-entitlement-v1.<payload>.<signature>`
-# against Notploy's public key with openssl. Enables offline verification.
+# Verifies the compact token `intranet-entitlement-v1.<payload>.<signature>`
+# against Intranet's public key with openssl. Enables offline verification.
 verify_entitlement_token() {
     local token="$1"
-    local public_key="${NOTPLOY_ENTITLEMENT_PUBLIC_KEY_FILE:-$INSTANCE_IDENTITY_DIR/entitlement-ca.pub}"
+    local public_key="${INTRANET_ENTITLEMENT_PUBLIC_KEY_FILE:-$INSTANCE_IDENTITY_DIR/entitlement-ca.pub}"
 
     if [ ! -f "$public_key" ]; then
-        echo "Error: Notploy entitlement public key not found at $public_key" >&2
-        echo "Set NOTPLOY_ENTITLEMENT_PUBLIC_KEY_FILE to the Notploy signing public key." >&2
+        echo "Error: Intranet entitlement public key not found at $public_key" >&2
+        echo "Set INTRANET_ENTITLEMENT_PUBLIC_KEY_FILE to the Intranet signing public key." >&2
         return 1
     fi
 
@@ -384,7 +384,7 @@ verify_entitlement_token() {
     local payload="${rest%%.*}"
     local signature="${rest#*.}"
 
-    if [ "$prefix" != "company-entitlement-v1" ]; then
+    if [ "$prefix" != "intranet-entitlement-v1" ]; then
         echo "Error: unknown entitlement token version '$prefix'" >&2
         return 1
     fi
@@ -416,7 +416,7 @@ verify_entitlement_token() {
 }
 
 # Bootstraps the local instance identity: key pair, local trust anchor and a
-# signed instance certificate. No network access and no Notploy account needed.
+# signed instance certificate. No network access and no Intranet account needed.
 bootstrap_instance_identity() {
     local dir="$INSTANCE_IDENTITY_DIR"
 
@@ -461,7 +461,7 @@ bootstrap_instance_identity() {
         chmod 600 "$dir/ca.key"
 
         openssl req -x509 -new -key "$dir/ca.key" -sha256 -days "$CA_VALIDITY_DAYS" \
-            -subj "/O=Notploy/CN=Notploy Local Instance Root CA" \
+            -subj "/O=Intranet/CN=Intranet Local Instance Root CA" \
             -addext "basicConstraints=critical,CA:TRUE,pathlen:0" \
             -addext "keyUsage=critical,keyCertSign,cRLSign" \
             -out "$dir/ca.crt" >/dev/null 2>&1 || {
@@ -471,7 +471,7 @@ bootstrap_instance_identity() {
         chmod 644 "$dir/ca.crt"
 
         openssl req -new -key "$dir/instance.key" \
-            -subj "/O=Notploy/CN=company-instance-$instance_id" \
+            -subj "/O=Intranet/CN=intranet-instance-$instance_id" \
             -out "$dir/instance.csr" >/dev/null 2>&1
 
         local extfile
@@ -506,24 +506,24 @@ EXT
 {
   "version": 1,
   "instanceId": "$instance_id",
-  "product": "$NOTPLOY_PRODUCT",
-  "capabilities": $(capabilities_for_product "$NOTPLOY_PRODUCT"),
+  "product": "$INTRANET_PRODUCT",
+  "capabilities": $(capabilities_for_product "$INTRANET_PRODUCT"),
   "subjectKeyFingerprint": "$key_fingerprint",
   "createdAt": "$created_at"
 }
 JSON
         chmod 644 "$dir/identity.json"
-        echo "Instance identity created for product '$NOTPLOY_PRODUCT' at $dir"
+        echo "Instance identity created for product '$INTRANET_PRODUCT' at $dir"
     fi
 }
 
 # Development-only escape hatch: lets a protected product (cloud/console) run
-# without a Notploy-signed entitlement on a local dev machine. It is never a
+# without a Intranet-signed entitlement on a local dev machine. It is never a
 # production downgrade: the check is ignored whenever NODE_ENV=production, so a
 # leaked environment variable cannot unlock a real host. Opt in explicitly with
-# NOTPLOY_ALLOW_UNLICENSED_DEV=1; the dev Compose service sets it automatically.
+# INTRANET_ALLOW_UNLICENSED_DEV=1; the dev Compose service sets it automatically.
 allow_unlicensed_dev() {
-    case "${NOTPLOY_ALLOW_UNLICENSED_DEV:-}" in
+    case "${INTRANET_ALLOW_UNLICENSED_DEV:-}" in
         1 | true | yes) ;;
         *) return 1 ;;
     esac
@@ -534,19 +534,19 @@ allow_unlicensed_dev() {
 # Persists and verifies the signed entitlement required by protected products.
 bootstrap_entitlement() {
     if allow_unlicensed_dev; then
-        echo "Warning: running product '$NOTPLOY_PRODUCT' without a signed entitlement (development only)." >&2
+        echo "Warning: running product '$INTRANET_PRODUCT' without a signed entitlement (development only)." >&2
         return 0
     fi
 
-    local token="${NOTPLOY_ENTITLEMENT:-}"
+    local token="${INTRANET_ENTITLEMENT:-}"
 
-    if [ -z "$token" ] && [ -n "${NOTPLOY_ENTITLEMENT_FILE:-}" ]; then
-        token="$(cat "$NOTPLOY_ENTITLEMENT_FILE" 2>/dev/null)"
+    if [ -z "$token" ] && [ -n "${INTRANET_ENTITLEMENT_FILE:-}" ]; then
+        token="$(cat "$INTRANET_ENTITLEMENT_FILE" 2>/dev/null)"
     fi
 
     if [ -z "$token" ]; then
-        echo "Error: product '$NOTPLOY_PRODUCT' requires a signed entitlement." >&2
-        echo "Provide NOTPLOY_ENTITLEMENT (token) or NOTPLOY_ENTITLEMENT_FILE." >&2
+        echo "Error: product '$INTRANET_PRODUCT' requires a signed entitlement." >&2
+        echo "Provide INTRANET_ENTITLEMENT (token) or INTRANET_ENTITLEMENT_FILE." >&2
         exit 1
     fi
 
@@ -557,12 +557,12 @@ bootstrap_entitlement() {
 
     printf '%s\n' "$token" > "$INSTANCE_IDENTITY_DIR/entitlement.token"
     chmod 600 "$INSTANCE_IDENTITY_DIR/entitlement.token"
-    echo "Entitlement verified for product '$NOTPLOY_PRODUCT'"
+    echo "Entitlement verified for product '$INTRANET_PRODUCT'"
 }
 
 bootstrap_identity() {
     bootstrap_instance_identity
-    if [ "$NOTPLOY_PRODUCT" != "self" ]; then
+    if [ "$INTRANET_PRODUCT" != "self" ]; then
         bootstrap_entitlement
     fi
 }
@@ -623,18 +623,18 @@ json_escape() {
 }
 
 # `id|name|image|labels` for every Docker container that looks like Dokploy.
-# Notploy's own containers are explicitly excluded to avoid self-detection.
+# Intranet's own containers are explicitly excluded to avoid self-detection.
 dokploy_containers() {
     command -v docker >/dev/null 2>&1 || return 0
     $SUDO_CMD docker ps -a --format '{{.ID}}|{{.Names}}|{{.Image}}|{{.Labels}}' 2>/dev/null \
-        | grep -i 'dokploy' | grep -vi 'company'
+        | grep -i 'dokploy' | grep -vi 'intranet'
 }
 
 # `name|image` for Dokploy Swarm services, if a Swarm is active.
 dokploy_services() {
     command -v docker >/dev/null 2>&1 || return 0
     $SUDO_CMD docker service ls --format '{{.Name}}|{{.Image}}' 2>/dev/null \
-        | grep -i 'dokploy' | grep -vi 'company'
+        | grep -i 'dokploy' | grep -vi 'intranet'
 }
 
 detect_dokploy_version() {
@@ -711,11 +711,11 @@ detect_dokploy() {
     fi
 
     networks="$($SUDO_CMD docker network ls --format '{{.Name}}' 2>/dev/null \
-        | grep -i 'dokploy' | grep -vi 'company' | head -n1)"
+        | grep -i 'dokploy' | grep -vi 'intranet' | head -n1)"
     [ -n "$networks" ] && dokploy_evidence_add "Docker network '$networks'"
 
     volumes="$($SUDO_CMD docker volume ls --format '{{.Name}}' 2>/dev/null \
-        | grep -i 'dokploy' | grep -vi 'company' | head -n1)"
+        | grep -i 'dokploy' | grep -vi 'intranet' | head -n1)"
     [ -n "$volumes" ] && dokploy_evidence_add "Docker volume '$volumes'"
 
     for path in /etc/dokploy /etc/dokploy/traefik/dynamic \
@@ -738,11 +738,11 @@ detect_dokploy() {
     fi
 }
 
-# Names of Docker networks that can be attributed to Dokploy (never Notploy's).
+# Names of Docker networks that can be attributed to Dokploy (never Intranet's).
 dokploy_networks() {
     command -v docker >/dev/null 2>&1 || return 0
     $SUDO_CMD docker network ls --format '{{.Name}}' 2>/dev/null \
-        | grep -i 'dokploy' | grep -vi 'company'
+        | grep -i 'dokploy' | grep -vi 'intranet'
 }
 
 # Returns 0 only when a container is *known* to belong to Dokploy. Provenance is
@@ -752,7 +752,7 @@ dokploy_networks() {
 container_is_dokploy_attributed() {
     local networks="$1" labels="$2"
     if printf '%s' "$networks" | tr ',' '\n' \
-        | grep -i 'dokploy' | grep -qvi 'company'; then
+        | grep -i 'dokploy' | grep -qvi 'intranet'; then
         return 0
     fi
     if printf '%s' "$labels" | tr ',' '\n' | grep -qi 'com\.dokploy'; then
@@ -761,10 +761,10 @@ container_is_dokploy_attributed() {
     return 1
 }
 
-# Whether a container name belongs to Notploy's own infra and must be ignored.
-is_company_infra_name() {
+# Whether a container name belongs to Intranet's own infra and must be ignored.
+is_intranet_infra_name() {
     case "$1" in
-        company*|company-*) return 0 ;;
+        intranet*|intranet-*) return 0 ;;
         *) return 1 ;;
     esac
 }
@@ -775,7 +775,7 @@ dokploy_collect_domains() {
     local name networks labels
     $SUDO_CMD docker ps -a --format '{{.Names}}|{{.Networks}}|{{.Labels}}' 2>/dev/null \
         | while IFS='|' read -r name networks labels; do
-            is_company_infra_name "$name" && continue
+            is_intranet_infra_name "$name" && continue
             container_is_dokploy_attributed "$networks" "$labels" || continue
             printf '%s' "$labels" | tr ',' '\n'
         done \
@@ -810,7 +810,7 @@ dokploy_inventory() {
     # Running containers: classified by provenance.
     while IFS='|' read -r name networks labels image; do
         [ -n "$name" ] || continue
-        is_company_infra_name "$name" && continue
+        is_intranet_infra_name "$name" && continue
         case "$name" in
             *traefik*) continue ;;
         esac
@@ -826,7 +826,7 @@ EOF
     # Stopped attributed containers cannot be reconstructed faithfully.
     while IFS='|' read -r name networks labels image; do
         [ -n "$name" ] || continue
-        is_company_infra_name "$name" && continue
+        is_intranet_infra_name "$name" && continue
         case "$name" in
             *traefik*) continue ;;
         esac
@@ -846,10 +846,10 @@ EOF
     DOKPLOY_DOMAIN_COUNT="$(dokploy_collect_domains | grep -c .)"
     DOKPLOY_REGISTRY_COUNT="$($SUDO_CMD docker ps -a --format '{{.Names}}|{{.Image}}' 2>/dev/null \
         | grep -iE 'registry|harbor|nexus|artifactory' \
-        | grep -vi 'company' | grep -c .)"
+        | grep -vi 'intranet' | grep -c .)"
     DOKPLOY_GIT_PROVIDER_COUNT=0
     DOKPLOY_VOLUME_COUNT="$($SUDO_CMD docker volume ls --format '{{.Name}}' 2>/dev/null \
-        | grep -i 'dokploy' | grep -vi 'company' | grep -c .)"
+        | grep -i 'dokploy' | grep -vi 'intranet' | grep -c .)"
     DOKPLOY_NETWORK_COUNT="$(dokploy_networks | grep -c .)"
 }
 
@@ -859,7 +859,7 @@ dokploy_attributed_projects() {
     local name networks labels project
     $SUDO_CMD docker ps -a --format '{{.Names}}|{{.Networks}}|{{.Labels}}' 2>/dev/null \
         | while IFS='|' read -r name networks labels; do
-            is_company_infra_name "$name" && continue
+            is_intranet_infra_name "$name" && continue
             container_is_dokploy_attributed "$networks" "$labels" || continue
             project="$(printf '%s' "$labels" | tr ',' '\n' \
                 | grep -oE 'com\.docker\.compose\.project=[^,]+' \
@@ -928,9 +928,9 @@ JSON
     "manual": $((DOKPLOY_GIT_PROVIDER_COUNT + DOKPLOY_REGISTRY_COUNT + DOKPLOY_DOMAIN_COUNT + DOKPLOY_STOPPED_COUNT))
   },
   "engine": {
-    "name": "company-migration-engine",
+    "name": "intranet-migration-engine",
     "version": "1",
-    "direction": "dokploy-to-company"
+    "direction": "dokploy-to-intranet"
   },
   "compatibility": {
     "automatic": $DOKPLOY_APPLICATION_COUNT,
@@ -960,14 +960,14 @@ show_dokploy_detected() {
     echo "Detection confidence: ${DOKPLOY_CONFIDENCE}"
     [ -n "$DOKPLOY_EVIDENCE" ] && echo "Evidence: $DOKPLOY_EVIDENCE"
     echo ""
-    echo "Notploy uses a common migration engine (same contracts for installer,"
+    echo "Intranet uses a common migration engine (same contracts for installer,"
     echo "CLI, API and Web UI): detection → read-only inventory → compatibility"
     echo "report → reviewable plan → explicit plan validation → destination"
     echo "preparation → configuration recreation → separate data transfer →"
     echo "health and routing checks → explicit cutover confirmation → final report."
     echo ""
     echo "No internal Dokploy database is imported directly. Configuration is"
-    echo "recreated via native Notploy concepts; data transfer and traffic"
+    echo "recreated via native Intranet concepts; data transfer and traffic"
     echo "cutover are separate steps with their own validations. No zero-downtime"
     echo "is promised; the Dokploy source stays available until you confirm the end."
     echo ""
@@ -1015,7 +1015,7 @@ print_dokploy_report() {
     echo "  - to-verify: $((DOKPLOY_UNATTRIBUTED_COUNT + DOKPLOY_STOPPED_COUNT)) resource(s) with insufficient evidence"
     echo ""
     echo "Plan preview (reviewable before any mutation):"
-    echo "  - configuration: recreate projects/environments/applications/networks/domains via native Notploy APIs"
+    echo "  - configuration: recreate projects/environments/applications/networks/domains via native Intranet APIs"
     echo "  - data (separate): database dump + restore with validation; volume copy with checks"
     echo "  - cutover (separate): health + routing checks, then explicit cutover confirmation"
     echo ""
@@ -1038,11 +1038,11 @@ print_dokploy_report() {
     echo "No changes have been made to Dokploy."
 }
 
-# Persists the read-only assessment under the Notploy config directory. This
+# Persists the read-only assessment under the Intranet config directory. This
 # never touches the Dokploy installation itself.
 write_migration_report() {
     local dir file
-    dir="$NOTPLOY_CONFIG_DIR/migration"
+    dir="$INTRANET_CONFIG_DIR/migration"
     if mkdir -p "$dir" 2>/dev/null; then
         chmod "$CONFIG_DIR_MODE" "$dir" 2>/dev/null || true
         file="$dir/dokploy-$(date -u +%Y%m%dT%H%M%SZ).json"
@@ -1071,7 +1071,7 @@ check_system_preflight() {
     elif is_windows_host; then
         echo "✗ Native Windows (this is the Linux installer; use install.ps1)"
     else
-        echo "✗ Linux/WSL (Notploy requires Linux or WSL2 on Windows Server)"
+        echo "✗ Linux/WSL (Intranet requires Linux or WSL2 on Windows Server)"
     fi
 
     if command -v docker >/dev/null 2>&1; then
@@ -1109,19 +1109,19 @@ run_migration_assessment() {
     fi
     echo ""
     echo "Read-only assessment complete. Nothing has been migrated yet."
-    echo "The Notploy migration engine will use this inventory to build a"
+    echo "The Intranet migration engine will use this inventory to build a"
     echo "reviewable plan before any production-impacting operation."
 }
 
 # Detect version from environment variable or default to latest
 detect_version() {
-    local version="${NOTPLOY_VERSION}"
+    local version="${INTRANET_VERSION}"
     
     if [ -z "$version" ]; then
         echo "Detecting latest stable version from GitHub..." >&2
         
         version=$(curl -fsSL --connect-timeout 10 -o /dev/null -w '%{url_effective}\n' \
-            https://github.com/skygenesisenterprise/company/releases/latest 2>/dev/null | \
+            https://github.com/skygenesisenterprise/intranet/releases/latest 2>/dev/null | \
             sed 's#.*/tag/##')
 
         case "$version" in
@@ -1140,21 +1140,21 @@ detect_version() {
     echo "$version"
 }
 
-# Maps a release tag to the matching Notploy image reference. Kept POSIX-safe so
+# Maps a release tag to the matching Intranet image reference. Kept POSIX-safe so
 # `curl ... | sh` works even where /bin/sh is dash.
 resolve_docker_image() {
     case "$1" in
         v[0-9]*.[0-9]*.[0-9]*-app)
-            printf 'ghcr.io/skygenesisenterprise/company:%s' "$1"
+            printf 'ghcr.io/skygenesisenterprise/intranet:%s' "$1"
             ;;
         v[0-9]*.[0-9]*.[0-9]*)
-            printf 'ghcr.io/skygenesisenterprise/company:%s-app' "$1"
+            printf 'ghcr.io/skygenesisenterprise/intranet:%s-app' "$1"
             ;;
         latest)
-            printf 'ghcr.io/skygenesisenterprise/company:latest'
+            printf 'ghcr.io/skygenesisenterprise/intranet:latest'
             ;;
         *)
-            printf 'ghcr.io/skygenesisenterprise/company:%s' "$1"
+            printf 'ghcr.io/skygenesisenterprise/intranet:%s' "$1"
             ;;
     esac
 }
@@ -1221,13 +1221,13 @@ Error: this is the Linux installer and does not run natively on Windows.
 On Windows Server 2022/2025/2026, use the standalone PowerShell installer
 (install.ps1) in an elevated PowerShell:
 
-  irm https://company.com/install.ps1 | iex
+  irm https://intranet.com/install.ps1 | iex
 
 or, from a checkout of this repository:
 
   powershell -ExecutionPolicy Bypass -File .\install.ps1
 
-install.ps1 provisions WSL2 with a Linux Docker engine and installs Notploy
+install.ps1 provisions WSL2 with a Linux Docker engine and installs Intranet
 there. No change was made to this host.
 EOF
     exit 1
@@ -1235,7 +1235,7 @@ EOF
 
 
 # ---------------------------------------------------------------------------
-# Host state detection: Docker Swarm and existing Notploy.
+# Host state detection: Docker Swarm and existing Intranet.
 #
 # These functions are strictly read-only. The installer must know what already
 # exists before it decides whether it is allowed to mutate the host.
@@ -1265,17 +1265,17 @@ detect_swarm_state() {
     esac
 }
 
-# Sets NOTPLOY_INSTALLED=1 when a Notploy service or container is found.
-NOTPLOY_INSTALLED=0
-detect_company_installation() {
-    NOTPLOY_INSTALLED=0
+# Sets INTRANET_INSTALLED=1 when a Intranet service or container is found.
+INTRANET_INSTALLED=0
+detect_intranet_installation() {
+    INTRANET_INSTALLED=0
     command -v docker >/dev/null 2>&1 || return 0
-    if $SUDO_CMD docker service ls --format '{{.Name}}' 2>/dev/null | grep -qx 'company'; then
-        NOTPLOY_INSTALLED=1
+    if $SUDO_CMD docker service ls --format '{{.Name}}' 2>/dev/null | grep -qx 'intranet'; then
+        INTRANET_INSTALLED=1
         return 0
     fi
-    if $SUDO_CMD docker ps -a --format '{{.Names}}' 2>/dev/null | grep -qE '^company$'; then
-        NOTPLOY_INSTALLED=1
+    if $SUDO_CMD docker ps -a --format '{{.Names}}' 2>/dev/null | grep -qE '^intranet$'; then
+        INTRANET_INSTALLED=1
         return 0
     fi
     return 0
@@ -1303,12 +1303,12 @@ port_is_listening() {
     '
 }
 
-# True when an existing Notploy container is publishing `port` on the host.
-port_published_by_company() {
+# True when an existing Intranet container is publishing `port` on the host.
+port_published_by_intranet() {
     local port="$1"
     command -v docker >/dev/null 2>&1 || return 1
     $SUDO_CMD docker ps --format '{{.Names}} {{.Ports}}' 2>/dev/null \
-        | grep -E '^company' \
+        | grep -E '^intranet' \
         | grep -qE "(:${port}->|:${port}/)"
 }
 
@@ -1323,7 +1323,7 @@ dokploy_container_port_publishers() {
     $SUDO_CMD docker ps --format '{{.Names}}|{{.Image}}|{{.Ports}}' 2>/dev/null \
         | while IFS='|' read -r name image ports; do
             [ -n "$name" ] || continue
-            is_company_infra_name "$name" && continue
+            is_intranet_infra_name "$name" && continue
             printf '%s' "$ports" | grep -qE "(^|[^0-9])${port}->" || continue
             printf '%s|%s' "$name" "$image" | grep -qi 'dokploy' && printf '%s\n' "$name"
         done
@@ -1337,7 +1337,7 @@ dokploy_service_port_publishers() {
     $SUDO_CMD docker service ls --format '{{.Name}}|{{.Ports}}' 2>/dev/null \
         | while IFS='|' read -r name ports; do
             [ -n "$name" ] || continue
-            is_company_infra_name "$name" && continue
+            is_intranet_infra_name "$name" && continue
             printf '%s' "$ports" | grep -qE "(^|[^0-9])${port}->" || continue
             printf '%s' "$name" | grep -qi 'dokploy' && printf '%s\n' "$name"
         done
@@ -1350,7 +1350,7 @@ port_published_by_dokploy() {
     return 1
 }
 
-# Reclaims the ports Notploy needs from Dokploy's own management containers and
+# Reclaims the ports Intranet needs from Dokploy's own management containers and
 # services. A reverse proxy or panel installed under a non-standard name is
 # still recognised from its name/image and removed. Deployed applications are
 # never targeted: they are neither named nor imaged after Dokploy.
@@ -1385,7 +1385,7 @@ wait_for_required_ports_free() {
     while [ "$waited" -lt "$timeout" ]; do
         busy=0
         for port in 80 443 3000; do
-            if port_is_listening "$port" && ! port_published_by_company "$port"; then
+            if port_is_listening "$port" && ! port_published_by_intranet "$port"; then
                 busy=1
             fi
         done
@@ -1396,11 +1396,11 @@ wait_for_required_ports_free() {
     return 1
 }
 
-# Fails closed if a port required by Notploy is taken by a *third party*. A port
-# already served by this host's own Notploy installation is allowed (reinstall /
+# Fails closed if a port required by Intranet is taken by a *third party*. A port
+# already served by this host's own Intranet installation is allowed (reinstall /
 # update path). During a Dokploy migration (`$1` = 1), a port still held by a
 # Dokploy management container/service is treated as reclaimable instead of
-# fatal, because Notploy is replacing it. Third-party services are never stopped.
+# fatal, because Intranet is replacing it. Third-party services are never stopped.
 assert_required_ports() {
     local reclaim_dokploy="${1:-0}"
     if ! port_check_available; then
@@ -1412,8 +1412,8 @@ assert_required_ports() {
     local port
     for port in 80 443 3000; do
         if port_is_listening "$port"; then
-            if port_published_by_company "$port"; then
-                echo "Port $port is served by the existing Notploy installation (reusing it)."
+            if port_published_by_intranet "$port"; then
+                echo "Port $port is served by the existing Intranet installation (reusing it)."
                 continue
             fi
             if [ "$reclaim_dokploy" = "1" ] && port_published_by_dokploy "$port"; then
@@ -1421,7 +1421,7 @@ assert_required_ports() {
                 continue
             fi
             echo "Error: port $port is already in use by another service." >&2
-            echo "Notploy requires ports 80, 443 and 3000 to be available." >&2
+            echo "Intranet requires ports 80, 443 and 3000 to be available." >&2
             echo "Stop the service using port $port and re-run the installer." >&2
             exit 1
         fi
@@ -1435,16 +1435,16 @@ assert_swarm_safe_to_install() {
     SWARM_STATE="$(detect_swarm_state)"
     case "$SWARM_STATE" in
         active-manager|active-worker|active-unknown)
-            if [ "$NOTPLOY_INSTALLED" = "1" ]; then
+            if [ "$INTRANET_INSTALLED" = "1" ]; then
                 return 0
             fi
             echo "Error: an active Docker Swarm was detected on this host, and it was" >&2
-            echo "not created by Notploy. This installer refuses to leave or modify it." >&2
+            echo "not created by Intranet. This installer refuses to leave or modify it." >&2
             echo "" >&2
-            echo "If you really intend to replace it with a fresh Notploy install, run:" >&2
+            echo "If you really intend to replace it with a fresh Intranet install, run:" >&2
             echo "  docker swarm leave --force" >&2
             echo "then re-run the installer. Otherwise, keep the cluster and install" >&2
-            echo "Notploy on a separate host." >&2
+            echo "Intranet on a separate host." >&2
             exit 1
             ;;
         *)
@@ -1485,36 +1485,36 @@ generate_random_password() {
 # Creates (or reuses) the private config directory with least-privilege modes.
 # Existing unrelated data is never removed; only permissions are tightened.
 ensure_config_dir() {
-    if [ -e "$NOTPLOY_CONFIG_DIR" ] && [ ! -d "$NOTPLOY_CONFIG_DIR" ]; then
-        echo "Error: $NOTPLOY_CONFIG_DIR exists but is not a directory." >&2
+    if [ -e "$INTRANET_CONFIG_DIR" ] && [ ! -d "$INTRANET_CONFIG_DIR" ]; then
+        echo "Error: $INTRANET_CONFIG_DIR exists but is not a directory." >&2
         exit 1
     fi
-    $SUDO_CMD mkdir -p "$NOTPLOY_CONFIG_DIR" 2>/dev/null || {
-        echo "Error: cannot create the config directory $NOTPLOY_CONFIG_DIR." >&2
+    $SUDO_CMD mkdir -p "$INTRANET_CONFIG_DIR" 2>/dev/null || {
+        echo "Error: cannot create the config directory $INTRANET_CONFIG_DIR." >&2
         exit 1
     }
 
     if [ -z "$SUDO_CMD" ]; then
         # Running as root: keep the config root-owned.
-        chown root:root "$NOTPLOY_CONFIG_DIR" 2>/dev/null || true
+        chown root:root "$INTRANET_CONFIG_DIR" 2>/dev/null || true
     else
         # Running as a non-root user with sudo: hand the config directory to the
-        # invoking user so later steps and the Notploy service can manage it.
-        $SUDO_CMD chown -R "$CURRENT_USER" "$NOTPLOY_CONFIG_DIR" 2>/dev/null || true
+        # invoking user so later steps and the Intranet service can manage it.
+        $SUDO_CMD chown -R "$CURRENT_USER" "$INTRANET_CONFIG_DIR" 2>/dev/null || true
     fi
-    if [ -n "$NOTPLOY_CONFIG_GROUP" ]; then
-        if $SUDO_CMD chgrp "$NOTPLOY_CONFIG_GROUP" "$NOTPLOY_CONFIG_DIR" 2>/dev/null; then
+    if [ -n "$INTRANET_CONFIG_GROUP" ]; then
+        if $SUDO_CMD chgrp "$INTRANET_CONFIG_GROUP" "$INTRANET_CONFIG_DIR" 2>/dev/null; then
             :
         else
-            echo "Warning: group '$NOTPLOY_CONFIG_GROUP' not found; keeping the default group." >&2
+            echo "Warning: group '$INTRANET_CONFIG_GROUP' not found; keeping the default group." >&2
         fi
     fi
 
-    $SUDO_CMD chmod "$CONFIG_DIR_MODE" "$NOTPLOY_CONFIG_DIR" 2>/dev/null || {
-        echo "Error: cannot set permissions on $NOTPLOY_CONFIG_DIR." >&2
+    $SUDO_CMD chmod "$CONFIG_DIR_MODE" "$INTRANET_CONFIG_DIR" 2>/dev/null || {
+        echo "Error: cannot set permissions on $INTRANET_CONFIG_DIR." >&2
         exit 1
     }
-    echo "Config directory ready: $NOTPLOY_CONFIG_DIR (mode $CONFIG_DIR_MODE)"
+    echo "Config directory ready: $INTRANET_CONFIG_DIR (mode $CONFIG_DIR_MODE)"
 }
 
 # True when the existing instance identity is complete and coherent: the
@@ -1542,22 +1542,22 @@ instance_identity_is_coherent() {
 # Idempotent network creation: reuse a compatible overlay, refuse to delete or
 # replace any other network that happens to share the name.
 ensure_network() {
-    if $SUDO_CMD docker network inspect company-network >/dev/null 2>&1; then
+    if $SUDO_CMD docker network inspect intranet-network >/dev/null 2>&1; then
         local driver
-        driver="$($SUDO_CMD docker network inspect company-network --format '{{.Driver}}' 2>/dev/null)"
+        driver="$($SUDO_CMD docker network inspect intranet-network --format '{{.Driver}}' 2>/dev/null)"
         if [ "$driver" = "overlay" ]; then
-            echo "Reusing the existing 'company-network' overlay network."
+            echo "Reusing the existing 'intranet-network' overlay network."
             return 0
         fi
-        echo "Error: a network named 'company-network' already exists with driver '$driver'." >&2
+        echo "Error: a network named 'intranet-network' already exists with driver '$driver'." >&2
         echo "Refusing to delete it. Handle that network deliberately, then re-run." >&2
         exit 1
     fi
-    $SUDO_CMD docker network create --driver overlay --attachable company-network >/dev/null 2>&1 || {
-        echo "Error: failed to create the 'company-network' overlay network." >&2
+    $SUDO_CMD docker network create --driver overlay --attachable intranet-network >/dev/null 2>&1 || {
+        echo "Error: failed to create the 'intranet-network' overlay network." >&2
         exit 1
     }
-    echo "Created overlay network 'company-network'."
+    echo "Created overlay network 'intranet-network'."
 }
 
 # Idempotent secret creation. RNG value is generated before the call so a
@@ -1629,8 +1629,8 @@ assert_docker_ready() {
 ensure_traefik_container() {
     local image="traefik:v3.6.25"
 
-    if $SUDO_CMD docker inspect company-traefik >/dev/null 2>&1; then
-        echo "Container 'company-traefik' already exists; leaving it untouched."
+    if $SUDO_CMD docker inspect intranet-traefik >/dev/null 2>&1; then
+        echo "Container 'intranet-traefik' already exists; leaving it untouched."
         return 0
     fi
 
@@ -1645,18 +1645,18 @@ ensure_traefik_container() {
     fi
 
     if ! $SUDO_CMD docker run -d \
-        --name company-traefik \
+        --name intranet-traefik \
         --restart always \
-        --network company-network \
-        -v "$NOTPLOY_CONFIG_DIR/traefik/traefik.yml:/etc/traefik/traefik.yml" \
-        -v "$NOTPLOY_CONFIG_DIR/traefik/dynamic:/etc/company/traefik/dynamic" \
+        --network intranet-network \
+        -v "$INTRANET_CONFIG_DIR/traefik/traefik.yml:/etc/traefik/traefik.yml" \
+        -v "$INTRANET_CONFIG_DIR/traefik/dynamic:/etc/intranet/traefik/dynamic" \
         -v /var/run/docker.sock:/var/run/docker.sock:ro \
         -p 80:80/tcp \
         -p 443:443/tcp \
         -p 443:443/udp \
         "$image" >/dev/null 2>&1; then
         echo "Error: failed to start the Traefik container with $image." >&2
-        echo "Inspect with: docker logs company-traefik" >&2
+        echo "Inspect with: docker logs intranet-traefik" >&2
         exit 1
     fi
     echo "Started Traefik container ($image)."
@@ -1666,44 +1666,44 @@ ensure_traefik_container() {
 # Shared service creation
 # ---------------------------------------------------------------------------
 
-create_company_postgres_service() {
+create_intranet_postgres_service() {
     local endpoint_mode="$1"
-    if service_exists company-postgres; then
-        echo "Service 'company-postgres' already exists; leaving it untouched."
+    if service_exists intranet-postgres; then
+        echo "Service 'intranet-postgres' already exists; leaving it untouched."
         return 0
     fi
     $SUDO_CMD docker service create \
-        --name company-postgres \
+        --name intranet-postgres \
         --constraint 'node.role==manager' \
-        --network company-network \
-        --env POSTGRES_USER=company \
-        --env POSTGRES_DB=company \
-        --secret source=company_postgres_password,target=/run/secrets/postgres_password \
+        --network intranet-network \
+        --env POSTGRES_USER=intranet \
+        --env POSTGRES_DB=intranet \
+        --secret source=intranet_postgres_password,target=/run/secrets/postgres_password \
         --env POSTGRES_PASSWORD_FILE=/run/secrets/postgres_password \
-        --mount type=volume,source=company-postgres,target=/var/lib/postgresql/data \
+        --mount type=volume,source=intranet-postgres,target=/var/lib/postgresql/data \
         $endpoint_mode \
         postgres:16 >/dev/null || {
-        echo "Error: failed to create the 'company-postgres' service." >&2
+        echo "Error: failed to create the 'intranet-postgres' service." >&2
         exit 1
     }
-    echo "Created service 'company-postgres'."
+    echo "Created service 'intranet-postgres'."
 }
 
-create_company_app_service() {
+create_intranet_app_service() {
     local endpoint_mode="$1" product_env="$2" image="$3" release_tag_env="$4"
-    if service_exists company; then
-        echo "Service 'company' already exists; leaving it untouched."
+    if service_exists intranet; then
+        echo "Service 'intranet' already exists; leaving it untouched."
         return 0
     fi
     $SUDO_CMD docker service create \
-        --name company \
+        --name intranet \
         --replicas 1 \
-        --network company-network \
+        --network intranet-network \
         --mount type=bind,source=/var/run/docker.sock,target=/var/run/docker.sock \
-        --mount type=bind,source="$NOTPLOY_CONFIG_DIR",target=/etc/company \
-        --mount type=volume,source=company,target=/root/.docker \
-        --secret source=company_postgres_password,target=/run/secrets/postgres_password \
-        --secret source=company_auth_secret,target=/run/secrets/company_auth_secret \
+        --mount type=bind,source="$INTRANET_CONFIG_DIR",target=/etc/intranet \
+        --mount type=volume,source=intranet,target=/root/.docker \
+        --secret source=intranet_postgres_password,target=/run/secrets/postgres_password \
+        --secret source=intranet_auth_secret,target=/run/secrets/intranet_auth_secret \
         --publish published=3000,target=3000,mode=host \
         --update-parallelism 1 \
         --update-order stop-first \
@@ -1712,16 +1712,16 @@ create_company_app_service() {
         $release_tag_env \
         $product_env \
         -e POSTGRES_PASSWORD_FILE=/run/secrets/postgres_password \
-        -e BETTER_AUTH_SECRET_FILE=/run/secrets/company_auth_secret \
+        -e BETTER_AUTH_SECRET_FILE=/run/secrets/intranet_auth_secret \
         "$image" >/dev/null || {
-        echo "Error: failed to create the 'company' service." >&2
+        echo "Error: failed to create the 'intranet' service." >&2
         exit 1
     }
-    echo "Created service 'company'."
+    echo "Created service 'intranet'."
 }
 
 # ---------------------------------------------------------------------------
-# Dokploy → Notploy migration via the common migration engine contracts.
+# Dokploy → Intranet migration via the common migration engine contracts.
 #
 # The installer is a thin client of the engine (same lifecycle as CLI/API/Web):
 # detection → read-only inventory → compatibility report → reviewable plan →
@@ -1730,11 +1730,11 @@ create_company_app_service() {
 #
 # Hard rules (no exceptions):
 #   - inspection is read-only; dry-run never mutates;
-#   - no direct internal database copy (pg_dump restore into Notploy Postgres
+#   - no direct internal database copy (pg_dump restore into Intranet Postgres
 #     is forbidden); data moves via dump + validated restore as a separate step;
 #   - no source deletion, volume deletion, DNS change or traffic cutover
 #     without explicit confirmation;
-#   - no silent overwrite of existing Notploy resources;
+#   - no silent overwrite of existing Intranet resources;
 #   - secrets never appear in logs, reports, CLI output or errors;
 #   - configuration, data transfer and cutover are validated separately;
 #   - the source stays available until explicit end-of-migration confirmation.
@@ -1748,7 +1748,7 @@ MIGRATION_ENGINE_VERSION="1"
 audit_migration_event() {
     local event="$1"
     local detail="${2:-}"
-    local audit_dir="$NOTPLOY_CONFIG_DIR/migration"
+    local audit_dir="$INTRANET_CONFIG_DIR/migration"
     mkdir -p "$audit_dir" 2>/dev/null || return 0
     printf '%s migration=%s %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$event" "$detail" >> "$audit_dir/audit.log" 2>/dev/null || true
 }
@@ -1786,13 +1786,13 @@ write_migration_plan() {
     [ -n "$dir" ] || return 0
     cat > "$dir/migration-plan.json" 2>/dev/null <<PLAN
 {
-  "engine": {"name": "company-migration-engine", "version": "$MIGRATION_ENGINE_VERSION", "direction": "dokploy-to-company"},
+  "engine": {"name": "intranet-migration-engine", "version": "$MIGRATION_ENGINE_VERSION", "direction": "dokploy-to-intranet"},
   "lifecycle": ["detected", "inventoried", "compatibility-reported", "planned", "plan-validated", "destination-prepared", "imported", "health-validated", "cutover-confirmed", "completed"],
   "configuration": ["create-project", "create-environment", "create-application", "recreate-network", "add-domain"],
   "data": ["restore-database-from-dump (validated, separate)", "copy-volume (validated, separate)"],
   "cutover": ["verify-health-and-routing", "confirm-cutover-explicitly"],
   "confirmationsRequired": ["plan-validated", "destination-prepared", "cutover-confirmed"],
-  "notes": "Recreate via native Notploy concepts. Direct internal DB copy is not supported. Secrets are re-entered. Source preserved until explicit completion."
+  "notes": "Recreate via native Intranet concepts. Direct internal DB copy is not supported. Secrets are re-entered. Source preserved until explicit completion."
 }
 PLAN
     chmod "$CONFIG_FILE_MODE" "$dir/migration-plan.json" 2>/dev/null || true
@@ -1839,7 +1839,7 @@ format_ip_for_url() {
 
 # Initializes a single-node Docker Swarm on this host. Shared by the fresh
 # install path and the migration path: a host running the Compose-based Dokploy
-# has no Swarm yet, and Notploy cannot schedule its services without one.
+# has no Swarm yet, and Intranet cannot schedule its services without one.
 initialize_swarm() {
     local advertise_addr="${ADVERTISE_ADDR:-$(get_private_ip)}"
     if [ -z "$advertise_addr" ]; then
@@ -1937,10 +1937,10 @@ resolve_dokploy_auth_secret() {
     DOKPLOY_AUTH_SECRET_READY=0
     DOKPLOY_AUTH_SECRET=""
 
-    if [ -n "${NOTPLOY_DOKPLOY_AUTH_SECRET:-}" ]; then
-        DOKPLOY_AUTH_SECRET="$NOTPLOY_DOKPLOY_AUTH_SECRET"
+    if [ -n "${INTRANET_DOKPLOY_AUTH_SECRET:-}" ]; then
+        DOKPLOY_AUTH_SECRET="$INTRANET_DOKPLOY_AUTH_SECRET"
         DOKPLOY_AUTH_SECRET_READY=1
-        echo "Using the Dokploy auth secret provided via NOTPLOY_DOKPLOY_AUTH_SECRET."
+        echo "Using the Dokploy auth secret provided via INTRANET_DOKPLOY_AUTH_SECRET."
         return 0
     fi
 
@@ -1964,7 +1964,7 @@ secret would make environment variables, registry and git credentials
 unreadable, and deployments would silently run with an empty environment.
 
 Provide the secret explicitly and re-run the migration:
-  NOTPLOY_DOKPLOY_AUTH_SECRET=<value> sh install.sh --migrate
+  INTRANET_DOKPLOY_AUTH_SECRET=<value> sh install.sh --migrate
 
 The value is Dokploy's BETTER_AUTH_SECRET (or its dokploy_auth_secret).
 No change was made to the Dokploy installation.
@@ -1981,7 +1981,7 @@ EOF
 dokploy_detect_runtime() {
     DOKPLOY_MIGRATABLE=0
     DOKPLOY_MISSING=""
-    DOKPLOY_CONFIG_SOURCE="${NOTPLOY_DOKPLOY_CONFIG_PATH:-/etc/dokploy}"
+    DOKPLOY_CONFIG_SOURCE="${INTRANET_DOKPLOY_CONFIG_PATH:-/etc/dokploy}"
     DOKPLOY_DB_NAME="dokploy"
     DOKPLOY_DB_USER="dokploy"
     DOKPLOY_NETWORK_NAME="$(dokploy_networks | head -n1)"
@@ -2010,7 +2010,7 @@ dokploy_detect_runtime() {
 
 backup_dokploy() {
     BACKUP_TS="$(date -u +%Y%m%dT%H%M%SZ)"
-    BACKUP_DIR="$NOTPLOY_CONFIG_DIR/backups/dokploy-$BACKUP_TS"
+    BACKUP_DIR="$INTRANET_CONFIG_DIR/backups/dokploy-$BACKUP_TS"
     mkdir -p "$BACKUP_DIR" 2>/dev/null || {
         echo "Error: cannot create the backup directory $BACKUP_DIR." >&2
         exit 1
@@ -2048,33 +2048,33 @@ backup_dokploy() {
 }
 
 copy_dokploy_config() {
-    if [ "$NOTPLOY_CONFIG_DIR" = "$DOKPLOY_CONFIG_SOURCE" ]; then
+    if [ "$INTRANET_CONFIG_DIR" = "$DOKPLOY_CONFIG_SOURCE" ]; then
         echo "Using the Dokploy config directory in place."
         return 0
     fi
-    echo "Adopting the Dokploy configuration into $NOTPLOY_CONFIG_DIR..."
-    $SUDO_CMD cp -a "$DOKPLOY_CONFIG_SOURCE/." "$NOTPLOY_CONFIG_DIR/" 2>/dev/null || {
-        echo "Error: could not copy $DOKPLOY_CONFIG_SOURCE into $NOTPLOY_CONFIG_DIR." >&2
+    echo "Adopting the Dokploy configuration into $INTRANET_CONFIG_DIR..."
+    $SUDO_CMD cp -a "$DOKPLOY_CONFIG_SOURCE/." "$INTRANET_CONFIG_DIR/" 2>/dev/null || {
+        echo "Error: could not copy $DOKPLOY_CONFIG_SOURCE into $INTRANET_CONFIG_DIR." >&2
         exit 1
     }
     # `cp -a` under sudo preserves the (root) ownership; hand the adopted files
     # to the invoking user so normalization can rewrite and re-permission them.
-    $SUDO_CMD chown -R "$CURRENT_USER" "$NOTPLOY_CONFIG_DIR" 2>/dev/null || true
+    $SUDO_CMD chown -R "$CURRENT_USER" "$INTRANET_CONFIG_DIR" 2>/dev/null || true
 }
 
-# The Notploy application always reads its data from /etc/company inside the
+# The Intranet application always reads its data from /etc/intranet inside the
 # container (the config directory is bind-mounted there). Dokploy's own Traefik
 # static config references /etc/dokploy, so the adopted copy is rewritten or the
 # imported routes and ACME certificates would point at a path that does not
-# exist in the Notploy container.
+# exist in the Intranet container.
 normalize_dokploy_config() {
-    local dir="$NOTPLOY_CONFIG_DIR"
+    local dir="$INTRANET_CONFIG_DIR"
     local file
 
     # Every adopted *text* config file may embed absolute Dokploy paths (the
     # Traefik static config, dynamic provider files, compose definitions, ...).
     # Rewrite them all, not just traefik.yml, so nothing points at /etc/dokploy
-    # which does not exist inside the Notploy container. `grep -I` skips binary
+    # which does not exist inside the Intranet container. `grep -I` skips binary
     # files and the backup directory is excluded so the pristine Dokploy state
     # (database.sql, config.tar.gz) can still be restored verbatim.
     if command -v grep >/dev/null 2>&1; then
@@ -2083,9 +2083,9 @@ normalize_dokploy_config() {
             case "$file" in
                 "$dir"/backups/*) continue ;;
             esac
-            if sed "s#/etc/dokploy#/etc/company#g" "$file" > "$file.tmp" 2>/dev/null \
+            if sed "s#/etc/dokploy#/etc/intranet#g" "$file" > "$file.tmp" 2>/dev/null \
                 && mv "$file.tmp" "$file"; then
-                echo "Pointing the adopted config at /etc/company: $file"
+                echo "Pointing the adopted config at /etc/intranet: $file"
             else
                 rm -f "$file.tmp"
                 echo "Warning: could not normalize $file." >&2
@@ -2129,25 +2129,25 @@ stop_dokploy_infrastructure() {
 }
 
 # DEPRECATED/FORBIDDEN by the common migration engine: direct internal database
-# copy from Dokploy Postgres into Notploy Postgres is not supported (different
+# copy from Dokploy Postgres into Intranet Postgres is not supported (different
 # models, unsafe ownership/ACL rewrite, silent corruption risk). The backup dump
 # in $BACKUP_DIR/database.sql is kept for rollback only. Data moves afterwards
 # via an explicit, validated dump-and-restore as a SEPARATE data-transfer step
-# through native Notploy concepts. These helpers fail closed if called.
+# through native Intranet concepts. These helpers fail closed if called.
 prepare_dokploy_dump() {
     echo "Error: direct Dokploy dump preparation is forbidden by the migration engine." >&2
-    echo "Use the reviewable plan ($BACKUP_DIR/migration-plan.json) and recreate via native Notploy concepts." >&2
+    echo "Use the reviewable plan ($BACKUP_DIR/migration-plan.json) and recreate via native Intranet concepts." >&2
     return 1
 }
 
 restore_dokploy_database() {
     echo "Error: direct Dokploy database restore is forbidden by the migration engine." >&2
-    echo "Notploy starts on a fresh database; transfer data separately with validation." >&2
+    echo "Intranet starts on a fresh database; transfer data separately with validation." >&2
     return 1
 }
 
 restore_dokploy_database_legacy() {
-    echo "Restoring the Dokploy database into Notploy's Postgres..."
+    echo "Restoring the Dokploy database into Intranet's Postgres..."
     local import_dump
     import_dump="$(prepare_dokploy_dump)"
     local psql_image="postgres:16"
@@ -2162,32 +2162,32 @@ restore_dokploy_database_legacy() {
     # psql diagnostic can be surfaced.
     # shellcheck disable=SC2086
     local restore_log="$BACKUP_DIR/restore.log"
-    if ! $SUDO_CMD docker run --rm -i --network company-network \
+    if ! $SUDO_CMD docker run --rm -i --network intranet-network \
         --env "PGPASSWORD=$POSTGRES_PASSWORD" \
         "$psql_image" \
-        psql -v ON_ERROR_STOP=1 -h company-postgres -U company -d company \
+        psql -v ON_ERROR_STOP=1 -h intranet-postgres -U intranet -d intranet \
         < "$import_dump" > "$restore_log" 2>&1; then
         echo "Error: failed to restore the Dokploy database." >&2
         tail -n 20 "$restore_log" >&2 2>/dev/null || true
         echo "The backup is preserved at $BACKUP_DIR/database.sql." >&2
         exit 1
     fi
-    echo "Database imported. Notploy applies the remaining schema migrations on boot."
+    echo "Database imported. Intranet applies the remaining schema migrations on boot."
 }
 
 connect_dokploy_network() {
     [ -n "$DOKPLOY_NETWORK_NAME" ] || return 0
     echo "Joining $DOKPLOY_NETWORK_NAME so existing applications keep their routing..."
     local svc
-    for svc in company company-postgres; do
+    for svc in intranet intranet-postgres; do
         if service_exists "$svc"; then
             $SUDO_CMD docker service update --network-add "$DOKPLOY_NETWORK_NAME" "$svc" >/dev/null 2>&1 \
                 || echo "Warning: could not attach '$svc' to $DOKPLOY_NETWORK_NAME." >&2
         fi
     done
-    if $SUDO_CMD docker inspect company-traefik >/dev/null 2>&1; then
-        $SUDO_CMD docker network connect "$DOKPLOY_NETWORK_NAME" company-traefik >/dev/null 2>&1 \
-            || echo "Warning: could not attach 'company-traefik' to $DOKPLOY_NETWORK_NAME." >&2
+    if $SUDO_CMD docker inspect intranet-traefik >/dev/null 2>&1; then
+        $SUDO_CMD docker network connect "$DOKPLOY_NETWORK_NAME" intranet-traefik >/dev/null 2>&1 \
+            || echo "Warning: could not attach 'intranet-traefik' to $DOKPLOY_NETWORK_NAME." >&2
     fi
 }
 
@@ -2195,11 +2195,11 @@ migrate_dokploy() {
     require_elevation
     assert_docker_ready
 
-    detect_company_installation
-    if [ "$NOTPLOY_INSTALLED" = "1" ]; then
-        echo "Error: an existing Notploy installation was detected on this host." >&2
+    detect_intranet_installation
+    if [ "$INTRANET_INSTALLED" = "1" ]; then
+        echo "Error: an existing Intranet installation was detected on this host." >&2
         echo "A migration would overwrite its data; update it instead:" >&2
-        echo "  curl -fsSL https://company.com/install.sh | sh -s -- update" >&2
+        echo "  curl -fsSL https://intranet.com/install.sh | sh -s -- update" >&2
         exit 1
     fi
 
@@ -2213,7 +2213,7 @@ EOF
         cat >&2 <<'EOF'
 
 No change was made to this host. Re-run with --fresh only if you really intend
-to discard Dokploy and install Notploy from scratch.
+to discard Dokploy and install Intranet from scratch.
 EOF
         exit 1
     fi
@@ -2222,7 +2222,7 @@ EOF
         active-manager|active-unknown) : ;;
         active-worker)
             echo "Error: this host is a Docker Swarm worker node." >&2
-            echo "Notploy schedules its services on a manager node. Run the migration" >&2
+            echo "Intranet schedules its services on a manager node. Run the migration" >&2
             echo "on the Dokploy manager node, or promote this node first." >&2
             exit 1
             ;;
@@ -2230,7 +2230,7 @@ EOF
             # The standard Dokploy installation runs on Docker Compose, not on a
             # Swarm. Initializing a single-node Swarm here is what lets the
             # migration proceed instead of aborting on a host we are replacing.
-            echo "No active Docker Swarm detected; initializing one for Notploy..."
+            echo "No active Docker Swarm detected; initializing one for Intranet..."
             initialize_swarm
             ;;
     esac
@@ -2241,7 +2241,7 @@ EOF
     }
 
     echo ""
-    echo "Starting the Dokploy → Notploy migration (engine v$MIGRATION_ENGINE_VERSION)"
+    echo "Starting the Dokploy → Intranet migration (engine v$MIGRATION_ENGINE_VERSION)"
     echo "Dokploy version: ${DOKPLOY_VERSION:-unknown}"
     echo "Installation: $(installation_type_label "$DOKPLOY_INSTALLATION_TYPE")"
     echo "Source config: ${DOKPLOY_CONFIG_SOURCE}; source database container: ${DOKPLOY_POSTGRES_CONTAINER}"
@@ -2253,7 +2253,7 @@ EOF
     echo ""
 
     ensure_config_dir
-    audit_migration_event "migration-started" "direction=dokploy-to-company version=${DOKPLOY_VERSION:-unknown}"
+    audit_migration_event "migration-started" "direction=dokploy-to-intranet version=${DOKPLOY_VERSION:-unknown}"
     backup_dokploy
 
     # Read-only inventory + compatibility + reviewable plan BEFORE any mutation
@@ -2276,7 +2276,7 @@ EOF
     bootstrap_identity
 
     # Free ports 80/443/3000 held by Dokploy's own management containers before
-    # Notploy binds them. Deployed applications are never touched. A proxy or
+    # Intranet binds them. Deployed applications are never touched. A proxy or
     # panel installed under a non-standard name is still reclaimed, and the
     # assertion below never lets Dokploy's own ports block the migration.
     stop_dokploy_infrastructure
@@ -2296,56 +2296,56 @@ EOF
     fi
 
     POSTGRES_PASSWORD="$(generate_random_password)"
-    ensure_secret company_postgres_password "$POSTGRES_PASSWORD"
+    ensure_secret intranet_postgres_password "$POSTGRES_PASSWORD"
     if [ -n "$DOKPLOY_AUTH_SECRET" ]; then
         echo "Reusing the Dokploy auth secret so imported encrypted values stay readable."
         AUTH_SECRET="$DOKPLOY_AUTH_SECRET"
     else
         AUTH_SECRET="$(openssl rand -hex 32)"
     fi
-    ensure_secret company_auth_secret "$AUTH_SECRET"
+    ensure_secret intranet_auth_secret "$AUTH_SECRET"
     echo "Secure database credentials and auth secret stored as Docker Secrets."
 
-    create_company_postgres_service "$endpoint_mode"
-    echo "Waiting for the 'company-postgres' service to converge (up to 120s)..."
-    if ! wait_for_service_convergence company-postgres 120; then
-        echo "Error: the 'company-postgres' service did not converge." >&2
-        $SUDO_CMD docker service ps company-postgres --no-trunc >&2 2>/dev/null || true
+    create_intranet_postgres_service "$endpoint_mode"
+    echo "Waiting for the 'intranet-postgres' service to converge (up to 120s)..."
+    if ! wait_for_service_convergence intranet-postgres 120; then
+        echo "Error: the 'intranet-postgres' service did not converge." >&2
+        $SUDO_CMD docker service ps intranet-postgres --no-trunc >&2 2>/dev/null || true
         exit 1
     fi
-    # Engine rule: no direct internal database copy. Notploy starts on a fresh
+    # Engine rule: no direct internal database copy. Intranet starts on a fresh
     # database; user data moves afterwards via an explicit, validated
     # dump-and-restore as a SEPARATE data-transfer step (see migration-plan.json).
     # The backup dump in $BACKUP_DIR remains the rollback source.
     audit_migration_event "destination-prepared" "postgres=fresh no-direct-copy"
-    echo "Notploy Postgres started fresh (no direct Dokploy database import)."
+    echo "Intranet Postgres started fresh (no direct Dokploy database import)."
     echo "Data transfer is a separate, validated step after configuration."
 
     VERSION_TAG="$(detect_version)"
     DOCKER_IMAGE="$(resolve_docker_image "$VERSION_TAG")"
-    echo "Installing Notploy version: ${VERSION_TAG} (image: ${DOCKER_IMAGE})"
+    echo "Installing Intranet version: ${VERSION_TAG} (image: ${DOCKER_IMAGE})"
 
     product_env=""
-    if [ "$NOTPLOY_PRODUCT" != "self" ]; then
-        product_env="-e NOTPLOY_FLAVOR=$NOTPLOY_PRODUCT -e IS_CLOUD=true -e NOTPLOY_ENTITLEMENT_PUBLIC_KEY_FILE=/etc/company/identity/entitlement-ca.pub"
+    if [ "$INTRANET_PRODUCT" != "self" ]; then
+        product_env="-e INTRANET_FLAVOR=$INTRANET_PRODUCT -e IS_CLOUD=true -e INTRANET_ENTITLEMENT_PUBLIC_KEY_FILE=/etc/intranet/identity/entitlement-ca.pub"
     fi
     release_tag_env="-e RELEASE_TAG=$VERSION_TAG"
 
-    create_company_app_service "$endpoint_mode" "$product_env" "$DOCKER_IMAGE" "$release_tag_env"
+    create_intranet_app_service "$endpoint_mode" "$product_env" "$DOCKER_IMAGE" "$release_tag_env"
 
-    echo "Waiting for the 'company' service to converge (up to 180s)..."
-    if wait_for_service_convergence company 180; then
-        echo "Service 'company' converged."
+    echo "Waiting for the 'intranet' service to converge (up to 180s)..."
+    if wait_for_service_convergence intranet 180; then
+        echo "Service 'intranet' converged."
     else
-        echo "Error: the 'company' service did not converge within the timeout." >&2
-        $SUDO_CMD docker service ps company --no-trunc >&2 2>/dev/null || true
-        echo "Diagnose with: docker service ps company" >&2
+        echo "Error: the 'intranet' service did not converge within the timeout." >&2
+        $SUDO_CMD docker service ps intranet --no-trunc >&2 2>/dev/null || true
+        echo "Diagnose with: docker service ps intranet" >&2
         exit 1
     fi
 
     ensure_traefik_container
     connect_dokploy_network
-    install_company_cli || true
+    install_intranet_cli || true
 
     GREEN="\033[0;32m"
     YELLOW="\033[1;33m"
@@ -2355,7 +2355,7 @@ EOF
     private_ip=$(get_private_ip)
     formatted_addr=$(format_ip_for_url "$public_ip")
     echo ""
-    printf "${GREEN}Migration destination ready! Notploy is installed and running.${NC}\n"
+    printf "${GREEN}Migration destination ready! Intranet is installed and running.${NC}\n"
     printf "${YELLOW}Please go to http://${formatted_addr}:3000${NC}\n"
     if [ -n "$private_ip" ] && [ "$private_ip" != "$public_ip" ]; then
         printf "${YELLOW}If you are on the same local network, use http://${private_ip}:3000${NC}\n"
@@ -2363,12 +2363,12 @@ EOF
     audit_migration_event "destination-ready" "network=$DOKPLOY_NETWORK_NAME"
     echo ""
     echo "What was done (configuration only):"
-    echo "  - Fresh Notploy installed; Traefik routing files preserved for reference."
+    echo "  - Fresh Intranet installed; Traefik routing files preserved for reference."
     echo "  - Existing applications remain reachable through the '$DOKPLOY_NETWORK_NAME'"
-    echo "    overlay network until you redeploy them onto 'company-network'."
+    echo "    overlay network until you redeploy them onto 'intranet-network'."
     echo ""
     echo "What remains SEPARATE (do not cut over yet):"
-    echo "  1. Recreate projects/apps/compose/databases via native Notploy concepts."
+    echo "  1. Recreate projects/apps/compose/databases via native Intranet concepts."
     echo "  2. Transfer data explicitly (database dump + validated restore; volume copy)."
     echo "  3. Re-enter secrets/registries/git providers; let certificates re-issue."
     echo "  4. Verify health + routing, then confirm cutover explicitly."
@@ -2382,7 +2382,7 @@ EOF
     echo ""
 }
 
-install_company() {
+install_intranet() {
     if [ "$(uname)" = "Darwin" ]; then
         echo "This script must be run on Linux" >&2
         exit 1
@@ -2486,11 +2486,11 @@ install_company() {
         exit 1
     }
 
-    detect_company_installation
-    if [ "$NOTPLOY_INSTALLED" = "1" ]; then
-        echo "Error: an existing Notploy installation was detected on this host." >&2
+    detect_intranet_installation
+    if [ "$INTRANET_INSTALLED" = "1" ]; then
+        echo "Error: an existing Intranet installation was detected on this host." >&2
         echo "A fresh install would disrupt it. To update it instead, run:" >&2
-        echo "  curl -fsSL https://company.com/install.sh | sh -s -- update" >&2
+        echo "  curl -fsSL https://intranet.com/install.sh | sh -s -- update" >&2
         exit 1
     fi
 
@@ -2505,7 +2505,7 @@ install_company() {
     # maps the release tag to the image published by docker-publish.yml.
     DOCKER_IMAGE="$(resolve_docker_image "$VERSION_TAG")"
 
-    echo "Installing Notploy version: ${VERSION_TAG} (image: ${DOCKER_IMAGE})"
+    echo "Installing Intranet version: ${VERSION_TAG} (image: ${DOCKER_IMAGE})"
 
     endpoint_mode=""
     if [ "$ENDPOINT_MODE" = "dnsrr" ]; then
@@ -2528,16 +2528,16 @@ install_company() {
     bootstrap_identity
 
     POSTGRES_PASSWORD="$(generate_random_password)"
-    ensure_secret company_postgres_password "$POSTGRES_PASSWORD"
+    ensure_secret intranet_postgres_password "$POSTGRES_PASSWORD"
     AUTH_SECRET="$(openssl rand -hex 32)"
-    ensure_secret company_auth_secret "$AUTH_SECRET"
+    ensure_secret intranet_auth_secret "$AUTH_SECRET"
     echo "Secure database credentials and auth secret stored as Docker Secrets."
 
-    create_company_postgres_service "$endpoint_mode"
+    create_intranet_postgres_service "$endpoint_mode"
 
     product_env=""
-    if [ "$NOTPLOY_PRODUCT" != "self" ]; then
-        product_env="-e NOTPLOY_FLAVOR=$NOTPLOY_PRODUCT -e IS_CLOUD=true -e NOTPLOY_ENTITLEMENT_PUBLIC_KEY_FILE=/etc/company/identity/entitlement-ca.pub"
+    if [ "$INTRANET_PRODUCT" != "self" ]; then
+        product_env="-e INTRANET_FLAVOR=$INTRANET_PRODUCT -e IS_CLOUD=true -e INTRANET_ENTITLEMENT_PUBLIC_KEY_FILE=/etc/intranet/identity/entitlement-ca.pub"
     fi
 
     release_tag_env=""
@@ -2556,20 +2556,20 @@ install_company() {
             ;;
     esac
 
-    create_company_app_service "$endpoint_mode" "$product_env" "$DOCKER_IMAGE" "$release_tag_env"
+    create_intranet_app_service "$endpoint_mode" "$product_env" "$DOCKER_IMAGE" "$release_tag_env"
 
-    echo "Waiting for the 'company' service to converge (up to 180s)..."
-    if wait_for_service_convergence company 180; then
-        echo "Service 'company' converged."
+    echo "Waiting for the 'intranet' service to converge (up to 180s)..."
+    if wait_for_service_convergence intranet 180; then
+        echo "Service 'intranet' converged."
     else
-        echo "Error: the 'company' service did not converge within the timeout." >&2
-        $SUDO_CMD docker service ps company --no-trunc >&2 2>/dev/null || true
-        echo "Diagnose with: docker service ps company" >&2
+        echo "Error: the 'intranet' service did not converge within the timeout." >&2
+        $SUDO_CMD docker service ps intranet --no-trunc >&2 2>/dev/null || true
+        echo "Diagnose with: docker service ps intranet" >&2
         exit 1
     fi
 
     ensure_traefik_container
-    install_company_cli || true
+    install_intranet_cli || true
 
     GREEN="\033[0;32m"
     YELLOW="\033[1;33m"
@@ -2580,7 +2580,7 @@ install_company() {
     private_ip=$(get_private_ip)
     formatted_addr=$(format_ip_for_url "$public_ip")
     echo ""
-    printf "${GREEN}Congratulations, Notploy is installed and the service is running!${NC}\n"
+    printf "${GREEN}Congratulations, Intranet is installed and the service is running!${NC}\n"
     printf "${YELLOW}Please go to http://${formatted_addr}:3000${NC}\n"
     if [ -n "$private_ip" ] && [ "$private_ip" != "$public_ip" ]; then
         printf "${YELLOW}If you are on the same local network, use http://${private_ip}:3000${NC}\n"
@@ -2589,21 +2589,21 @@ install_company() {
 }
 
 # Updating is a distinct operation from installing. It verifies the target is a
-# real Notploy installation, pulls the image, updates the service, and waits for
+# real Intranet installation, pulls the image, updates the service, and waits for
 # a bounded convergence before reporting success. On failure it prints a recovery
 # procedure; note that rolling back the image does NOT undo database migrations.
-update_company() {
+update_intranet() {
     require_elevation
 
     assert_docker_ready
-    detect_company_installation
-    if [ "$NOTPLOY_INSTALLED" != "1" ]; then
-        echo "Error: no existing Notploy installation was found on this host." >&2
+    detect_intranet_installation
+    if [ "$INTRANET_INSTALLED" != "1" ]; then
+        echo "Error: no existing Intranet installation was found on this host." >&2
         echo "Run the installer without the 'update' action to install it first." >&2
         exit 1
     fi
-    if ! service_exists company; then
-        echo "Error: the 'company' service is missing, so it cannot be updated." >&2
+    if ! service_exists intranet; then
+        echo "Error: the 'intranet' service is missing, so it cannot be updated." >&2
         echo "This is not a standard Swarm install; repair or reinstall it manually." >&2
         exit 1
     fi
@@ -2611,7 +2611,7 @@ update_company() {
     VERSION_TAG="$(detect_version)"
     DOCKER_IMAGE="$(resolve_docker_image "$VERSION_TAG")"
 
-    echo "Preparing to update Notploy to version: ${VERSION_TAG} (image: ${DOCKER_IMAGE})"
+    echo "Preparing to update Intranet to version: ${VERSION_TAG} (image: ${DOCKER_IMAGE})"
     echo "Existing service configuration, secrets, volumes and mounts are preserved."
 
     # Precondition: the image must be fetchable before the running service is
@@ -2623,28 +2623,28 @@ update_company() {
         exit 1
     fi
 
-    if ! $SUDO_CMD docker service update --image "$DOCKER_IMAGE" company >/dev/null 2>&1; then
+    if ! $SUDO_CMD docker service update --image "$DOCKER_IMAGE" intranet >/dev/null 2>&1; then
         echo "Error: 'docker service update' failed." >&2
-        echo "Recover with: docker service rollback company" >&2
+        echo "Recover with: docker service rollback intranet" >&2
         exit 1
     fi
 
-    echo "Waiting for the 'company' service to converge (up to 180s)..."
-    if wait_for_service_convergence company 180; then
-        echo "Notploy has been updated to version: ${VERSION_TAG}."
-        install_company_cli || true
+    echo "Waiting for the 'intranet' service to converge (up to 180s)..."
+    if wait_for_service_convergence intranet 180; then
+        echo "Intranet has been updated to version: ${VERSION_TAG}."
+        install_intranet_cli || true
     else
         echo "Error: the update did not converge to a running state within the timeout." >&2
-        $SUDO_CMD docker service ps company --no-trunc >&2 2>/dev/null || true
-        echo "Recovery: 'docker service rollback company'" >&2
+        $SUDO_CMD docker service ps intranet --no-trunc >&2 2>/dev/null || true
+        echo "Recovery: 'docker service rollback intranet'" >&2
         echo "Note: an image rollback does not undo database schema migrations;" >&2
         echo "check the release notes if the new version changed the schema." >&2
         exit 1
     fi
 }
 
-# When sourced (NOTPLOY_SOURCE_ONLY=1) only the definitions above are used.
-if [ "${NOTPLOY_SOURCE_ONLY:-0}" != "1" ]; then
+# When sourced (INTRANET_SOURCE_ONLY=1) only the definitions above are used.
+if [ "${INTRANET_SOURCE_ONLY:-0}" != "1" ]; then
     # Applies to every action, including `update`: this script is the Linux
     # installer; Windows Server uses the standalone install.ps1.
     if is_windows_host; then
@@ -2652,8 +2652,8 @@ if [ "${NOTPLOY_SOURCE_ONLY:-0}" != "1" ]; then
     fi
     detect_elevation
     if [ "$ACTION" = "update" ]; then
-        update_company
+        update_intranet
     else
-        install_company
+        install_intranet
     fi
 fi

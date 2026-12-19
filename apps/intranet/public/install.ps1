@@ -1,17 +1,17 @@
 #Requires -Version 5.1
 <#
 .SYNOPSIS
-    Installs or updates Notploy on Windows Server 2022/2025/2026.
+    Installs or updates Intranet on Windows Server 2022/2025/2026.
 
 .DESCRIPTION
     This is the complete Windows Server installer, fully implemented in
     PowerShell. It does not delegate to install.sh: the Linux installer and
     this script are two independent entry points that share the same install
-    contract (Swarm services notploy / notploy-postgres, overlay network
-    notploy-network, Traefik container notploy-traefik, config under
-    /etc/notploy inside the Linux runtime).
+    contract (Swarm services intranet / intranet-postgres, overlay network
+    intranet-network, Traefik container intranet-traefik, config under
+    /etc/intranet inside the Linux runtime).
 
-    Notploy's application, database and proxy images are Linux images. On
+    Intranet's application, database and proxy images are Linux images. On
     Windows Server they run as Linux containers inside WSL2, which provides a
     real Linux Docker engine with Swarm support. This script owns the whole
     Windows host story:
@@ -22,24 +22,24 @@
       4. configures mirrored networking so ports 80/443/3000 are reachable
          from the LAN directly (no WSL2 NAT port-forwarding juggling),
       5. installs the Docker engine inside WSL if it is missing,
-      6. opens the Windows firewall for the Notploy ports,
-      7. provisions the Notploy stack (Swarm, secrets, services, Traefik,
+      6. opens the Windows firewall for the Intranet ports,
+      7. provisions the Intranet stack (Swarm, secrets, services, Traefik,
          instance identity PKI) directly through the Docker engine.
 
     Native Windows containers are deliberately not supported: the published
-    Notploy images (ghcr.io/skygenesisenterprise/notploy) target Linux.
+    Intranet images (ghcr.io/skygenesisenterprise/intranet) target Linux.
 
     The Dokploy migration is not offered on Windows Server: Dokploy itself
     does not run there, so no migration source can exist on this host.
 
 .PARAMETER Product
-    Notploy product to install: self (default), cloud or console.
-    Cloud and console require NOTPLOY_ENTITLEMENT in the environment (or
-    NOTPLOY_ENTITLEMENT_FILE) plus NOTPLOY_ENTITLEMENT_PUBLIC_KEY_FILE, and
+    Intranet product to install: self (default), cloud or console.
+    Cloud and console require INTRANET_ENTITLEMENT in the environment (or
+    INTRANET_ENTITLEMENT_FILE) plus INTRANET_ENTITLEMENT_PUBLIC_KEY_FILE, and
     fail closed without a valid signature.
 
 .PARAMETER Action
-    Install (default) or Update an existing Notploy installation.
+    Install (default) or Update an existing Intranet installation.
 
 .PARAMETER WslDistro
     WSL distribution name to use/create. Defaults to "Ubuntu".
@@ -63,11 +63,11 @@
 
 .EXAMPLE
     .\install.ps1 -Product cloud
-    Cloud install with the entitlement taken from NOTPLOY_ENTITLEMENT.
+    Cloud install with the entitlement taken from INTRANET_ENTITLEMENT.
 
 .EXAMPLE
     .\install.ps1 -Action Update
-    Update an existing Notploy installation.
+    Update an existing Intranet installation.
 #>
 [CmdletBinding()]
 param(
@@ -94,9 +94,9 @@ $ProgressPreference = 'SilentlyContinue'
 
 # Contract shared with install.sh. Every path below lives inside the WSL
 # distribution: the Docker engine only sees Linux paths.
-$script:NotployConfigDir = '/etc/notploy'
-$script:IdentityDir = "$script:NotployConfigDir/identity"
-$script:NetworkName = 'notploy-network'
+$script:IntranetConfigDir = '/etc/intranet'
+$script:IdentityDir = "$script:IntranetConfigDir/identity"
+$script:NetworkName = 'intranet-network'
 $script:TraefikImage = 'traefik:v3.6.25'
 $script:PostgresImage = 'postgres:16'
 $script:RequiredPorts = @(80, 443, 3000)
@@ -121,7 +121,7 @@ function Assert-SupportedWindows {
         throw "Windows build $build is not supported. Windows Server 2022 (build $minimumBuild) or later is required."
     }
     if ($os.ProductType -eq 1) {
-        Write-Warning 'This host is not a Windows Server edition. Client Windows may work for testing, but Notploy on Windows Server is the supported configuration.'
+        Write-Warning 'This host is not a Windows Server edition. Client Windows may work for testing, but Intranet on Windows Server is the supported configuration.'
     }
 }
 
@@ -180,14 +180,14 @@ function Install-WslDistro {
 
 function Set-WslMirroredNetworking {
     # Mirrored networking makes WSL bound ports (80/443/3000) reachable on the
-    # host's own addresses, which is what a LAN-facing Notploy server needs.
+    # host's own addresses, which is what a LAN-facing Intranet server needs.
     $wslConfig = Join-Path $env:USERPROFILE '.wslconfig'
     $block = @('[wsl2]', 'networkingMode=mirrored', 'dnsTunneling=true', 'autoProxy=true')
 
     if (Test-Path $wslConfig) {
         $current = Get-Content -Path $wslConfig -Raw -ErrorAction SilentlyContinue
         if ($current -match 'networkingMode\s*=\s*mirrored') { return }
-        Write-Warning ".wslconfig exists but does not set networkingMode=mirrored; appending the Notploy block."
+        Write-Warning ".wslconfig exists but does not set networkingMode=mirrored; appending the Intranet block."
         Add-Content -Path $wslConfig -Value "`n$($block -join "`n")"
         & wsl.exe --shutdown | Out-Null
         return
@@ -199,7 +199,7 @@ function Set-WslMirroredNetworking {
 }
 
 # Runs a shell command as root inside the WSL distribution. All Docker and
-# filesystem operations on the Notploy stack go through this single gateway.
+# filesystem operations on the Intranet stack go through this single gateway.
 function Invoke-WslRoot {
     param(
         [Parameter(Mandatory)][string]$Command
@@ -252,12 +252,12 @@ service docker start
 
 # --- Windows firewall -------------------------------------------------------
 
-function Ensure-NotployFirewallRules {
+function Ensure-IntranetFirewallRules {
     $rules = @(
-        @{ Name = 'Notploy-HTTP';       Port = 80;   Proto = 'TCP' },
-        @{ Name = 'Notploy-HTTPS';      Port = 443;  Proto = 'TCP' },
-        @{ Name = 'Notploy-HTTPS-UDP';  Port = 443;  Proto = 'UDP' },
-        @{ Name = 'Notploy-Panel';      Port = 3000; Proto = 'TCP' }
+        @{ Name = 'Intranet-HTTP';       Port = 80;   Proto = 'TCP' },
+        @{ Name = 'Intranet-HTTPS';      Port = 443;  Proto = 'TCP' },
+        @{ Name = 'Intranet-HTTPS-UDP';  Port = 443;  Proto = 'UDP' },
+        @{ Name = 'Intranet-Panel';      Port = 3000; Proto = 'TCP' }
     )
     foreach ($rule in $rules) {
         if ($null -eq (Get-NetFirewallRule -DisplayName $rule.Name -ErrorAction SilentlyContinue)) {
@@ -291,8 +291,8 @@ function New-HexSecret {
 # --- Product / entitlement --------------------------------------------------
 
 function Resolve-Product {
-    if ($env:NOTPLOY_PRODUCT) { return $env:NOTPLOY_PRODUCT.ToLowerInvariant() }
-    switch ($env:NOTPLOY_FLAVOR) {
+    if ($env:INTRANET_PRODUCT) { return $env:INTRANET_PRODUCT.ToLowerInvariant() }
+    switch ($env:INTRANET_FLAVOR) {
         'self' { return 'self' }
         'selfhosted' { return 'self' }
         'cloud' { return 'cloud' }
@@ -303,7 +303,7 @@ function Resolve-Product {
 }
 
 function Test-AllowUnlicensedDev {
-    switch ($env:NOTPLOY_ALLOW_UNLICENSED_DEV) {
+    switch ($env:INTRANET_ALLOW_UNLICENSED_DEV) {
         '1' { }
         'true' { }
         'yes' { }
@@ -312,13 +312,13 @@ function Test-AllowUnlicensedDev {
     $env:NODE_ENV -ne 'production'
 }
 
-# Verifies the compact entitlement token against the Notploy public key using
+# Verifies the compact entitlement token against the Intranet public key using
 # openssl inside the WSL runtime (offline verification, same format as
-# install.sh: notploy-entitlement-v1.<payload>.<signature>).
+# install.sh: intranet-entitlement-v1.<payload>.<signature>).
 function Test-EntitlementToken {
     param([Parameter(Mandatory)][string]$Token)
 
-    $publicKey = $env:NOTPLOY_ENTITLEMENT_PUBLIC_KEY_FILE
+    $publicKey = $env:INTRANET_ENTITLEMENT_PUBLIC_KEY_FILE
     if (-not $publicKey) { $publicKey = "$script:IdentityDir/entitlement-ca.pub" }
 
     if (-not (Test-Path -LiteralPath (Convert-WslPathForHostProbe $publicKey))) {
@@ -326,12 +326,12 @@ function Test-EntitlementToken {
         # Windows filesystem when the path is not a Windows path.
         $exists = Invoke-WslRootCapture -Command "[ -f '$publicKey' ]"
         if (-not $exists.ExitCodeOk) {
-            throw "Notploy entitlement public key not found at $publicKey. Set NOTPLOY_ENTITLEMENT_PUBLIC_KEY_FILE to the Notploy signing public key."
+            throw "Intranet entitlement public key not found at $publicKey. Set INTRANET_ENTITLEMENT_PUBLIC_KEY_FILE to the Intranet signing public key."
         }
     }
 
     $parts = $Token.Split('.')
-    if ($parts.Count -ne 3 -or $parts[0] -ne 'notploy-entitlement-v1') {
+    if ($parts.Count -ne 3 -or $parts[0] -ne 'intranet-entitlement-v1') {
         throw 'The entitlement token is malformed or has an unknown version.'
     }
     $payloadB64 = $parts[1]
@@ -346,8 +346,8 @@ function Test-EntitlementToken {
         }
         $Data
     }
-    $payloadPath = '/tmp/notploy-entitlement-payload.json'
-    $signaturePath = '/tmp/notploy-entitlement-signature.bin'
+    $payloadPath = '/tmp/intranet-entitlement-payload.json'
+    $signaturePath = '/tmp/intranet-entitlement-signature.bin'
     $payloadB64Std = & $b64urlToB64 $payloadB64
     $signatureB64Std = & $b64urlToB64 $signatureB64
 
@@ -361,8 +361,8 @@ rm -f '$payloadPath' '$signaturePath'
     $check.ExitCodeOk
 }
 
-# Windows paths are never used for the Notploy config: everything lives inside
-# WSL. This helper exists so a Windows-style NOTPLOY_ENTITLEMENT_PUBLIC_KEY_FILE
+# Windows paths are never used for the Intranet config: everything lives inside
+# WSL. This helper exists so a Windows-style INTRANET_ENTITLEMENT_PUBLIC_KEY_FILE
 # can still be probed from PowerShell.
 function Convert-WslPathForHostProbe {
     param([Parameter(Mandatory)][string]$Path)
@@ -391,23 +391,23 @@ function Assert-RequiredPorts {
     }
     foreach ($port in $script:RequiredPorts) {
         if (Test-PortListeningInWsl -Port $port) {
-            $ownedByNotploy = (Invoke-WslRootCapture -Command "docker ps --format '{{.Names}} {{.Ports}}' 2>/dev/null | grep -E '^notploy' | grep -qE '(:${port}->|:${port}/)'").ExitCodeOk
-            if ($ownedByNotploy) {
-                Write-Host "Port $port is served by the existing Notploy installation (reusing it)."
+            $ownedByIntranet = (Invoke-WslRootCapture -Command "docker ps --format '{{.Names}} {{.Ports}}' 2>/dev/null | grep -E '^intranet' | grep -qE '(:${port}->|:${port}/)'").ExitCodeOk
+            if ($ownedByIntranet) {
+                Write-Host "Port $port is served by the existing Intranet installation (reusing it)."
                 continue
             }
-            throw "Port $port is already in use inside the WSL runtime. Notploy requires ports 80, 443 and 3000. Stop the conflicting service and re-run."
+            throw "Port $port is already in use inside the WSL runtime. Intranet requires ports 80, 443 and 3000. Stop the conflicting service and re-run."
         }
     }
 }
 
 function Assert-SwarmSafeToInstall {
     $state = (Invoke-WslRootCapture -Command "docker info --format '{{.Swarm.LocalNodeState}}' 2>/dev/null").Output -join ''
-    $installed = Test-NotployInstalled
+    $installed = Test-IntranetInstalled
     if ($state -eq 'active' -and -not $installed) {
         throw @'
 An active Docker Swarm was detected inside the WSL runtime, and it was not
-created by Notploy. This installer refuses to leave or modify it. If you
+created by Intranet. This installer refuses to leave or modify it. If you
 really intend to replace it, run inside WSL:
   docker swarm leave --force
 then re-run this installer.
@@ -415,10 +415,10 @@ then re-run this installer.
     }
 }
 
-function Test-NotployInstalled {
-    $svc = Invoke-WslRootCapture -Command "docker service ls --format '{{.Name}}' 2>/dev/null | grep -qx 'notploy'"
+function Test-IntranetInstalled {
+    $svc = Invoke-WslRootCapture -Command "docker service ls --format '{{.Name}}' 2>/dev/null | grep -qx 'intranet'"
     if ($svc.ExitCodeOk) { return $true }
-    $ctr = Invoke-WslRootCapture -Command "docker ps -a --format '{{.Names}}' 2>/dev/null | grep -qE '^notploy$'"
+    $ctr = Invoke-WslRootCapture -Command "docker ps -a --format '{{.Names}}' 2>/dev/null | grep -qE '^intranet$'"
     $ctr.ExitCodeOk
 }
 
@@ -426,9 +426,9 @@ function Assert-NoDokploy {
     # Dokploy does not run on Windows Server, but a leftover Linux runtime
     # inside WSL could theoretically hold one. Migration is Linux-only: fail
     # closed instead of guessing.
-    $found = Invoke-WslRootCapture -Command "docker ps -a --format '{{.Names}}|{{.Image}}' 2>/dev/null | grep -i 'dokploy' | grep -vi 'notploy' | grep -q ."
+    $found = Invoke-WslRootCapture -Command "docker ps -a --format '{{.Names}}|{{.Image}}' 2>/dev/null | grep -i 'dokploy' | grep -vi 'intranet' | grep -q ."
     if ($found.ExitCodeOk) {
-        throw 'A Dokploy installation was detected inside the WSL runtime. The Dokploy -> Notploy migration is only supported on Linux (install.sh). Stop or remove Dokploy, or migrate on a Linux host first.'
+        throw 'A Dokploy installation was detected inside the WSL runtime. The Dokploy -> Intranet migration is only supported on Linux (install.sh). Stop or remove Dokploy, or migrate on a Linux host first.'
     }
 }
 
@@ -451,12 +451,12 @@ function Show-SystemPreflight {
 # --- Version / image resolution ---------------------------------------------
 
 function Get-LatestVersion {
-    $version = $env:NOTPLOY_VERSION
+    $version = $env:INTRANET_VERSION
     if ($version) { return $version }
 
     Write-Host 'Detecting latest stable version from GitHub...'
     try {
-        $response = Invoke-WebRequest -Uri 'https://api.github.com/repos/skygenesisenterprise/notploy/releases/latest' -UseBasicParsing -TimeoutSec 10
+        $response = Invoke-WebRequest -Uri 'https://api.github.com/repos/skygenesisenterprise/intranet/releases/latest' -UseBasicParsing -TimeoutSec 10
         $tag = ($response.Content | ConvertFrom-Json).tag_name
         if ($tag -match '^v[0-9]') {
             Write-Host "Latest stable version detected: $tag"
@@ -472,10 +472,10 @@ function Get-LatestVersion {
 function Resolve-DockerImage {
     param([Parameter(Mandatory)][string]$Tag)
     switch -Wildcard ($Tag) {
-        'v[0-9]*.[0-9]*.[0-9]*-app' { return "ghcr.io/skygenesisenterprise/notploy:$Tag" }
-        'v[0-9]*.[0-9]*.[0-9]*'     { return "ghcr.io/skygenesisenterprise/notploy:$Tag-app" }
-        'latest'                    { return 'ghcr.io/skygenesisenterprise/notploy:latest' }
-        default                     { return "ghcr.io/skygenesisenterprise/notploy:$Tag" }
+        'v[0-9]*.[0-9]*.[0-9]*-app' { return "ghcr.io/skygenesisenterprise/intranet:$Tag" }
+        'v[0-9]*.[0-9]*.[0-9]*'     { return "ghcr.io/skygenesisenterprise/intranet:$Tag-app" }
+        'latest'                    { return 'ghcr.io/skygenesisenterprise/intranet:latest' }
+        default                     { return "ghcr.io/skygenesisenterprise/intranet:$Tag" }
     }
 }
 
@@ -503,13 +503,13 @@ function Initialize-Swarm {
 function Ensure-ConfigDir {
     Invoke-WslRoot -Command @"
 set -e
-if [ -e '$script:NotployConfigDir' ] && [ ! -d '$script:NotployConfigDir' ]; then
-    echo "Error: $script:NotployConfigDir exists but is not a directory" >&2
+if [ -e '$script:IntranetConfigDir' ] && [ ! -d '$script:IntranetConfigDir' ]; then
+    echo "Error: $script:IntranetConfigDir exists but is not a directory" >&2
     exit 1
 fi
-mkdir -p '$script:NotployConfigDir'
-chmod 700 '$script:NotployConfigDir'
-echo 'Config directory ready: $script:NotployConfigDir (mode 700)'
+mkdir -p '$script:IntranetConfigDir'
+chmod 700 '$script:IntranetConfigDir'
+echo 'Config directory ready: $script:IntranetConfigDir (mode 700)'
 "@
 }
 
@@ -541,14 +541,14 @@ chmod 600 "`$dir/instance.key"
 openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:4096 -out "`$dir/ca.key" >/dev/null 2>&1
 chmod 600 "`$dir/ca.key"
 openssl req -x509 -new -key "`$dir/ca.key" -sha256 -days 3650 \
-    -subj '/O=Notploy/CN=Notploy Local Instance Root CA' \
+    -subj '/O=Intranet/CN=Intranet Local Instance Root CA' \
     -addext 'basicConstraints=critical,CA:TRUE,pathlen:0' \
     -addext 'keyUsage=critical,keyCertSign,cRLSign' \
     -out "`$dir/ca.crt" >/dev/null 2>&1
 chmod 644 "`$dir/ca.crt"
 
 openssl req -new -key "`$dir/instance.key" \
-    -subj '/O=Notploy/CN=notploy-instance-'"`$instance_id" \
+    -subj '/O=Intranet/CN=intranet-instance-'"`$instance_id" \
     -out "`$dir/instance.csr" >/dev/null 2>&1
 
 extfile=`$(mktemp)
@@ -598,12 +598,12 @@ function Install-Entitlement {
         return
     }
 
-    $token = $env:NOTPLOY_ENTITLEMENT
-    if (-not $token -and $env:NOTPLOY_ENTITLEMENT_FILE -and (Test-Path $env:NOTPLOY_ENTITLEMENT_FILE)) {
-        $token = (Get-Content -Path $env:NOTPLOY_ENTITLEMENT_FILE -Raw).Trim()
+    $token = $env:INTRANET_ENTITLEMENT
+    if (-not $token -and $env:INTRANET_ENTITLEMENT_FILE -and (Test-Path $env:INTRANET_ENTITLEMENT_FILE)) {
+        $token = (Get-Content -Path $env:INTRANET_ENTITLEMENT_FILE -Raw).Trim()
     }
     if (-not $token) {
-        throw "Product '$Product' requires a signed entitlement. Provide NOTPLOY_ENTITLEMENT (token) or NOTPLOY_ENTITLEMENT_FILE."
+        throw "Product '$Product' requires a signed entitlement. Provide INTRANET_ENTITLEMENT (token) or INTRANET_ENTITLEMENT_FILE."
     }
     if (-not (Test-EntitlementToken -Token $token)) {
         throw "Refusing to install a protected product without a valid entitlement."
@@ -697,26 +697,26 @@ exit 1
 }
 
 function New-PostgresService {
-    if (Test-ServiceExists -Service 'notploy-postgres') {
-        Write-Host "Service 'notploy-postgres' already exists; leaving it untouched."
+    if (Test-ServiceExists -Service 'intranet-postgres') {
+        Write-Host "Service 'intranet-postgres' already exists; leaving it untouched."
         return
     }
     $create = Invoke-WslRootCapture -Command @"
 docker service create \
-    --name notploy-postgres \
+    --name intranet-postgres \
     --constraint 'node.role==manager' \
     --network $script:NetworkName \
-    --env POSTGRES_USER=notploy \
-    --env POSTGRES_DB=notploy \
-    --secret source=notploy_postgres_password,target=/run/secrets/postgres_password \
+    --env POSTGRES_USER=intranet \
+    --env POSTGRES_DB=intranet \
+    --secret source=intranet_postgres_password,target=/run/secrets/postgres_password \
     --env POSTGRES_PASSWORD_FILE=/run/secrets/postgres_password \
-    --mount type=volume,source=notploy-postgres,target=/var/lib/postgresql/data \
+    --mount type=volume,source=intranet-postgres,target=/var/lib/postgresql/data \
     $script:PostgresImage >/dev/null 2>&1
 "@
     if (-not $create.ExitCodeOk) {
-        throw "Failed to create the 'notploy-postgres' service."
+        throw "Failed to create the 'intranet-postgres' service."
     }
-    Write-Host "Created service 'notploy-postgres'."
+    Write-Host "Created service 'intranet-postgres'."
 }
 
 function New-AppService {
@@ -724,26 +724,26 @@ function New-AppService {
         [Parameter(Mandatory)][string]$Image,
         [Parameter(Mandatory)][string]$ReleaseTag
     )
-    if (Test-ServiceExists -Service 'notploy') {
-        Write-Host "Service 'notploy' already exists; leaving it untouched."
+    if (Test-ServiceExists -Service 'intranet') {
+        Write-Host "Service 'intranet' already exists; leaving it untouched."
         return
     }
 
     $productEnv = ''
     if ($Product -ne 'self') {
-        $productEnv = "-e NOTPLOY_FLAVOR=$Product -e IS_CLOUD=true -e NOTPLOY_ENTITLEMENT_PUBLIC_KEY_FILE=$script:IdentityDir/entitlement-ca.pub"
+        $productEnv = "-e INTRANET_FLAVOR=$Product -e IS_CLOUD=true -e INTRANET_ENTITLEMENT_PUBLIC_KEY_FILE=$script:IdentityDir/entitlement-ca.pub"
     }
 
     $create = Invoke-WslRootCapture -Command @"
 docker service create \
-    --name notploy \
+    --name intranet \
     --replicas 1 \
     --network $script:NetworkName \
     --mount type=bind,source=/var/run/docker.sock,target=/var/run/docker.sock \
-    --mount type=bind,source=$script:NotployConfigDir,target=/etc/notploy \
-    --mount type=volume,source=notploy,target=/root/.docker \
-    --secret source=notploy_postgres_password,target=/run/secrets/postgres_password \
-    --secret source=notploy_auth_secret,target=/run/secrets/notploy_auth_secret \
+    --mount type=bind,source=$script:IntranetConfigDir,target=/etc/intranet \
+    --mount type=volume,source=intranet,target=/root/.docker \
+    --secret source=intranet_postgres_password,target=/run/secrets/postgres_password \
+    --secret source=intranet_auth_secret,target=/run/secrets/intranet_auth_secret \
     --publish published=3000,target=3000,mode=host \
     --update-parallelism 1 \
     --update-order stop-first \
@@ -751,19 +751,19 @@ docker service create \
     $productEnv \
     -e RELEASE_TAG=$ReleaseTag \
     -e POSTGRES_PASSWORD_FILE=/run/secrets/postgres_password \
-    -e BETTER_AUTH_SECRET_FILE=/run/secrets/notploy_auth_secret \
+    -e BETTER_AUTH_SECRET_FILE=/run/secrets/intranet_auth_secret \
     '$Image' >/dev/null 2>&1
 "@
     if (-not $create.ExitCodeOk) {
-        throw "Failed to create the 'notploy' service."
+        throw "Failed to create the 'intranet' service."
     }
-    Write-Host "Created service 'notploy'."
+    Write-Host "Created service 'intranet'."
 }
 
 function Ensure-TraefikContainer {
-    $exists = Invoke-WslRootCapture -Command 'docker inspect notploy-traefik >/dev/null 2>&1'
+    $exists = Invoke-WslRootCapture -Command 'docker inspect intranet-traefik >/dev/null 2>&1'
     if ($exists.ExitCodeOk) {
-        Write-Host "Container 'notploy-traefik' already exists; leaving it untouched."
+        Write-Host "Container 'intranet-traefik' already exists; leaving it untouched."
         return
     }
 
@@ -778,11 +778,11 @@ function Ensure-TraefikContainer {
 
     $run = Invoke-WslRootCapture -Command @"
 docker run -d \
-    --name notploy-traefik \
+    --name intranet-traefik \
     --restart always \
     --network $script:NetworkName \
-    -v '$script:NotployConfigDir/traefik/traefik.yml:/etc/traefik/traefik.yml' \
-    -v '$script:NotployConfigDir/traefik/dynamic:/etc/notploy/traefik/dynamic' \
+    -v '$script:IntranetConfigDir/traefik/traefik.yml:/etc/traefik/traefik.yml' \
+    -v '$script:IntranetConfigDir/traefik/dynamic:/etc/intranet/traefik/dynamic' \
     -v /var/run/docker.sock:/var/run/docker.sock:ro \
     -p 80:80/tcp \
     -p 443:443/tcp \
@@ -790,7 +790,7 @@ docker run -d \
     '$script:TraefikImage' >/dev/null 2>&1
 "@
     if (-not $run.ExitCodeOk) {
-        throw "Failed to start the Traefik container with $script:TraefikImage. Inspect with: docker logs notploy-traefik"
+        throw "Failed to start the Traefik container with $script:TraefikImage. Inspect with: docker logs intranet-traefik"
     }
     Write-Host "Started Traefik container ($script:TraefikImage)."
 }
@@ -803,7 +803,7 @@ function Wait-RequiredPortsFree {
         $busy = $false
         foreach ($port in $script:RequiredPorts) {
             if (Test-PortListeningInWsl -Port $port) {
-                $owned = (Invoke-WslRootCapture -Command "docker ps --format '{{.Names}} {{.Ports}}' 2>/dev/null | grep -E '^notploy' | grep -qE '(:${port}->|:${port}/)'").ExitCodeOk
+                $owned = (Invoke-WslRootCapture -Command "docker ps --format '{{.Names}} {{.Ports}}' 2>/dev/null | grep -E '^intranet' | grep -qE '(:${port}->|:${port}/)'").ExitCodeOk
                 if (-not $owned) { $busy = $true }
             }
         }
@@ -827,7 +827,7 @@ function Show-AccessSummary {
     }
     $privateIp = Get-PrivateIpInWsl
     Write-Host ''
-    Write-Host 'Notploy is installed and the service is running.' -ForegroundColor Green
+    Write-Host 'Intranet is installed and the service is running.' -ForegroundColor Green
     Write-Host "Please go to http://${publicIp}:3000" -ForegroundColor Yellow
     if ($privateIp -and $privateIp -ne $publicIp) {
         Write-Host "If you are on the same local network, use http://${privateIp}:3000" -ForegroundColor Yellow
@@ -850,7 +850,7 @@ function Invoke-Install {
 
     $versionTag = Get-LatestVersion
     $dockerImage = Resolve-DockerImage -Tag $versionTag
-    Write-Host "Installing Notploy version: $versionTag (image: $dockerImage)"
+    Write-Host "Installing Intranet version: $versionTag (image: $dockerImage)"
 
     $swarmState = (Invoke-WslRootCapture -Command "docker info --format '{{.Swarm.LocalNodeState}}' 2>/dev/null").Output -join ''
     if ($swarmState -ne 'active') {
@@ -862,26 +862,26 @@ function Invoke-Install {
     Install-Identity
 
     $postgresPassword = New-RandomPassword
-    Ensure-DockerSecret -Name 'notploy_postgres_password' -Value $postgresPassword
+    Ensure-DockerSecret -Name 'intranet_postgres_password' -Value $postgresPassword
     $authSecret = New-HexSecret -Bytes 32
-    Ensure-DockerSecret -Name 'notploy_auth_secret' -Value $authSecret
+    Ensure-DockerSecret -Name 'intranet_auth_secret' -Value $authSecret
     Write-Host 'Secure database credentials and auth secret stored as Docker Secrets.'
 
     New-PostgresService
-    Write-Host "Waiting for the 'notploy-postgres' service to converge (up to 120s)..."
-    if (-not (Wait-ServiceConvergence -Service 'notploy-postgres' -TimeoutSeconds 120)) {
-        Invoke-WslRoot -Command 'docker service ps notploy-postgres --no-trunc >&2 || true'
-        throw "The 'notploy-postgres' service did not converge."
+    Write-Host "Waiting for the 'intranet-postgres' service to converge (up to 120s)..."
+    if (-not (Wait-ServiceConvergence -Service 'intranet-postgres' -TimeoutSeconds 120)) {
+        Invoke-WslRoot -Command 'docker service ps intranet-postgres --no-trunc >&2 || true'
+        throw "The 'intranet-postgres' service did not converge."
     }
 
     New-AppService -Image $dockerImage -ReleaseTag $versionTag
-    Write-Host "Waiting for the 'notploy' service to converge (up to 180s)..."
-    if (Wait-ServiceConvergence -Service 'notploy' -TimeoutSeconds 180) {
-        Write-Host "Service 'notploy' converged."
+    Write-Host "Waiting for the 'intranet' service to converge (up to 180s)..."
+    if (Wait-ServiceConvergence -Service 'intranet' -TimeoutSeconds 180) {
+        Write-Host "Service 'intranet' converged."
     }
     else {
-        Invoke-WslRoot -Command 'docker service ps notploy --no-trunc >&2 || true'
-        throw "The 'notploy' service did not converge within the timeout. Diagnose with: docker service ps notploy"
+        Invoke-WslRoot -Command 'docker service ps intranet --no-trunc >&2 || true'
+        throw "The 'intranet' service did not converge within the timeout. Diagnose with: docker service ps intranet"
     }
 
     Ensure-TraefikContainer
@@ -889,16 +889,16 @@ function Invoke-Install {
 }
 
 function Invoke-Update {
-    if (-not (Test-NotployInstalled)) {
-        throw 'No existing Notploy installation was found inside the WSL runtime. Run the installer without -Action Update to install it first.'
+    if (-not (Test-IntranetInstalled)) {
+        throw 'No existing Intranet installation was found inside the WSL runtime. Run the installer without -Action Update to install it first.'
     }
-    if (-not (Test-ServiceExists -Service 'notploy')) {
-        throw "The 'notploy' service is missing, so it cannot be updated. Repair or reinstall it manually."
+    if (-not (Test-ServiceExists -Service 'intranet')) {
+        throw "The 'intranet' service is missing, so it cannot be updated. Repair or reinstall it manually."
     }
 
     $versionTag = Get-LatestVersion
     $dockerImage = Resolve-DockerImage -Tag $versionTag
-    Write-Host "Preparing to update Notploy to version: $versionTag (image: $dockerImage)"
+    Write-Host "Preparing to update Intranet to version: $versionTag (image: $dockerImage)"
     Write-Host 'Existing service configuration, secrets, volumes and mounts are preserved.'
 
     $pull = Invoke-WslRootCapture -Command "docker pull '$dockerImage' >/dev/null 2>&1"
@@ -906,20 +906,20 @@ function Invoke-Update {
         throw "Could not pull $dockerImage. Nothing was changed; the running version is untouched."
     }
 
-    $update = Invoke-WslRootCapture -Command "docker service update --image '$dockerImage' notploy >/dev/null 2>&1"
+    $update = Invoke-WslRootCapture -Command "docker service update --image '$dockerImage' intranet >/dev/null 2>&1"
     if (-not $update.ExitCodeOk) {
-        throw "docker service update failed. Recover with: docker service rollback notploy"
+        throw "docker service update failed. Recover with: docker service rollback intranet"
     }
 
-    Write-Host "Waiting for the 'notploy' service to converge (up to 180s)..."
-    if (Wait-ServiceConvergence -Service 'notploy' -TimeoutSeconds 180) {
-        Write-Host "Notploy has been updated to version: $versionTag."
+    Write-Host "Waiting for the 'intranet' service to converge (up to 180s)..."
+    if (Wait-ServiceConvergence -Service 'intranet' -TimeoutSeconds 180) {
+        Write-Host "Intranet has been updated to version: $versionTag."
     }
     else {
-        Invoke-WslRoot -Command 'docker service ps notploy --no-trunc >&2 || true'
+        Invoke-WslRoot -Command 'docker service ps intranet --no-trunc >&2 || true'
         throw @'
 The update did not converge to a running state within the timeout.
-Recovery: docker service rollback notploy
+Recovery: docker service rollback intranet
 Note: an image rollback does not undo database schema migrations; check the
 release notes if the new version changed the schema.
 '@
@@ -952,7 +952,7 @@ function main {
 
     Install-WslDistro -Name $WslDistro
     Set-WslMirroredNetworking
-    Ensure-NotployFirewallRules
+    Ensure-IntranetFirewallRules
     Ensure-WslDocker
 
     if ($Action -eq 'Update') {

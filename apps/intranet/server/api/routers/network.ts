@@ -11,7 +11,7 @@ import {
 	recreateNetwork,
 	removeNetwork,
 	resyncNetwork,
-} from "@company/server";
+} from "@intranet/server";
 import { TRPCError } from "@trpc/server";
 import { and, desc, eq, isNull } from "drizzle-orm";
 import { z } from "zod";

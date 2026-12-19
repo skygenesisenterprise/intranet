@@ -7,7 +7,7 @@ import {
 	getThresholdsForMetric,
 	getUsagePercentage,
 	normalizeThresholds,
-} from "@company/server/monitoring/status";
+} from "@intranet/server/monitoring/status";
 import { describe, expect, test } from "vitest";
 
 describe("getMetricStatus", () => {

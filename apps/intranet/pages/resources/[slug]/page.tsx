@@ -111,7 +111,7 @@ export default async function ResourceDetailPage({ params }: PageProps) {
 			<CtaBand
 				title="Still stuck?"
 				description="Product, region and a short description help route the question. Security reports follow the disclosure process."
-				primary={{ href: "/company/contact", label: "Contact" }}
+				primary={{ href: "/intranet/contact", label: "Contact" }}
 				secondary={{ href: "/resources", label: "All resources" }}
 			/>
 		</>

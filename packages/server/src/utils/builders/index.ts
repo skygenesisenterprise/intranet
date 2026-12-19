@@ -1,6 +1,6 @@
-import { resolveServiceNetworks } from "@company/server/services/network";
-import { findRegistryByIdWithCredentials } from "@company/server/services/registry";
-import type { InferResultType } from "@company/server/types/with";
+import { resolveServiceNetworks } from "@intranet/server/services/network";
+import { findRegistryByIdWithCredentials } from "@intranet/server/services/registry";
+import type { InferResultType } from "@intranet/server/types/with";
 import type { CreateServiceOptions } from "dockerode";
 import { getRegistryTag, uploadImageRemoteCommand } from "../cluster/upload";
 import {

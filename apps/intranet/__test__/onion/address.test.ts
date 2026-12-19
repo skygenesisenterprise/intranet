@@ -8,7 +8,7 @@ import {
 	isOnionHostname,
 	isValidOnionAddress,
 	onionIdentityFiles,
-} from "@company/server/utils/onion/address";
+} from "@intranet/server/utils/onion/address";
 import { describe, expect, it } from "vitest";
 
 /**

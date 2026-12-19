@@ -1,12 +1,12 @@
-import type { BackupSchedule } from "@company/server/services/backup";
-import type { Compose } from "@company/server/services/compose";
+import type { BackupSchedule } from "@intranet/server/services/backup";
+import type { Compose } from "@intranet/server/services/compose";
 import {
 	createDeploymentBackup,
 	updateDeploymentStatus,
-} from "@company/server/services/deployment";
-import { findDestinationById } from "@company/server/services/destination";
-import { findEnvironmentById } from "@company/server/services/environment";
-import { findProjectById } from "@company/server/services/project";
+} from "@intranet/server/services/deployment";
+import { findDestinationById } from "@intranet/server/services/destination";
+import { findEnvironmentById } from "@intranet/server/services/environment";
+import { findProjectById } from "@intranet/server/services/project";
 import { sendDatabaseBackupNotifications } from "../notifications/database-backup";
 import { execAsync, execAsyncRemote } from "../process/execAsync";
 import { redactBackupError } from "./redact";

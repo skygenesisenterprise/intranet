@@ -66,7 +66,7 @@ export function formatContactDataForHubSpot(
 			},
 		],
 		context: {
-			pageUri: "https://dash.company.com/register",
+			pageUri: "https://dash.intranet.com/register",
 			pageName: "Sign Up",
 		},
 	};

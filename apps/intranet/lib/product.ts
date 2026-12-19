@@ -1,18 +1,18 @@
-export type CompanyProduct = "self" | "cloud" | "console" | "company" | string;
+export type IntranetProduct = "self" | "cloud" | "console" | "intranet" | string;
 
 /**
  * Display name for the running product.
- * Kept small because the app now uses a single Company image/mode by default.
+ * Kept small because the app now uses a single Intranet image/mode by default.
  */
-export function productBrandName(product?: CompanyProduct | null): string {
+export function productBrandName(product?: IntranetProduct | null): string {
 	switch (product) {
 		case "cloud":
-			return "Company Cloud";
+			return "Intranet Cloud";
 		case "console":
-			return "Company Console";
+			return "Intranet Console";
 		case "self":
-		case "company":
+		case "intranet":
 		default:
-			return "Company";
+			return "Intranet";
 	}
 }

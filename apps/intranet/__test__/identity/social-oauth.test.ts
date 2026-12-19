@@ -5,7 +5,7 @@ import {
 	fetchSocialUser,
 	parseOauthConfig,
 	testSocialConnection,
-} from "@company/server/utils/identity/oauth";
+} from "@intranet/server/utils/identity/oauth";
 
 const mockFetch = vi.fn();
 global.fetch = mockFetch as typeof fetch;

@@ -47,7 +47,7 @@ export const recordAdvancedStats = async (
 	});
 	if (aborted()) return;
 
-	if (appName === "company") {
+	if (appName === "intranet") {
 		const osutils = new OSUtils();
 		const diskResult = await osutils.disk.usageByMountPoint("/");
 
@@ -70,7 +70,7 @@ export const recordAdvancedStats = async (
 
 /**
  * Get host system statistics using node-os-utils
- * This is used when monitoring "company" to show host stats instead of container stats
+ * This is used when monitoring "intranet" to show host stats instead of container stats
  */
 export const getHostSystemStats = async (): Promise<Container> => {
 	const osutils = new OSUtils({
@@ -158,9 +158,9 @@ export const getHostSystemStats = async (): Promise<Container> => {
 		MemUsage: memUsageFormatted,
 		BlockIO: blockIOFormatted,
 		NetIO: netIOFormatted,
-		Container: "company",
+		Container: "intranet",
 		ID: "host-system",
-		Name: "company",
+		Name: "intranet",
 	};
 };
 

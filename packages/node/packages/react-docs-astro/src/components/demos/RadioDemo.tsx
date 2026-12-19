@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Badge, Radio } from "@company/kumo";
+import { Badge, Radio } from "@intranet/kumo";
 
 /** Shows a basic controlled radio group */
 export function RadioBasicDemo() {
@@ -250,7 +250,7 @@ export function RadioControlPositionDemo() {
   );
 }
 
-/** Shows radio card appearance with Company plan options */
+/** Shows radio card appearance with Intranet plan options */
 export function RadioCardDemo() {
   const [value, setValue] = useState("free");
   return (

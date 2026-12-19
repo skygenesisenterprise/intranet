@@ -7,7 +7,7 @@ import {
 	ingestAudienceEvents,
 	MAX_AUDIENCE_PAYLOAD_BYTES,
 	TrafficServiceError,
-} from "@company/server";
+} from "@intranet/server";
 import type { NextApiRequest, NextApiResponse } from "next";
 
 /**

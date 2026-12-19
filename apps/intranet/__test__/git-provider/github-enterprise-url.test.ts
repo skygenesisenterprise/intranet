@@ -4,7 +4,7 @@ import {
 	deriveGithubApiUrl,
 	normalizeGithubUrl,
 	parseGithubBaseUrl,
-} from "@company/server/utils/providers/github";
+} from "@intranet/server/utils/providers/github";
 import { describe, expect, it } from "vitest";
 
 const urlOf = (result: ReturnType<typeof parseGithubBaseUrl>) =>

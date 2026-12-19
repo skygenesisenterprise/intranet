@@ -91,7 +91,7 @@ export const noCrossPackageImportsRule = defineRule({
     },
     messages: {
       [RULE_NAME]:
-        "Cross-package relative import detected. Import from '{{packageName}}' using its package name (e.g., '@company/{{packageName}}') instead of relative paths ('{{importPath}}').",
+        "Cross-package relative import detected. Import from '{{packageName}}' using its package name (e.g., '@intranet/{{packageName}}') instead of relative paths ('{{importPath}}').",
     },
     schema: [],
   },

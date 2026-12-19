@@ -7,8 +7,8 @@ const mockHasPermission = vi.hoisted(() => vi.fn());
 const mockCreateGithub = vi.hoisted(() => vi.fn());
 const mockOctokitRequest = vi.hoisted(() => vi.fn());
 
-vi.mock("@company/server", async (importOriginal) => {
-	const actual = await importOriginal<typeof import("@company/server")>();
+vi.mock("@intranet/server", async (importOriginal) => {
+	const actual = await importOriginal<typeof import("@intranet/server")>();
 	return {
 		...actual,
 		validateRequest: mockValidateRequest,
@@ -16,7 +16,7 @@ vi.mock("@company/server", async (importOriginal) => {
 	};
 });
 
-vi.mock("@company/server/services/permission", () => ({
+vi.mock("@intranet/server/services/permission", () => ({
 	hasPermission: mockHasPermission,
 }));
 
@@ -77,8 +77,8 @@ describe("github setup handler — host validation", () => {
 		mockHasPermission.mockResolvedValue(true);
 		mockOctokitRequest.mockResolvedValue({
 			data: {
-				name: "Notploy",
-				html_url: "https://acme.ghe.com/apps/notploy",
+				name: "Intranet",
+				html_url: "https://acme.ghe.com/apps/intranet",
 				id: 1,
 				client_id: "cid",
 				client_secret: "csecret",

@@ -1,7 +1,7 @@
 import {
 	execAsync,
 	execAsyncRemote,
-} from "@company/server/utils/process/execAsync";
+} from "@intranet/server/utils/process/execAsync";
 import { quote } from "shell-quote";
 import { CONTAINER_FILE_SIZE_LIMIT } from "./docker";
 

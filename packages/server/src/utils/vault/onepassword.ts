@@ -1,4 +1,4 @@
-import type { onepasswordVaultConfigSchema } from "@company/server/db/schema";
+import type { onepasswordVaultConfigSchema } from "@intranet/server/db/schema";
 import type { z } from "zod";
 import { type VaultClient, vaultFetch } from "./types";
 

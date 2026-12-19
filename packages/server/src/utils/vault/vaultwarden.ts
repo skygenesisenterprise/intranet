@@ -1,4 +1,4 @@
-import type { vaultwardenVaultConfigSchema } from "@company/server/db/schema";
+import type { vaultwardenVaultConfigSchema } from "@intranet/server/db/schema";
 import type { z } from "zod";
 import { type VaultClient, vaultFetch } from "./types";
 

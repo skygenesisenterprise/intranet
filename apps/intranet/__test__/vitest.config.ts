@@ -25,7 +25,7 @@ export default defineConfig({
 	],
 	resolve: {
 		alias: {
-			"@company/server": path.resolve(
+			"@intranet/server": path.resolve(
 				__dirname,
 				"../../../packages/server/src",
 			),

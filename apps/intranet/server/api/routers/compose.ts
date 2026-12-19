@@ -33,25 +33,25 @@ import {
 	stopCompose,
 	updateCompose,
 	updateDeploymentStatus,
-} from "@company/server";
-import { paths } from "@company/server/constants";
-import { db } from "@company/server/db";
-import { canEditDeployGitSource } from "@company/server/services/git-provider";
+} from "@intranet/server";
+import { paths } from "@intranet/server/constants";
+import { db } from "@intranet/server/db";
+import { canEditDeployGitSource } from "@intranet/server/services/git-provider";
 import {
 	addNewService,
 	checkServiceAccess,
 	checkServicePermissionAndAccess,
 	findMemberByUserId,
-} from "@company/server/services/permission";
-import { assertServiceMoveAllowed } from "@company/server/services/service-move";
-import { processTemplate } from "@company/server/templates/processors";
+} from "@intranet/server/services/permission";
+import { assertServiceMoveAllowed } from "@intranet/server/services/service-move";
+import { processTemplate } from "@intranet/server/templates/processors";
 import {
 	type CompleteTemplate,
 	getTemplatesLogoBaseUrl,
 	resolveTemplateFiles,
 	resolveTemplateLogo,
 	resolveTemplatesList,
-} from "@company/server/templates/resolver";
+} from "@intranet/server/templates/resolver";
 import { TRPCError } from "@trpc/server";
 import { and, desc, eq, ilike, or, sql } from "drizzle-orm";
 import _ from "lodash";

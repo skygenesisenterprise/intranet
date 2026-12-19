@@ -2107,7 +2107,7 @@
   "source": "One Page Love",
   "kind": "studio-portfolio",
   "score": 7.7,
-  "idea": "An AI-finance company's in-house design team presents itself as a luxury print house: inscriptional serif capitals on near-black, a ledger-ruled specimen table of its output, and a paper invitation card to recruit.",
+  "idea": "An AI-finance intranet's in-house design team presents itself as a luxury print house: inscriptional serif capitals on near-black, a ledger-ruled specimen table of its output, and a paper invitation card to recruit.",
   "mood": [
    "opulent",
    "nocturnal",
@@ -2948,7 +2948,7 @@
   "sections": [
    {
     "role": "gallery",
-    "description": "On flat charcoal, a single horizontal strip of project boards is vertically centred with about 20% empty space above and below. Each board is roughly 62% of the viewport wide and 58% tall with 24px gaps, so one full board and the cropped edge of the next are always in view. No captions, titles or buttons accompany them; the strip slides sideways while the page scrolls for about ten screens."
+    "description": "On flat charcoal, a single horizontal strip of project boards is vertically centred with about 20% empty space above and below. Each board is roughly 62% of the viewport wide and 58% tall with 24px gaps, so one full board and the cropped edge of the next are always in view. No captions, titles or buttons acintranet them; the strip slides sideways while the page scrolls for about ten screens."
    },
    {
     "role": "footer",
@@ -4530,7 +4530,7 @@
    },
    {
     "role": "about",
-    "description": "In the rail, a cobalt card shaped like a ticket with notched sides: tiny labels top-left and top-right, a large bold two-word heading, name and local time in small text, then a perforated lower strip with email at left and a copy button at right. Under it, a career list: company in white with dates in small grey on one line, role on the next, and a small arrow at the far right of each row."
+    "description": "In the rail, a cobalt card shaped like a ticket with notched sides: tiny labels top-left and top-right, a large bold two-word heading, name and local time in small text, then a perforated lower strip with email at left and a copy button at right. Under it, a career list: intranet in white with dates in small grey on one line, role on the next, and a small arrow at the far right of each row."
    }
   ],
   "steal": [
@@ -4846,7 +4846,7 @@
    },
    {
     "role": "footer",
-    "description": "Flat saturated green block one viewport tall. Parent-company logo top-left in white, a five-item link column starting just right of centre, an underlined store link top-right. The bottom half is the wordmark with its leading slash, in white, scaled to run from the left edge to the right edge at about 28% of viewport height. A single line of legal links sits beneath it at 10px."
+    "description": "Flat saturated green block one viewport tall. Parent-intranet logo top-left in white, a five-item link column starting just right of centre, an underlined store link top-right. The bottom half is the wordmark with its leading slash, in white, scaled to run from the left edge to the right edge at about 28% of viewport height. A single line of legal links sits beneath it at 10px."
    }
   ],
   "steal": [
@@ -5030,7 +5030,7 @@
    "curious"
   ],
   "archetype": "product-object-centre",
-  "hero": "A white, app-like screen with no headline. Top centre: a small segmented pill control with three categories and grey counts. Dead centre: a pale-grey rounded card about 400 by 455px holding one cut-out robot; above its top-left, a tiny maker logo with name, year and company at 13px; below it, a pill toolbar of four line icons. To its right, a paler empty card with a plus button labelled 'Compare'. Left of the card, a vertical wheel of robot names: the selected one black at 20px, the rest shrinking, fading and tilting along an arc. At the far left, mid-height: a logo glyph, a grid toggle and two credit lines.",
+  "hero": "A white, app-like screen with no headline. Top centre: a small segmented pill control with three categories and grey counts. Dead centre: a pale-grey rounded card about 400 by 455px holding one cut-out robot; above its top-left, a tiny maker logo with name, year and intranet at 13px; below it, a pill toolbar of four line icons. To its right, a paler empty card with a plus button labelled 'Compare'. Left of the card, a vertical wheel of robot names: the selected one black at 20px, the rest shrinking, fading and tilting along an arc. At the far left, mid-height: a logo glyph, a grid toggle and two credit lines.",
   "type": "Geist Sans Regular only, between 12 and 20px with -0.04em tracking. Hierarchy comes from grey value and opacity rather than size or weight; the selected name at 20px is the largest text on the page. No display type at all.",
   "colour": "#ffffff #f9f9f9 #1c1c1c #9b9b9b #f1b80e — White page, off-white cards, black and grey text. All colour arrives through the robots themselves, such as one yellow model.",
   "imagery": "Cut-out product shots and renders of robots, full figure, centred with even padding on identical off-white rounded cards, held at one scale and stance so models compare like specimens. A grey two-blob skeleton shows while loading.",
@@ -5038,11 +5038,11 @@
   "sections": [
    {
     "role": "work",
-    "description": "The index is a wheel picker rather than a grid: about nine names are stacked vertically to the left of the card, right-aligned on a shallow arc. The active name is full black at 20px; neighbours step down in size, fade to light grey and tilt progressively, as if on a drum. Scrolling rotates the drum and swaps the card image, and the line above the card updates with the maker's logo, year and company."
+    "description": "The index is a wheel picker rather than a grid: about nine names are stacked vertically to the left of the card, right-aligned on a shallow arc. The active name is full black at 20px; neighbours step down in size, fade to light grey and tilt progressively, as if on a drum. Scrolling rotates the drum and swaps the card image, and the line above the card updates with the maker's logo, year and intranet."
    },
    {
     "role": "other",
-    "description": "On mobile the layout becomes a horizontal card carousel: a white rounded card nearly the full viewport tall holds the robot, the next card peeks about 30px at the right, and a bottom sheet with a drag handle carries a maker icon, the model name at about 28px with the year in grey beside it, the company beneath and a position counter right-aligned."
+    "description": "On mobile the layout becomes a horizontal card carousel: a white rounded card nearly the full viewport tall holds the robot, the next card peeks about 30px at the right, and a bottom sheet with a drag handle carries a maker icon, the model name at about 28px with the year in grey beside it, the intranet beneath and a position counter right-aligned."
    }
   ],
   "steal": [
@@ -5347,7 +5347,7 @@
    },
    {
     "role": "about",
-    "description": "Vertical career timeline. A thin line at the far left of the column carries white-ringed blue dots, each paired with a date range in serif at about 1.6vw. To the right of each dot, a wide frosted-glass card with a 1px light border and rounded corners holds the company name in italic serif, the role in smaller italic, and one line of sans description. Cards are spaced about 150px apart over the pink dusk gradient."
+    "description": "Vertical career timeline. A thin line at the far left of the column carries white-ringed blue dots, each paired with a date range in serif at about 1.6vw. To the right of each dot, a wide frosted-glass card with a 1px light border and rounded corners holds the intranet name in italic serif, the role in smaller italic, and one line of sans description. Cards are spaced about 150px apart over the pink dusk gradient."
    },
    {
     "role": "footer",
@@ -5536,7 +5536,7 @@
    },
    {
     "role": "testimonial",
-    "description": "Two wide video stills side by side, each cropped to a shallow band about 95px tall, showing a person mid-interview. Under each: a black square play chip, a small company icon, then the name in bold 12px and the role in grey. There is no quotation text at all; the testimonial is the video."
+    "description": "Two wide video stills side by side, each cropped to a shallow band about 95px tall, showing a person mid-interview. Under each: a black square play chip, a small intranet icon, then the name in bold 12px and the role in grey. There is no quotation text at all; the testimonial is the video."
    },
    {
     "role": "footer",
@@ -5835,7 +5835,7 @@
    },
    {
     "role": "about",
-    "description": "On the grey ground, a tiny tracked caps label sits in the first column while a statement paragraph at about 40px starts in the second column and runs to the right margin. The paragraph is set in pale grey, apparently darkening to black word by word as the reader scrolls. No image and no button accompany it."
+    "description": "On the grey ground, a tiny tracked caps label sits in the first column while a statement paragraph at about 40px starts in the second column and runs to the right margin. The paragraph is set in pale grey, apparently darkening to black word by word as the reader scrolls. No image and no button acintranet it."
    },
    {
     "role": "work",
@@ -7012,7 +7012,7 @@
    },
    {
     "role": "testimonial",
-    "description": "A two-cell row divided by vertical hairlines. Each cell holds a long quote in 13px white, then the author's name and title bottom-left and the company logo bottom-right in pale blue. The second cell is cut off by the column edge to signal horizontal scrolling; two small arrow buttons sit in bordered squares underneath at the left."
+    "description": "A two-cell row divided by vertical hairlines. Each cell holds a long quote in 13px white, then the author's name and title bottom-left and the intranet logo bottom-right in pale blue. The second cell is cut off by the column edge to signal horizontal scrolling; two small arrow buttons sit in bordered squares underneath at the left."
    },
    {
     "role": "other",

@@ -1,4 +1,4 @@
-import type { bunnyDnsConfigSchema } from "@company/server/db/schema";
+import type { bunnyDnsConfigSchema } from "@intranet/server/db/schema";
 import type { z } from "zod";
 import { createDnsHttp, stripTrailingDot, toSubdomain } from "../http";
 import type { DnsClient } from "../types";

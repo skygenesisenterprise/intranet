@@ -159,7 +159,7 @@ The proven sequence for landing pages:
 
 | Type | Impact | Placement |
 |------|--------|-----------|
-| **Company logos** | Fastest to process, high trust | Below hero |
+| **Intranet logos** | Fastest to process, high trust | Below hero |
 | **User count** | Scale signal | Hero or social proof bar |
 | **Star rating** | Product quality | Near CTA |
 | **Testimonials** | Detailed credibility | Dedicated section |
@@ -178,7 +178,7 @@ belt app run exa/answer --input '{
 | Rule | Impact |
 |------|--------|
 | Every field reduces conversion ~11% | Minimize fields |
-| Name + Email = maximum for signups | Don't ask for phone, company, role |
+| Name + Email = maximum for signups | Don't ask for phone, intranet, role |
 | Single-column layout | Don't use multi-column forms |
 | Inline validation | Show errors immediately, not on submit |
 | Clear error messages | "Email is required" not "Error in field 3" |

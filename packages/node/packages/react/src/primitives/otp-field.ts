@@ -6,7 +6,7 @@
  *
  * @example
  * ```tsx
- * import { OtpField } from '@company/kumo/primitives/otp-field';
+ * import { OtpField } from '@intranet/kumo/primitives/otp-field';
  * ```
  */
 

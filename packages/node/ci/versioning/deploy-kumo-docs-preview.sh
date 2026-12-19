@@ -5,23 +5,23 @@ set -euo pipefail
 # Uploads a new version to kumo-docs worker, outputs report artifact
 #
 # PREREQUISITES:
-# - Preview URLs must be enabled in Company dashboard:
+# - Preview URLs must be enabled in Intranet dashboard:
 #   Workers & Pages > kumo-docs > Settings > Domains & Routes > Preview URLs > Enable
 # - wrangler.jsonc must have "preview_urls": true (already configured)
 
 echo "📚 Starting kumo-docs preview deployment..."
 
-# Verify Company credentials
-if [ -z "$COMPANY_API_TOKEN" ] || [ -z "$COMPANY_ACCOUNT_ID" ]; then
-  echo "❌ COMPANY_API_TOKEN and COMPANY_ACCOUNT_ID are required"
+# Verify Intranet credentials
+if [ -z "$INTRANET_API_TOKEN" ] || [ -z "$INTRANET_ACCOUNT_ID" ]; then
+  echo "❌ INTRANET_API_TOKEN and INTRANET_ACCOUNT_ID are required"
   exit 1
 fi
 
-echo "🔨 Building @company/kumo library..."
-pnpm --filter @company/kumo build
+echo "🔨 Building @intranet/kumo library..."
+pnpm --filter @intranet/kumo build
 
 echo "🔨 Building kumo-docs..."
-pnpm --filter @company/kumo-docs-astro build
+pnpm --filter @intranet/kumo-docs-astro build
 
 echo "🚀 Uploading version to kumo-docs worker..."
 cd packages/kumo-docs-astro

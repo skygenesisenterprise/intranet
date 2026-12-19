@@ -1,5 +1,5 @@
-import { findUserById, IS_CLOUD } from "@company/server";
-import { getOrganizationOwnerId } from "@company/server/services/proprietary/sso";
+import { findUserById, IS_CLOUD } from "@intranet/server";
+import { getOrganizationOwnerId } from "@intranet/server/services/proprietary/sso";
 import Stripe from "stripe";
 import {
 	HOBBY_PRICE_ANNUAL_ID,

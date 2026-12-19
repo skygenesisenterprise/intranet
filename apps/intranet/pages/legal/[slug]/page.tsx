@@ -113,7 +113,7 @@ export default async function LegalPage({ params }: PageProps) {
 				title="Need a signed agreement?"
 				description="Contract, data-processing and procurement documents are provided by the sales team."
 				primary={{ href: "/contact-sales", label: "Contact sales" }}
-				secondary={{ href: "/company/contact", label: "Contact routes" }}
+				secondary={{ href: "/intranet/contact", label: "Contact routes" }}
 			/>
 		</>
 	);

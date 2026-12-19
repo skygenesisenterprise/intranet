@@ -24,7 +24,7 @@ export function processLogs(
 		.map((entry) => {
 			try {
 				const log: LogEntry = JSON.parse(entry);
-				if (log.ServiceName === "company-service-app@file") {
+				if (log.ServiceName === "intranet-service-app@file") {
 					return null;
 				}
 				const date = new Date(log.StartUTC);
@@ -99,9 +99,9 @@ export function parseRawConfig(
 			.compact()
 			.value();
 
-		// Filter out Company dashboard requests
+		// Filter out Intranet dashboard requests
 		parsedLogs = parsedLogs.filter(
-			(log) => log.ServiceName !== "company-service-app@file",
+			(log) => log.ServiceName !== "intranet-service-app@file",
 		);
 
 		// Apply date range filter if provided

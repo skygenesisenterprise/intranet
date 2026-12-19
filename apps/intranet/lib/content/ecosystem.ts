@@ -74,12 +74,12 @@ export const productCategories: NavCategory[] = [
 		href: "/products/compute-infrastructure",
 		products: [
 			{
-				name: "Company Cloud",
+				name: "Intranet Cloud",
 				description: "Cloud infrastructure platform",
 				family: "Zenth",
 			},
 			{
-				name: "Notploy",
+				name: "Intranet",
 				description: "Application deployment and hosting platform",
 			},
 			{
@@ -238,8 +238,8 @@ export type CataloguedProject = {
  * featured project always carries its real category and description.
  */
 export const featuredProjectNames = [
-	"Notploy",
-	"Company Cloud",
+	"Intranet",
+	"Intranet Cloud",
 	"Aether Identity",
 	"Aether Mail",
 	"Giteria",
@@ -302,7 +302,7 @@ export const introduction = {
 		},
 	],
 	links: [
-		{ href: "/company/about", label: "About Sky Genesis Enterprise" },
+		{ href: "/intranet/about", label: "About Sky Genesis Enterprise" },
 		{ href: "/products", label: "Explore the ecosystem" },
 	],
 } as const;
@@ -413,7 +413,7 @@ export const solutionPatterns: SolutionPattern[] = [
 		title: "Infrastructure management",
 		description:
 			"Cloud capacity, container tooling and an infrastructure operating system, for teams that run their own workloads.",
-		productNames: ["Company Cloud", "Nocker", "OblivionOS"],
+		productNames: ["Intranet Cloud", "Nocker", "OblivionOS"],
 		href: "/solutions/enterprise",
 		relationship: "Documented solution path",
 	},
@@ -422,7 +422,7 @@ export const solutionPatterns: SolutionPattern[] = [
 		title: "Application deployment",
 		description:
 			"A deployment platform paired with source hosting, for teams that ship from a repository.",
-		productNames: ["Notploy", "Giteria"],
+		productNames: ["Intranet", "Giteria"],
 		href: "/solutions/developers",
 		relationship: "Documented solution path",
 	},
@@ -677,7 +677,7 @@ export const partnershipsSection = {
 	stateLegend:
 		"Published state only. A relationship is listed once it is confirmed and named; an expressed interest is never shown as a partnership.",
 	links: [
-		{ href: "/company/partners", label: "Partnership routes" },
+		{ href: "/intranet/partners", label: "Partnership routes" },
 		{ href: "/infrastructure/partners", label: "Infrastructure providers" },
 	],
 } as const;
@@ -732,7 +732,7 @@ export const newsSection = {
 	eyebrow: "News and insights",
 	title: "Where the group publishes.",
 	description:
-		"Company and product communication is published through the newsroom, the blog and the repositories. This page does not generate announcements to fill a layout.",
+		"Intranet and product communication is published through the newsroom, the blog and the repositories. This page does not generate announcements to fill a layout.",
 	emptyState:
 		"No announcement is published here yet. When there is something to announce, it will appear in the newsroom and in the repository history first.",
 } as const;
@@ -740,8 +740,8 @@ export const newsSection = {
 export const newsDestinations = [
 	{
 		label: "Newsroom",
-		href: "/company/newsroom",
-		description: "Company and product announcements",
+		href: "/intranet/newsroom",
+		description: "Intranet and product announcements",
 		external: false,
 	},
 	{
@@ -758,7 +758,7 @@ export const newsDestinations = [
 	},
 	{
 		label: "Contact",
-		href: "/company/contact",
+		href: "/intranet/contact",
 		description: "Press and institutional enquiries",
 		external: false,
 	},
@@ -774,7 +774,7 @@ export const homeCta = {
 	description:
 		"Whether you are evaluating infrastructure, contributing to a project, or exploring a partnership, there is a route that matches the conversation.",
 	primary: { href: "/products", label: "Explore the ecosystem" },
-	secondary: { href: "/company/contact", label: "Work with us" },
+	secondary: { href: "/intranet/contact", label: "Work with us" },
 	tertiary: {
 		href: links.githubOrg,
 		label: "GitHub",

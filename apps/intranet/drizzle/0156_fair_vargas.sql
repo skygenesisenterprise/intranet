@@ -1,1 +1,1 @@
-ALTER TABLE "notification" ADD COLUMN "notployBackup" boolean DEFAULT false NOT NULL;
+ALTER TABLE "notification" ADD COLUMN "intranetBackup" boolean DEFAULT false NOT NULL;

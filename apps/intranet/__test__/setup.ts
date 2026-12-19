@@ -1,12 +1,12 @@
 import { vi } from "vitest";
 
 /**
- * Mock the DB module so tests that import from @company/server (barrel)
+ * Mock the DB module so tests that import from @intranet/server (barrel)
  * never open a real TCP connection to PostgreSQL (e.g. in CI where no DB runs).
  * Without this, loading the server barrel pulls in lib/auth and db, which
  * connect to localhost:5432 and cause ECONNREFUSED.
  */
-vi.mock("@company/server/db", () => {
+vi.mock("@intranet/server/db", () => {
 	const chain = () => chain;
 	chain.set = () => chain;
 	chain.where = () => chain;

@@ -6,7 +6,7 @@
  *
  * @example
  * ```tsx
- * import { Form } from '@company/kumo/primitives/form';
+ * import { Form } from '@intranet/kumo/primitives/form';
  * ```
  */
 

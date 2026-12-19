@@ -9,22 +9,22 @@ import {
 	runVolumeBackup,
 	scheduleVolumeBackup,
 	updateVolumeBackup,
-} from "@company/server";
-import { db } from "@company/server/db";
+} from "@intranet/server";
+import { db } from "@intranet/server/db";
 import {
 	createVolumeBackupSchema,
 	updateVolumeBackupSchema,
 	VOLUME_NAME_MESSAGE,
 	VOLUME_NAME_REGEX,
 	volumeBackups,
-} from "@company/server/db/schema";
-import { findDestinationById } from "@company/server/services/destination";
-import { checkServicePermissionAndAccess } from "@company/server/services/permission";
-import { findServerById } from "@company/server/services/server";
+} from "@intranet/server/db/schema";
+import { findDestinationById } from "@intranet/server/services/destination";
+import { checkServicePermissionAndAccess } from "@intranet/server/services/permission";
+import { findServerById } from "@intranet/server/services/server";
 import {
 	execAsyncRemote,
 	execAsyncStream,
-} from "@company/server/utils/process/execAsync";
+} from "@intranet/server/utils/process/execAsync";
 import { TRPCError } from "@trpc/server";
 import { observable } from "@trpc/server/observable";
 import { desc, eq } from "drizzle-orm";

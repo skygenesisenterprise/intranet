@@ -1,33 +1,33 @@
-import { addNotployNetworkToService } from "@company/server";
+import { addIntranetNetworkToService } from "@intranet/server";
 import { describe, expect, it } from "vitest";
 
-describe("addNotployNetworkToService", () => {
+describe("addIntranetNetworkToService", () => {
 	it("should add network to an empty array", () => {
-		const result = addNotployNetworkToService([]);
-		expect(result).toEqual(["notploy-network", "default"]);
+		const result = addIntranetNetworkToService([]);
+		expect(result).toEqual(["intranet-network", "default"]);
 	});
 
 	it("should not add duplicate network to an array", () => {
-		const result = addNotployNetworkToService(["notploy-network"]);
-		expect(result).toEqual(["notploy-network", "default"]);
+		const result = addIntranetNetworkToService(["intranet-network"]);
+		expect(result).toEqual(["intranet-network", "default"]);
 	});
 
 	it("should add network to an existing array with other networks", () => {
-		const result = addNotployNetworkToService(["other-network"]);
-		expect(result).toEqual(["other-network", "notploy-network", "default"]);
+		const result = addIntranetNetworkToService(["other-network"]);
+		expect(result).toEqual(["other-network", "intranet-network", "default"]);
 	});
 
 	it("should add network to an object if networks is an object", () => {
-		const result = addNotployNetworkToService({ "other-network": {} });
+		const result = addIntranetNetworkToService({ "other-network": {} });
 		expect(result).toEqual({
 			"other-network": {},
-			"notploy-network": {},
+			"intranet-network": {},
 			default: {},
 		});
 	});
 
 	it("should not duplicate default network when already present", () => {
-		const result = addNotployNetworkToService(["default", "notploy-network"]);
-		expect(result).toEqual(["default", "notploy-network"]);
+		const result = addIntranetNetworkToService(["default", "intranet-network"]);
+		expect(result).toEqual(["default", "intranet-network"]);
 	});
 });

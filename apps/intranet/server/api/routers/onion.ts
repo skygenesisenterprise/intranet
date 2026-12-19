@@ -10,8 +10,8 @@ import {
 	startOnionService,
 	stopOnionService,
 	updateOnionServiceDefinition,
-} from "@company/server";
-import { checkServicePermissionAndAccess } from "@company/server/services/permission";
+} from "@intranet/server";
+import { checkServicePermissionAndAccess } from "@intranet/server/services/permission";
 import { TRPCError } from "@trpc/server";
 import { createTRPCRouter, protectedProcedure } from "@/server/api/trpc";
 import { audit } from "@/server/api/utils/audit";

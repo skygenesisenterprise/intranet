@@ -2,21 +2,21 @@ import {
 	getIdentityProviderHealth,
 	listIdentityProviderDescriptors,
 	normalizeTrustedOrigin,
-} from "@company/server";
-import { IS_CLOUD } from "@company/server/constants";
-import { db } from "@company/server/db";
-import { ssoProvider, user } from "@company/server/db/schema";
-import { ssoProviderBodySchema } from "@company/server/db/schema/sso";
+} from "@intranet/server";
+import { IS_CLOUD } from "@intranet/server/constants";
+import { db } from "@intranet/server/db";
+import { ssoProvider, user } from "@intranet/server/db/schema";
+import { ssoProviderBodySchema } from "@intranet/server/db/schema/sso";
 import {
 	getOrganizationOwnerId,
 	requestToHeaders,
-} from "@company/server/index";
-import { auth } from "@company/server/lib/auth";
-import { invalidateTrustedOriginsCache } from "@company/server/services/admin";
+} from "@intranet/server/index";
+import { auth } from "@intranet/server/lib/auth";
+import { invalidateTrustedOriginsCache } from "@intranet/server/services/admin";
 import {
 	getWebServerSettings,
 	updateWebServerSettings,
-} from "@company/server/services/web-server-settings";
+} from "@intranet/server/services/web-server-settings";
 import { TRPCError } from "@trpc/server";
 import { and, asc, eq, isNotNull } from "drizzle-orm";
 import { nanoid } from "nanoid";
@@ -114,7 +114,7 @@ function preserveStoredSsoConfig<T>(stored: string | null, updated: T): T {
 export const ssoRouter = createTRPCRouter({
 	/**
 	 * Whether the instance offers SSO sign-in. SSO is available on both
-	 * Notploy Cloud and self-hosted Notploy, so this is always true. Kept as an
+	 * Intranet Cloud and self-hosted Intranet, so this is always true. Kept as an
 	 * endpoint because the public API/SDK/CLI/MCP surface references it.
 	 */
 	showSignInWithSSO: publicProcedure.query(() => true),

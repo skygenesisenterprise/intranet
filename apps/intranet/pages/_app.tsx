@@ -1,6 +1,6 @@
 import type { AppProps } from "next/app";
 import { Inter, Lexend } from "next/font/google";
-import "@company/react/styles.css";
+import "@intranet/react/styles.css";
 import "@/styles/tailwind.css";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";

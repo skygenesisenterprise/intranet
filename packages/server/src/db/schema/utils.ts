@@ -1,5 +1,5 @@
-import { decryptValue, encryptValue } from "@company/server/lib/encryption";
-import { generatePassword } from "@company/server/templates";
+import { decryptValue, encryptValue } from "@intranet/server/lib/encryption";
+import { generatePassword } from "@intranet/server/templates";
 import { faker } from "@faker-js/faker";
 import { customType } from "drizzle-orm/pg-core";
 import { customAlphabet } from "nanoid";

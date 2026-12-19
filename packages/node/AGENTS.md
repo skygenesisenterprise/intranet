@@ -4,7 +4,7 @@
 
 ## OVERVIEW
 
-Company's React component library (`@company/kumo`). pnpm monorepo: component library (Base UI + Tailwind v4), Astro docs site, Figma plugin, screenshot worker. ESM-only, Node 24+.
+Intranet's React component library (`@intranet/kumo`). pnpm monorepo: component library (Base UI + Tailwind v4), Astro docs site, Figma plugin, screenshot worker. ESM-only, Node 24+.
 
 ## STRUCTURE
 
@@ -58,13 +58,13 @@ kumo/
 
 ### Components
 
-- **Scaffold new**: `pnpm --filter @company/kumo new:component` (never create manually)
+- **Scaffold new**: `pnpm --filter @intranet/kumo new:component` (never create manually)
 - **Registry first**: Always check `component-registry.json` before using/modifying a component
 - See `packages/kumo/AGENTS.md` for component conventions (variants, forwardRef, displayName)
 
 ### Imports
 
-- **No cross-package relative imports**: Use `@company/kumo` not `../../kumo/src/...` (lint-enforced)
+- **No cross-package relative imports**: Use `@intranet/kumo` not `../../kumo/src/...` (lint-enforced)
 - **ESM-only**: `"type": "module"` throughout. No CJS.
 
 ### Changesets
@@ -116,10 +116,10 @@ pnpm typecheck                                    # TypeScript check all package
 pnpm changeset                                    # Create changeset (required for kumo changes)
 
 # Package-specific (see child AGENTS.md for full lists)
-pnpm --filter @company/kumo build              # Build library
-pnpm --filter @company/kumo test               # Vitest
-pnpm --filter @company/kumo codegen:registry   # Regenerate component-registry
-pnpm --filter @company/kumo-figma build        # Build Figma plugin
+pnpm --filter @intranet/kumo build              # Build library
+pnpm --filter @intranet/kumo test               # Vitest
+pnpm --filter @intranet/kumo codegen:registry   # Regenerate component-registry
+pnpm --filter @intranet/kumo-figma build        # Build Figma plugin
 ```
 
 ## BUILD PIPELINE
@@ -158,7 +158,7 @@ The [global Vite+ CLI](https://viteplus.dev/) is optional but recommended for co
 
 - **NEVER commit** Figma tokens, npm tokens, or API keys
 - `.env` files are gitignored
-- `wrangler.jsonc` contains Company account IDs (not secret but don't expose)
+- `wrangler.jsonc` contains Intranet account IDs (not secret but don't expose)
 
 ## NOTES
 

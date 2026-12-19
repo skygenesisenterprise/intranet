@@ -1,11 +1,11 @@
-import { db } from "@company/server/db";
+import { db } from "@intranet/server/db";
 import {
 	account,
 	apikey,
 	invitation,
 	member,
 	user,
-} from "@company/server/db/schema";
+} from "@intranet/server/db/schema";
 import { TRPCError } from "@trpc/server";
 import * as bcrypt from "bcrypt";
 import { and, eq } from "drizzle-orm";

@@ -12,7 +12,7 @@ const PRIMARY_LABELS = [
 	"Solutions",
 	"Developers",
 	"Resources",
-	"Company",
+	"Intranet",
 ];
 
 const CATEGORY_IDS = [

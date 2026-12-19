@@ -1,4 +1,4 @@
-import { Badge, Link } from "@company/kumo";
+import { Badge, Link } from "@intranet/kumo";
 import { CheckCircleIcon } from "@phosphor-icons/react";
 
 export function BadgeSemanticVariantsDemo() {

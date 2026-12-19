@@ -3255,8 +3255,8 @@
           "notNull": true,
           "default": false
         },
-        "notployRestart": {
-          "name": "notployRestart",
+        "intranetRestart": {
+          "name": "intranetRestart",
           "type": "boolean",
           "primaryKey": false,
           "notNull": true,

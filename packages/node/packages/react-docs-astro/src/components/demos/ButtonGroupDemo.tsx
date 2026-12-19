@@ -1,4 +1,4 @@
-import { Button, ButtonGroup, DropdownMenu } from "@company/kumo";
+import { Button, ButtonGroup, DropdownMenu } from "@intranet/kumo";
 import { CaretDownIcon } from "@phosphor-icons/react";
 
 /**

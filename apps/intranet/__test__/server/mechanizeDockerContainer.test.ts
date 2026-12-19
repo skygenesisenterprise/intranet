@@ -1,5 +1,5 @@
-import type { ApplicationNested } from "@company/server/utils/builders";
-import { mechanizeDockerContainer } from "@company/server/utils/builders";
+import type { ApplicationNested } from "@intranet/server/utils/builders";
+import { mechanizeDockerContainer } from "@intranet/server/utils/builders";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 type MockCreateServiceOptions = {
@@ -31,7 +31,7 @@ const { inspectMock, getServiceMock, createServiceMock, getRemoteDockerMock } =
 		};
 	});
 
-vi.mock("@company/server/utils/servers/remote-docker", () => ({
+vi.mock("@intranet/server/utils/servers/remote-docker", () => ({
 	getRemoteDocker: getRemoteDockerMock,
 }));
 

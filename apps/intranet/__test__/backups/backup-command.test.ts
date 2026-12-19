@@ -1,5 +1,5 @@
-import type { BackupSchedule } from "@company/server/services/backup";
-import { getBackupCommand } from "@company/server/utils/backups/utils";
+import type { BackupSchedule } from "@intranet/server/services/backup";
+import { getBackupCommand } from "@intranet/server/utils/backups/utils";
 import { describe, expect, it } from "vitest";
 
 const buildBackup = (

@@ -8,7 +8,7 @@ import {
 	getRemoteDocker,
 	getSwarmNodes,
 	IS_CLOUD,
-} from "@company/server";
+} from "@intranet/server";
 import { TRPCError } from "@trpc/server";
 import type Dockerode from "dockerode";
 import { z } from "zod";

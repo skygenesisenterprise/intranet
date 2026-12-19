@@ -33,16 +33,16 @@ import {
 	isManagedCloud,
 	updateProjectById,
 	updateUser,
-} from "@company/server";
-import { db } from "@company/server/db";
+} from "@intranet/server";
+import { db } from "@intranet/server/db";
 import {
 	addNewEnvironment,
 	addNewProject,
 	checkPermission,
 	checkProjectAccess,
 	findMemberByUserId,
-} from "@company/server/services/permission";
-import { serviceColumns } from "@company/server/services/project";
+} from "@intranet/server/services/permission";
+import { serviceColumns } from "@intranet/server/services/project";
 import { TRPCError } from "@trpc/server";
 import { and, desc, eq, ilike, or, sql } from "drizzle-orm";
 import type { AnyPgColumn } from "drizzle-orm/pg-core";

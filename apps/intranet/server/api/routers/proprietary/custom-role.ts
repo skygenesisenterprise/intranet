@@ -1,11 +1,11 @@
-import { db } from "@company/server/db";
+import { db } from "@intranet/server/db";
 import {
 	member,
 	organization,
 	organizationRole,
 	user,
-} from "@company/server/db/schema";
-import { statements } from "@company/server/lib/access-control";
+} from "@intranet/server/db/schema";
+import { statements } from "@intranet/server/lib/access-control";
 import { TRPCError } from "@trpc/server";
 import { and, count, eq } from "drizzle-orm";
 import { z } from "zod";

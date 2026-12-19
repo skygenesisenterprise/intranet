@@ -1,0 +1,13 @@
+http:
+  routers:
+    intranet-router-app:
+      rule: Host(`intranet.docker.localhost`) && PathPrefix(`/`)
+      service: intranet-service-app
+      entryPoints:
+        - web
+  services:
+    intranet-service-app:
+      loadBalancer:
+        servers:
+          - url: http://intranet:3000
+        passHostHeader: true

@@ -14,16 +14,16 @@ import {
 	removeDeployment,
 	resolveServicePath,
 	updateDeploymentStatus,
-} from "@company/server";
-import { db } from "@company/server/db";
+} from "@intranet/server";
+import { db } from "@intranet/server/db";
 import {
 	checkServicePermissionAndAccess,
 	findMemberByUserId,
-} from "@company/server/services/permission";
+} from "@intranet/server/services/permission";
 import {
 	findServerById,
 	getAccessibleServerIds,
-} from "@company/server/services/server";
+} from "@intranet/server/services/server";
 import { TRPCError } from "@trpc/server";
 import { desc, eq } from "drizzle-orm";
 import { z } from "zod";

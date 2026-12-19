@@ -9,7 +9,7 @@ import Link from "next/link";
 export const metadata: Metadata = pageMetadata({
 	title: "Contact sales",
 	description:
-		"Discuss capacity, private infrastructure, enterprise terms or partner-delivered services with the Company sales team.",
+		"Discuss capacity, private infrastructure, enterprise terms or partner-delivered services with the Intranet sales team.",
 	path: "/contact-sales",
 });
 
@@ -50,10 +50,10 @@ export default function ContactSalesPage() {
 							<p className="mt-2 text-muted-foreground">
 								If the form is unavailable in this deployment, write to{" "}
 								<a
-									href="mailto:sales@company.com"
+									href="mailto:sales@intranet.com"
 									className="text-foreground underline underline-offset-4"
 								>
-									sales@company.com
+									sales@intranet.com
 								</a>
 								.
 							</p>
@@ -62,7 +62,7 @@ export default function ContactSalesPage() {
 							<h2 className="font-semibold">Other routes</h2>
 							<ul className="mt-2 space-y-1.5 text-muted-foreground">
 								<li>
-									<Link href="/company/contact" className="underline underline-offset-4 hover:text-foreground">
+									<Link href="/intranet/contact" className="underline underline-offset-4 hover:text-foreground">
 										All contact routes
 									</Link>
 								</li>

@@ -1,7 +1,7 @@
 import { join } from "node:path";
-import { paths } from "@company/server/constants";
-import { db } from "@company/server/db";
-import { type apiCreatePatch, patch } from "@company/server/db/schema";
+import { paths } from "@intranet/server/constants";
+import { db } from "@intranet/server/db";
+import { type apiCreatePatch, patch } from "@intranet/server/db/schema";
 import { TRPCError } from "@trpc/server";
 import { and, eq } from "drizzle-orm";
 import type { z } from "zod";

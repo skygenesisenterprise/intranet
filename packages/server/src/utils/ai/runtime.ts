@@ -281,7 +281,7 @@ const isPrivateHostname = (hostname: string) => {
 };
 
 /**
- * Validate an endpoint before Company stores it or sends a request.
+ * Validate an endpoint before Intranet stores it or sends a request.
  *
  * Self-hosted installations legitimately target private networks and local
  * Ollama instances, so private ranges are allowed by default. Cloud must pass

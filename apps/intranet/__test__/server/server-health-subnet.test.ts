@@ -1,4 +1,4 @@
-import { getSubnetCapacity } from "@company/server/services/server-health";
+import { getSubnetCapacity } from "@intranet/server/services/server-health";
 import { describe, expect, test } from "vitest";
 
 describe("getSubnetCapacity", () => {

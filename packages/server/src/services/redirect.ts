@@ -1,10 +1,10 @@
-import { db } from "@company/server/db";
-import { type apiCreateRedirect, redirects } from "@company/server/db/schema";
+import { db } from "@intranet/server/db";
+import { type apiCreateRedirect, redirects } from "@intranet/server/db/schema";
 import {
 	createRedirectMiddleware,
 	removeRedirectMiddleware,
 	updateRedirectMiddleware,
-} from "@company/server/utils/traefik/redirect";
+} from "@intranet/server/utils/traefik/redirect";
 import { TRPCError } from "@trpc/server";
 import { eq } from "drizzle-orm";
 import type { z } from "zod";

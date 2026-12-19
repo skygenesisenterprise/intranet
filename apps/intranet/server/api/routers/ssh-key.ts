@@ -4,8 +4,8 @@ import {
 	generateSSHKey,
 	removeSSHKeyById,
 	updateSSHKeyById,
-} from "@company/server";
-import { db } from "@company/server/db";
+} from "@intranet/server";
+import { db } from "@intranet/server/db";
 import { TRPCError } from "@trpc/server";
 import { desc, eq } from "drizzle-orm";
 import {

@@ -1,4 +1,4 @@
-import { SkeletonLine } from "@company/kumo";
+import { SkeletonLine } from "@intranet/kumo";
 import type { ReactNode } from "react";
 
 export function SkeletonLineDemo() {

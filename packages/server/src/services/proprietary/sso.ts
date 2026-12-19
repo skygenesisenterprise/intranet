@@ -1,5 +1,5 @@
-import { db } from "@company/server/db";
-import { organization } from "@company/server/db/schema";
+import { db } from "@intranet/server/db";
+import { organization } from "@intranet/server/db/schema";
 import { eq } from "drizzle-orm";
 
 export const getSSOProviders = async () => {

@@ -5,11 +5,11 @@ import type { ContainerCreateOptions, CreateServiceOptions } from "dockerode";
 import { getGatewayErrorPageConfig } from "../gateway-errors/config";
 import { getRemoteDocker } from "../utils/servers/remote-docker";
 
-export const GATEWAY_ERRORS_RESOURCE_NAME = "company-gateway-errors";
+export const GATEWAY_ERRORS_RESOURCE_NAME = "intranet-gateway-errors";
 export const GATEWAY_ERRORS_INTERNAL_PORT = 8080;
-export const GATEWAY_ERRORS_NETWORK = "company-network";
+export const GATEWAY_ERRORS_NETWORK = "intranet-network";
 
-const DEFAULT_IMAGE = "ghcr.io/skygenesisenterprise/company:latest";
+const DEFAULT_IMAGE = "ghcr.io/skygenesisenterprise/intranet:latest";
 const DEFAULT_VERSION_TAG = "latest";
 
 type Docker = Awaited<ReturnType<typeof getRemoteDocker>>;
@@ -59,18 +59,18 @@ export const getGatewayErrorsImage = async (
 	serverId: string | undefined,
 	env: Record<string, string | undefined>,
 ): Promise<string> => {
-	const explicit = env.COMPANY_GATEWAY_ERRORS_IMAGE?.trim();
+	const explicit = env.INTRANET_GATEWAY_ERRORS_IMAGE?.trim();
 	if (explicit) return explicit;
 
 	const runningImage = await resolveRunningImage(docker, serverId);
 	if (runningImage) return runningImage;
 
-	const configuredImage = env.COMPANY_IMAGE?.trim();
+	const configuredImage = env.INTRANET_IMAGE?.trim();
 	if (configuredImage) {
 		if (hasImageTag(configuredImage)) return configuredImage;
 		const version =
-			env.COMPANY_VERSION?.trim() ||
-			env.COMPANY_VERSION_TAG?.trim() ||
+			env.INTRANET_VERSION?.trim() ||
+			env.INTRANET_VERSION_TAG?.trim() ||
 			DEFAULT_VERSION_TAG;
 		return `${configuredImage}:${version}`;
 	}
@@ -83,24 +83,24 @@ export const buildGatewayErrorsEnv = (
 ): string[] => {
 	const config = getGatewayErrorPageConfig(env);
 	const values: Record<string, string> = {
-		COMPANY_GATEWAY_BRAND_NAME: config.brandName,
-		COMPANY_GATEWAY_LOCALE: config.locale,
-		COMPANY_GATEWAY_PORT: String(GATEWAY_ERRORS_INTERNAL_PORT),
+		INTRANET_GATEWAY_BRAND_NAME: config.brandName,
+		INTRANET_GATEWAY_LOCALE: config.locale,
+		INTRANET_GATEWAY_PORT: String(GATEWAY_ERRORS_INTERNAL_PORT),
 		IS_CLOUD: config.isCloud ? "true" : "false",
 	};
-	if (config.docsUrl) values.COMPANY_GATEWAY_DOCS_URL = config.docsUrl;
-	if (config.statusUrl) values.COMPANY_GATEWAY_STATUS_URL = config.statusUrl;
+	if (config.docsUrl) values.INTRANET_GATEWAY_DOCS_URL = config.docsUrl;
+	if (config.statusUrl) values.INTRANET_GATEWAY_STATUS_URL = config.statusUrl;
 	if (config.supportUrl) {
-		values.COMPANY_GATEWAY_SUPPORT_URL = config.supportUrl;
+		values.INTRANET_GATEWAY_SUPPORT_URL = config.supportUrl;
 	}
 	return Object.entries(values).map(([key, value]) => `${key}=${value}`);
 };
 
 const readGatewayErrorsScript = (): string | null => {
 	const candidates = [
-		process.env.COMPANY_GATEWAY_ERRORS_SCRIPT_PATH,
+		process.env.INTRANET_GATEWAY_ERRORS_SCRIPT_PATH,
 		path.join(process.cwd(), "dist/gateway-errors-server.cjs"),
-		path.join(process.cwd(), "apps/company/dist/gateway-errors-server.cjs"),
+		path.join(process.cwd(), "apps/intranet/dist/gateway-errors-server.cjs"),
 	].filter((candidate): candidate is string => Boolean(candidate));
 
 	for (const candidate of candidates) {
@@ -114,12 +114,12 @@ const readGatewayErrorsScript = (): string | null => {
 const resolveGatewayErrorsCommand = (
 	env: Record<string, string | undefined>,
 ): GatewayErrorsCommand | null => {
-	const customCommand = env.COMPANY_GATEWAY_ERRORS_COMMAND?.trim();
+	const customCommand = env.INTRANET_GATEWAY_ERRORS_COMMAND?.trim();
 	if (customCommand) {
 		return {
 			entrypoint: ["/bin/sh", "-lc"],
 			args: [customCommand],
-			workingDir: env.COMPANY_GATEWAY_ERRORS_WORKDIR?.trim() || undefined,
+			workingDir: env.INTRANET_GATEWAY_ERRORS_WORKDIR?.trim() || undefined,
 		};
 	}
 
@@ -134,7 +134,7 @@ const resolveGatewayErrorsCommand = (
 
 const detectTraefikMode = async (docker: Docker): Promise<TraefikMode> => {
 	try {
-		await docker.getService("company-traefik").inspect();
+		await docker.getService("intranet-traefik").inspect();
 		return "service";
 	} catch {
 		return "standalone";
@@ -200,7 +200,7 @@ const upsertContainer = async (
 		Env: env,
 		Labels: {
 			"traefik.enable": "false",
-			"company.gateway-errors": "true",
+			"intranet.gateway-errors": "true",
 		},
 		NetworkingConfig: {
 			EndpointsConfig: {
@@ -227,7 +227,7 @@ const upsertService = async (
 	const settings: CreateServiceOptions = {
 		Name: GATEWAY_ERRORS_RESOURCE_NAME,
 		Labels: {
-			"company.gateway-errors": "true",
+			"intranet.gateway-errors": "true",
 		},
 		TaskTemplate: {
 			ContainerSpec: {

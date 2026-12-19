@@ -1,9 +1,9 @@
-import { db } from "@company/server/db";
+import { db } from "@intranet/server/db";
 import type {
 	AuditAction,
 	AuditResourceType,
-} from "@company/server/db/schema";
-import { auditLog } from "@company/server/db/schema";
+} from "@intranet/server/db/schema";
+import { auditLog } from "@intranet/server/db/schema";
 import { and, asc, desc, eq, gte, ilike, lte, or } from "drizzle-orm";
 
 export type { AuditAction, AuditResourceType };

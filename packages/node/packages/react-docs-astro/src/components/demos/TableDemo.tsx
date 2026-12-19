@@ -5,7 +5,7 @@ import {
   DropdownMenu,
   LayerCard,
   Table,
-} from "@company/kumo";
+} from "@intranet/kumo";
 import {
   DotsThree,
   EnvelopeSimple,
@@ -25,13 +25,13 @@ const emailData = [
   {
     id: "2",
     subject: "New Job Offer",
-    from: "Company",
+    from: "Intranet",
     date: "10 minutes ago",
   },
   {
     id: "3",
     subject: "Daily Email Digest",
-    from: "Company",
+    from: "Intranet",
     date: "1 hour ago",
     tags: ["promotion"],
   },

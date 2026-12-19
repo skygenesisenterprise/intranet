@@ -96,7 +96,7 @@ export const mariadb = pgTable("mariadb", {
 		onDelete: "cascade",
 	}),
 	networkIds: text("networkIds").array().default([]),
-	detachCompanyNetwork: boolean("detachCompanyNetwork")
+	detachIntranetNetwork: boolean("detachIntranetNetwork")
 		.notNull()
 		.default(false),
 });
@@ -160,7 +160,7 @@ const createSchema = createInsertSchema(mariadb, {
 	endpointSpecSwarm: EndpointSpecSwarmSchema.nullable(),
 	ulimitsSwarm: UlimitsSwarmSchema.nullable(),
 	networkIds: z.array(z.string()).optional(),
-	detachCompanyNetwork: z.boolean().optional(),
+	detachIntranetNetwork: z.boolean().optional(),
 });
 
 export const apiCreateMariaDB = createSchema.pick({

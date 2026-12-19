@@ -1,4 +1,4 @@
-import { findGiteaById } from "@company/server";
+import { findGiteaById } from "@intranet/server";
 import type { NextApiResponse } from "next";
 
 export interface Gitea {

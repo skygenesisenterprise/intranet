@@ -4,8 +4,8 @@ import {
 	MAX_AUDIENCE_EVENTS_PER_REQUEST,
 	MAX_AUDIENCE_PAYLOAD_BYTES,
 	normalizeAudienceEvents,
-} from "@company/server/utils/traffic/audience";
-import { isAudienceOriginAllowed } from "@company/server/services/traffic";
+} from "@intranet/server/utils/traffic/audience";
+import { isAudienceOriginAllowed } from "@intranet/server/services/traffic";
 import { describe, expect, it } from "vitest";
 
 const pageview = (overrides: Record<string, unknown> = {}) => ({
@@ -13,7 +13,7 @@ const pageview = (overrides: Record<string, unknown> = {}) => ({
 	path: "/pricing",
 	sessionId: "session-1",
 	visitorId: "visitor-1",
-	referrer: "https://www.google.com/search?q=notploy",
+	referrer: "https://www.google.com/search?q=intranet",
 	timestamp: "2026-10-12T09:00:00.000Z",
 	...overrides,
 });
@@ -87,7 +87,7 @@ describe("audience payload validation", () => {
 describe("normalizeAudienceEvents", () => {
 	const options = {
 		now: new Date("2026-10-12T09:00:30.000Z"),
-		siteHost: "notploy.com",
+		siteHost: "intranet.com",
 	};
 
 	it("normalises a page view", () => {
@@ -105,7 +105,7 @@ describe("normalizeAudienceEvents", () => {
 
 	it("drops an internal referrer instead of counting the site as its own source", () => {
 		const parsed = audienceIngestPayloadSchema.parse(
-			payload([pageview({ referrer: "https://notploy.com/docs?token=1" })]),
+			payload([pageview({ referrer: "https://intranet.com/docs?token=1" })]),
 		);
 		expect(normalizeAudienceEvents(parsed, options)[0]?.referrerHost).toBe("");
 	});
@@ -139,16 +139,16 @@ describe("isAudienceOriginAllowed", () => {
 	it("accepts the property domain and its sub-domains by default", () => {
 		expect(
 			isAudienceOriginAllowed({
-				origin: "https://notploy.com",
+				origin: "https://intranet.com",
 				allowedOrigins: undefined,
-				propertyDomain: "notploy.com",
+				propertyDomain: "intranet.com",
 			}),
 		).toBe(true);
 		expect(
 			isAudienceOriginAllowed({
-				origin: "https://www.notploy.com",
+				origin: "https://www.intranet.com",
 				allowedOrigins: undefined,
-				propertyDomain: "notploy.com",
+				propertyDomain: "intranet.com",
 			}),
 		).toBe(true);
 	});
@@ -158,14 +158,14 @@ describe("isAudienceOriginAllowed", () => {
 			isAudienceOriginAllowed({
 				origin: "https://evil.example.com",
 				allowedOrigins: undefined,
-				propertyDomain: "notploy.com",
+				propertyDomain: "intranet.com",
 			}),
 		).toBe(false);
 		expect(
 			isAudienceOriginAllowed({
 				origin: "not-an-origin",
 				allowedOrigins: undefined,
-				propertyDomain: "notploy.com",
+				propertyDomain: "intranet.com",
 			}),
 		).toBe(false);
 	});
@@ -173,16 +173,16 @@ describe("isAudienceOriginAllowed", () => {
 	it("honours an explicit allow-list, including sub-domain look-alikes", () => {
 		expect(
 			isAudienceOriginAllowed({
-				origin: "https://docs.notploy.com",
-				allowedOrigins: ["docs.notploy.com"],
-				propertyDomain: "notploy.com",
+				origin: "https://docs.intranet.com",
+				allowedOrigins: ["docs.intranet.com"],
+				propertyDomain: "intranet.com",
 			}),
 		).toBe(true);
 		expect(
 			isAudienceOriginAllowed({
-				origin: "https://notploy.com",
-				allowedOrigins: ["docs.notploy.com"],
-				propertyDomain: "notploy.com",
+				origin: "https://intranet.com",
+				allowedOrigins: ["docs.intranet.com"],
+				propertyDomain: "intranet.com",
 			}),
 		).toBe(false);
 	});
@@ -191,8 +191,8 @@ describe("isAudienceOriginAllowed", () => {
 		expect(
 			isAudienceOriginAllowed({
 				origin: undefined,
-				allowedOrigins: ["docs.notploy.com"],
-				propertyDomain: "notploy.com",
+				allowedOrigins: ["docs.intranet.com"],
+				propertyDomain: "intranet.com",
 			}),
 		).toBe(true);
 	});

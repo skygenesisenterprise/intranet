@@ -1,4 +1,4 @@
-import { Link } from "@company/react";
+import { Link } from "@intranet/react";
 import { Container } from "@/components/Container";
 import { partnershipsSection } from "@/lib/content/ecosystem";
 import { SectionIntro } from "./SectionIntro";

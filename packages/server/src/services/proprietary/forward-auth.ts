@@ -1,11 +1,11 @@
-import { IS_CLOUD } from "@company/server/constants";
-import { db } from "@company/server/db";
+import { IS_CLOUD } from "@intranet/server/constants";
+import { db } from "@intranet/server/db";
 import {
 	forwardAuthSettings,
 	server,
 	ssoProvider,
-} from "@company/server/db/schema";
-import { checkServicePermissionAndAccess } from "@company/server/services/permission";
+} from "@intranet/server/db/schema";
+import { checkServicePermissionAndAccess } from "@intranet/server/services/permission";
 import {
 	deriveBaseDomain,
 	deriveCookieSecret,
@@ -14,13 +14,13 @@ import {
 	isForwardAuthRunning,
 	removeForwardAuth,
 	setupForwardAuth,
-} from "@company/server/setup/forward-auth-setup";
-import { manageDomain } from "@company/server/utils/traefik/domain";
+} from "@intranet/server/setup/forward-auth-setup";
+import { manageDomain } from "@intranet/server/utils/traefik/domain";
 import {
 	manageForwardAuthDomain,
 	removeForwardAuthDomain,
 	removeForwardAuthMiddleware,
-} from "@company/server/utils/traefik/forward-auth";
+} from "@intranet/server/utils/traefik/forward-auth";
 import { TRPCError } from "@trpc/server";
 import { and, asc, desc, eq, isNotNull, isNull } from "drizzle-orm";
 import { findApplicationById } from "../application";
@@ -264,7 +264,7 @@ export const getForwardAuthServerStatus = async (organizationId: string) => {
 			: [
 					{
 						serverId: null,
-						name: "Company Server (local)",
+						name: "Intranet Server (local)",
 						ipAddress: null,
 					},
 				]),

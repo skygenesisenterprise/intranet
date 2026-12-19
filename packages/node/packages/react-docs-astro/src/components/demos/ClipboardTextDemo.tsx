@@ -1,4 +1,4 @@
-import { ClipboardText } from "@company/kumo";
+import { ClipboardText } from "@intranet/kumo";
 
 export function ClipboardTextBasicDemo() {
   return <ClipboardText text="0c239dd2" />;

@@ -1,15 +1,15 @@
-import { IS_CLOUD } from "@company/server/constants";
+import { IS_CLOUD } from "@intranet/server/constants";
 import {
 	apiCreateAi,
 	apiSaveAiCustomProviders,
 	apiUpdateAi,
 	deploySuggestionSchema,
-} from "@company/server/db/schema/ai";
+} from "@intranet/server/db/schema/ai";
 import {
 	createDomain,
 	createMount,
 	findEnvironmentById,
-} from "@company/server/index";
+} from "@intranet/server/index";
 import {
 	deleteAiSettings,
 	findAiSettingById,
@@ -21,23 +21,23 @@ import {
 	suggestVariants,
 	testAiConnectionForSetting,
 	toAiSettingView,
-} from "@company/server/services/ai";
-import { createComposeByTemplate } from "@company/server/services/compose";
-import { validateDeploymentTarget } from "@company/server/services/deployment-target";
+} from "@intranet/server/services/ai";
+import { createComposeByTemplate } from "@intranet/server/services/compose";
+import { validateDeploymentTarget } from "@intranet/server/services/deployment-target";
 import {
 	addNewService,
 	checkServiceAccess,
-} from "@company/server/services/permission";
-import { findProjectById } from "@company/server/services/project";
+} from "@intranet/server/services/permission";
+import { findProjectById } from "@intranet/server/services/project";
 import {
 	getAiProviderLabel,
 	getModelCapabilities,
 	resolveAiProviderId,
-} from "@company/server/utils/ai/contracts";
+} from "@intranet/server/utils/ai/contracts";
 import {
 	generateAiText,
 	normalizeAiError,
-} from "@company/server/utils/ai/runtime";
+} from "@intranet/server/utils/ai/runtime";
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
 import { slugify } from "@/lib/slug";

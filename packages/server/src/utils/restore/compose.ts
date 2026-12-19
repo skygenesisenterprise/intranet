@@ -1,6 +1,6 @@
-import type { apiRestoreBackup } from "@company/server/db/schema";
-import type { Compose } from "@company/server/services/compose";
-import type { Destination } from "@company/server/services/destination";
+import type { apiRestoreBackup } from "@intranet/server/db/schema";
+import type { Compose } from "@intranet/server/services/compose";
+import type { Destination } from "@intranet/server/services/destination";
 import { quote } from "shell-quote";
 import type { z } from "zod";
 import { getS3Credentials } from "../backups/utils";

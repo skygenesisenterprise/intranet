@@ -1,5 +1,5 @@
-import { db } from "@company/server/db";
-import { operationalEvents } from "@company/server/db/schema";
+import { db } from "@intranet/server/db";
+import { operationalEvents } from "@intranet/server/db/schema";
 import { TRPCError } from "@trpc/server";
 import {
 	and,

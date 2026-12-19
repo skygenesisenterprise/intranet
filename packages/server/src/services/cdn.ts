@@ -28,9 +28,9 @@ const isIPInCIDR = (ip: string, cidr: string): boolean => {
 	return (ipInt & mask) === (networkInt & mask);
 };
 
-// Company IP ranges
-// https://github.com/skygenesisenterprise/company
-const COMPANY_IP_RANGES = [
+// Intranet IP ranges
+// https://github.com/skygenesisenterprise/intranet
+const INTRANET_IP_RANGES = [
 	"173.245.48.0/20",
 	"103.21.244.0/22",
 	"103.22.200.0/22",
@@ -642,12 +642,12 @@ const ARVANCLOUD_IP_RANGES = [
 
 const CDN_PROVIDERS: CDNProvider[] = [
 	{
-		name: "company",
-		displayName: "Company",
+		name: "intranet",
+		displayName: "Intranet",
 		checkIp: (ip: string) =>
-			COMPANY_IP_RANGES.some((range) => isIPInCIDR(ip, range)),
+			INTRANET_IP_RANGES.some((range) => isIPInCIDR(ip, range)),
 		warningMessage:
-			"Domain is behind Company - actual IP is masked by Company proxy",
+			"Domain is behind Intranet - actual IP is masked by Intranet proxy",
 	},
 	{
 		name: "bunnycdn",

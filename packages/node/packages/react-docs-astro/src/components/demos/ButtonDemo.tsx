@@ -1,4 +1,4 @@
-import { Button, LinkButton } from "@company/kumo";
+import { Button, LinkButton } from "@intranet/kumo";
 import { ArrowSquareOutIcon, PlusIcon } from "@phosphor-icons/react";
 
 export function ButtonBasicDemo() {
@@ -138,12 +138,12 @@ export function ButtonLinkAsButtonDemo() {
         Read Link docs
       </LinkButton>
       <LinkButton
-        href="https://github.com/skygenesisenterprise/company"
+        href="https://github.com/skygenesisenterprise/intranet"
         variant="ghost"
         icon={ArrowSquareOutIcon}
         external
       >
-        Company Docs
+        Intranet Docs
       </LinkButton>
     </div>
   );

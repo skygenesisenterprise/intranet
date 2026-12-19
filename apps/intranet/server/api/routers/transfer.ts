@@ -2,8 +2,8 @@ import {
 	IS_CLOUD,
 	transferService,
 	validateDeploymentTarget,
-} from "@company/server";
-import { checkServicePermissionAndAccess } from "@company/server/services/permission";
+} from "@intranet/server";
+import { checkServicePermissionAndAccess } from "@intranet/server/services/permission";
 import { TRPCError } from "@trpc/server";
 import { createTRPCRouter, protectedProcedure } from "@/server/api/trpc";
 import { audit } from "@/server/api/utils/audit";
@@ -35,7 +35,7 @@ export const transferRouter = createTRPCRouter({
 			} else if (IS_CLOUD) {
 				throw new TRPCError({
 					code: "BAD_REQUEST",
-					message: "The Notploy server is not available as a target",
+					message: "The Intranet server is not available as a target",
 				});
 			}
 

@@ -1,14 +1,14 @@
 import { createWriteStream } from "node:fs";
 import path from "node:path";
-import { paths } from "@company/server/constants";
-import { isManagedCloud } from "@company/server/services/instance-identity";
-import type { Schedule } from "@company/server/db/schema/schedule";
+import { paths } from "@intranet/server/constants";
+import { isManagedCloud } from "@intranet/server/services/instance-identity";
+import type { Schedule } from "@intranet/server/db/schema/schedule";
 import {
 	createDeploymentSchedule,
 	updateDeployment,
 	updateDeploymentStatus,
-} from "@company/server/services/deployment";
-import { findScheduleById } from "@company/server/services/schedule";
+} from "@intranet/server/services/deployment";
+import { findScheduleById } from "@intranet/server/services/schedule";
 import { scheduledJobs, scheduleJob as scheduleJobNode } from "node-schedule";
 import { quote } from "shell-quote";
 import { getComposeContainer, getServiceContainer } from "../docker/utils";
@@ -146,7 +146,7 @@ export const runCommand = async (scheduleId: string) => {
 					throw error;
 				}
 			}
-		} else if (scheduleType === "company-server") {
+		} else if (scheduleType === "intranet-server") {
 			const writeStream = createWriteStream(deployment.logPath, { flags: "a" });
 			const { SCHEDULES_PATH } = paths();
 			const fullPath = path.join(SCHEDULES_PATH, appName || "");

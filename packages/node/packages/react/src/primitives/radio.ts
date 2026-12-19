@@ -6,7 +6,7 @@
  *
  * @example
  * ```tsx
- * import { Radio } from '@company/kumo/primitives/radio';
+ * import { Radio } from '@intranet/kumo/primitives/radio';
  * ```
  */
 

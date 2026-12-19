@@ -1,10 +1,10 @@
 import fs, { existsSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
-import { paths } from "@company/server/constants";
-import { db } from "@company/server/db";
-import { network, patch } from "@company/server/db/schema";
-import type { Compose } from "@company/server/services/compose";
-import type { Domain } from "@company/server/services/domain";
+import { paths } from "@intranet/server/constants";
+import { db } from "@intranet/server/db";
+import { network, patch } from "@intranet/server/db/schema";
+import type { Compose } from "@intranet/server/services/compose";
+import type { Domain } from "@intranet/server/services/domain";
 import { eq, inArray } from "drizzle-orm";
 import { quote } from "shell-quote";
 import { parse, stringify } from "yaml";
@@ -382,7 +382,7 @@ export const addDomainToCompose = async (
 				: "traefik.swarm.network";
 		const networkName = compose.isolatedDeployment
 			? compose.suffix || compose.appName
-			: "company-network";
+			: "intranet-network";
 
 		if (Array.isArray(labels)) {
 			if (!labels.includes("traefik.enable=true")) {
@@ -405,8 +405,8 @@ export const addDomainToCompose = async (
 		}
 
 		if (!compose.isolatedDeployment) {
-			// Add the company-network to the service
-			result.services[serviceName].networks = addCompanyNetworkToService(
+			// Add the intranet-network to the service
+			result.services[serviceName].networks = addIntranetNetworkToService(
 				result.services[serviceName].networks,
 			);
 		}
@@ -446,17 +446,17 @@ export const applyServiceNetworks = async (
 		for (const networkId of config.networkIds) {
 			const match = networks.find((n) => n.networkId === networkId);
 			if (!match) continue;
-			service.networks = addCompanyNetworkToService(
+			service.networks = addIntranetNetworkToService(
 				service.networks,
 				match.name,
 			);
 			injectedNetworkNames.add(match.name);
 		}
 
-		if (config.detachCompanyNetwork) {
-			removeNetworkFromService(service, "company-network");
+		if (config.detachIntranetNetwork) {
+			removeNetworkFromService(service, "intranet-network");
 			removeNetworkFromService(service, "default");
-			removeCompanyNetworkLabel(service);
+			removeIntranetNetworkLabel(service);
 		}
 	}
 
@@ -475,12 +475,12 @@ export const declareUsedNetworksInRoot = (
 			return false;
 		});
 
-	if (isUsed("company-network")) {
-		result.networks = addCompanyNetworkToRoot(result.networks);
+	if (isUsed("intranet-network")) {
+		result.networks = addIntranetNetworkToRoot(result.networks);
 	}
 	for (const name of injectedNetworkNames) {
 		if (isUsed(name)) {
-			result.networks = addCompanyNetworkToRoot(result.networks, name);
+			result.networks = addIntranetNetworkToRoot(result.networks, name);
 		}
 	}
 };
@@ -606,9 +606,9 @@ export const createDomainLabels = (
 	return labels;
 };
 
-export const addCompanyNetworkToService = (
+export const addIntranetNetworkToService = (
 	networkService: DefinitionsService["networks"],
-	networkName = "company-network",
+	networkName = "intranet-network",
 ) => {
 	let networks = networkService;
 	const network = networkName;
@@ -648,13 +648,13 @@ export const removeNetworkFromService = (
 	}
 };
 
-const removeCompanyNetworkLabel = (service: DefinitionsService) => {
+const removeIntranetNetworkLabel = (service: DefinitionsService) => {
 	const stripped = (labels: DefinitionsService["labels"]) => {
 		if (Array.isArray(labels)) {
 			return labels.filter(
 				(l) =>
-					l !== "traefik.docker.network=company-network" &&
-					l !== "traefik.swarm.network=company-network",
+					l !== "traefik.docker.network=intranet-network" &&
+					l !== "traefik.swarm.network=intranet-network",
 			);
 		}
 		return labels;
@@ -664,9 +664,9 @@ const removeCompanyNetworkLabel = (service: DefinitionsService) => {
 		service.deploy.labels = stripped(service.deploy.labels);
 };
 
-export const addCompanyNetworkToRoot = (
+export const addIntranetNetworkToRoot = (
 	networkRoot: PropertiesNetworks | undefined,
-	networkName = "company-network",
+	networkName = "intranet-network",
 ) => {
 	let networks = networkRoot;
 	const network = networkName;

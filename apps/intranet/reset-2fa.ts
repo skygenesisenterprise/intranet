@@ -1,12 +1,12 @@
-import { findOwner } from "@company/server";
-import { db } from "@company/server/db";
+import { findOwner } from "@intranet/server";
+import { db } from "@intranet/server/db";
 import {
 	securityKey,
 	securityKeyBackupCode,
 	securityKeyLoginRequest,
 	twoFactor,
 	user,
-} from "@company/server/db/schema";
+} from "@intranet/server/db/schema";
 import { eq } from "drizzle-orm";
 
 /**

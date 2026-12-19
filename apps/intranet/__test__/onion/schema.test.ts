@@ -6,7 +6,7 @@ import {
 	apiUpdateOnionService,
 	onionServiceStatus,
 	onionServices,
-} from "@company/server/db/schema";
+} from "@intranet/server/db/schema";
 import { describe, expect, it } from "vitest";
 
 const validInput = {

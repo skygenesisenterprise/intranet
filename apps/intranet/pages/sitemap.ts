@@ -1,4 +1,4 @@
-import { companyPages, infrastructurePages, resourcePages, solutions } from "@/lib/content/pages";
+import { intranetPages, infrastructurePages, resourcePages, solutions } from "@/lib/content/pages";
 import { legalDocuments } from "@/lib/content/legal";
 import { pricingCategories } from "@/lib/content/pricing";
 import {
@@ -40,8 +40,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
 		...infrastructurePages.map((page) => entry(page.path, 0.75)),
 		entry("/resources", 0.7),
 		...resourcePages.map((page) => entry(page.path, 0.65)),
-		entry("/company", 0.6),
-		...companyPages.map((page) => entry(page.path, 0.55)),
+		entry("/intranet", 0.6),
+		...intranetPages.map((page) => entry(page.path, 0.55)),
 		entry("/contact-sales", 0.7),
 		entry("/legal/terms", 0.3, "yearly"),
 		...legalDocuments.map((document) => entry(`/legal/${document.slug}`, 0.3, "yearly")),

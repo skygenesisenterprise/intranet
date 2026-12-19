@@ -1,4 +1,4 @@
-import type { dopplerVaultConfigSchema } from "@company/server/db/schema";
+import type { dopplerVaultConfigSchema } from "@intranet/server/db/schema";
 import type { z } from "zod";
 import { type VaultClient, vaultFetch } from "./types";
 

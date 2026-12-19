@@ -2,8 +2,8 @@ import {
 	findRollbackById,
 	removeRollbackById,
 	rollback,
-} from "@company/server";
-import { checkServicePermissionAndAccess } from "@company/server/services/permission";
+} from "@intranet/server";
+import { checkServicePermissionAndAccess } from "@intranet/server/services/permission";
 import { TRPCError } from "@trpc/server";
 import { audit } from "@/server/api/utils/audit";
 import { apiFindOneRollback } from "@/server/db/schema";

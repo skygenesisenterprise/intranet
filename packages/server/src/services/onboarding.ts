@@ -1,14 +1,14 @@
-import { db } from "@company/server/db";
+import { db } from "@intranet/server/db";
 import type {
 	AuditAction,
 	AuditResourceType,
-} from "@company/server/db/schema";
+} from "@intranet/server/db/schema";
 import {
 	auditLog,
 	member,
 	organization,
 	user,
-} from "@company/server/db/schema";
+} from "@intranet/server/db/schema";
 import { and, eq } from "drizzle-orm";
 import { nanoid } from "nanoid";
 import {

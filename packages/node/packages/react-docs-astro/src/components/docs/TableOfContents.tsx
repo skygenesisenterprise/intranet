@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import {
   TableOfContents as TOC,
   useTableOfContentsActiveId,
-} from "@company/kumo";
+} from "@intranet/kumo";
 import { CaretDownIcon } from "@phosphor-icons/react";
 
 export interface TocHeading {

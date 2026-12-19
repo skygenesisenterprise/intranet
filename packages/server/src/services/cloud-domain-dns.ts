@@ -1,30 +1,30 @@
 import { isIP } from "node:net";
-import { companyClient } from "@company/server/utils/dns/company";
-import type { DnsClient } from "@company/server/utils/dns/types";
-import { redactSecretValues } from "@company/server/utils/security/redact";
+import { intranetClient } from "@intranet/server/utils/dns/intranet";
+import type { DnsClient } from "@intranet/server/utils/dns/types";
+import { redactSecretValues } from "@intranet/server/utils/security/redact";
 
 /**
- * Company-side DNS bootstrap for Company Cloud hostnames (issue https://github.com/skygenesisenterprise/company/issues/113 §2).
+ * Intranet-side DNS bootstrap for Intranet Cloud hostnames (issue https://github.com/skygenesisenterprise/intranet/issues/113 §2).
  *
- * Ownership and uniqueness stay in the `cloud_domain` ledger; Company is
- * only the resolution layer. A single wildcard record (`*.company.app`) is
+ * Ownership and uniqueness stay in the `cloud_domain` ledger; Intranet is
+ * only the resolution layer. A single wildcard record (`*.intranet.app`) is
  * enough for every generated hostname, so deployments never create DNS records
  * per tenant and the zone does not become an ownership database.
  *
  * Configuration is central and optional:
- * - `COMPANY_API_TOKEN` (required to enable)
- * - `COMPANY_CLOUD_DNS_ZONE_ID` (optional; resolved from the zone list)
- * - `COMPANY_CLOUD_INGRESS_TARGET` (A/AAAA IP or CNAME target of the ingress)
- * - `COMPANY_CLOUD_DNS_PROXIED` (defaults to `true`, Company terminates TLS)
+ * - `INTRANET_API_TOKEN` (required to enable)
+ * - `INTRANET_CLOUD_DNS_ZONE_ID` (optional; resolved from the zone list)
+ * - `INTRANET_CLOUD_INGRESS_TARGET` (A/AAAA IP or CNAME target of the ingress)
+ * - `INTRANET_CLOUD_DNS_PROXIED` (defaults to `true`, Intranet terminates TLS)
  */
 
-export const COMPANY_TOKEN_ENV = "COMPANY_API_TOKEN";
-export const CLOUD_DNS_ZONE_ENV = "COMPANY_CLOUD_DNS_ZONE_ID";
-export const CLOUD_DNS_TARGET_ENV = "COMPANY_CLOUD_INGRESS_TARGET";
-export const CLOUD_DNS_PROXIED_ENV = "COMPANY_CLOUD_DNS_PROXIED";
+export const INTRANET_TOKEN_ENV = "INTRANET_API_TOKEN";
+export const CLOUD_DNS_ZONE_ENV = "INTRANET_CLOUD_DNS_ZONE_ID";
+export const CLOUD_DNS_TARGET_ENV = "INTRANET_CLOUD_INGRESS_TARGET";
+export const CLOUD_DNS_PROXIED_ENV = "INTRANET_CLOUD_DNS_PROXIED";
 
 const CACHE_TTL_MS = 5 * 60 * 1000;
-const RECORD_COMMENT = "Managed by Company Cloud";
+const RECORD_COMMENT = "Managed by Intranet Cloud";
 
 export interface CloudDnsConfig {
 	apiToken: string;
@@ -51,7 +51,7 @@ export const resetCloudDnsCache = () => cache.clear();
 export const getCloudDnsConfig = (
 	env: Record<string, string | undefined> = process.env,
 ): CloudDnsConfig | null => {
-	const apiToken = env[COMPANY_TOKEN_ENV]?.trim();
+	const apiToken = env[INTRANET_TOKEN_ENV]?.trim();
 	const target = env[CLOUD_DNS_TARGET_ENV]?.trim();
 	if (!apiToken || !target) {
 		return null;
@@ -60,7 +60,7 @@ export const getCloudDnsConfig = (
 		apiToken,
 		zoneId: env[CLOUD_DNS_ZONE_ENV]?.trim() || null,
 		target,
-		// Proxied by default: Company serves the wildcard TLS certificate at
+		// Proxied by default: Intranet serves the wildcard TLS certificate at
 		// the edge, which is what makes generated hostnames HTTPS with no
 		// per-host ACME. Set to `false` for a DNS-only setup.
 		proxied: (env[CLOUD_DNS_PROXIED_ENV] ?? "true").toLowerCase() !== "false",
@@ -74,7 +74,7 @@ const recordTypeFor = (target: string): "A" | "AAAA" | "CNAME" => {
 	return "CNAME";
 };
 
-/** Longest matching zone for a hostname (`a.b.company.app` → `company.app`). */
+/** Longest matching zone for a hostname (`a.b.intranet.app` → `intranet.app`). */
 export const selectZoneId = (
 	zones: { id: string; name: string }[],
 	base: string,
@@ -90,7 +90,7 @@ export const ensureCloudWildcardRecord = async ({
 	env = process.env,
 	force = false,
 	now = Date.now(),
-	client = companyClient,
+	client = intranetClient,
 }: {
 	base: string | null;
 	env?: Record<string, string | undefined>;
@@ -107,7 +107,7 @@ export const ensureCloudWildcardRecord = async ({
 		return {
 			status: "skipped",
 			reason:
-				"Company DNS is not configured (COMPANY_API_TOKEN / COMPANY_CLOUD_INGRESS_TARGET)",
+				"Intranet DNS is not configured (INTRANET_API_TOKEN / INTRANET_CLOUD_INGRESS_TARGET)",
 		};
 	}
 
@@ -126,18 +126,18 @@ export const ensureCloudWildcardRecord = async ({
 			config.zoneId ??
 			selectZoneId(
 				await client.listZones({
-					providerType: "company",
+					providerType: "intranet",
 					apiToken: config.apiToken,
 				}),
 				base,
 			);
 
 		if (!zoneId) {
-			throw new Error(`Company: no zone manages ${base}`);
+			throw new Error(`Intranet: no zone manages ${base}`);
 		}
 
 		const record = await client.upsertRecord(
-			{ providerType: "company", apiToken: config.apiToken },
+			{ providerType: "intranet", apiToken: config.apiToken },
 			{
 				zoneId,
 				type: recordTypeFor(config.target),
@@ -157,7 +157,7 @@ export const ensureCloudWildcardRecord = async ({
 
 		return { status: "ready", zoneId, recordId: record.id };
 	} catch (error) {
-		// Company errors are safe to surface, but a provider can echo the token
+		// Intranet errors are safe to surface, but a provider can echo the token
 		// without any `key=value` shape, so mask the exact configured value too.
 		const message = error instanceof Error ? error.message : String(error);
 		throw new Error(redactSecretValues(message, [config.apiToken]));

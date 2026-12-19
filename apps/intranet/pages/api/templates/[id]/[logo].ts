@@ -1,9 +1,9 @@
 import { readFileSync } from "node:fs";
-import { TEMPLATES_BASE_URL } from "@company/server/templates/github";
+import { TEMPLATES_BASE_URL } from "@intranet/server/templates/github";
 import {
 	getLocalBlueprintsDir,
 	getLocalTemplateLogoPath,
-} from "@company/server/templates/local";
+} from "@intranet/server/templates/local";
 import type { NextApiRequest, NextApiResponse } from "next";
 
 /**

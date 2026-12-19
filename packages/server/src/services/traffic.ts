@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
-import { paths } from "@company/server/constants";
-import { db } from "@company/server/db";
+import { paths } from "@intranet/server/constants";
+import { db } from "@intranet/server/db";
 import {
 	type NewTrafficHttpAggregate,
 	type TrafficSource,
@@ -17,17 +17,17 @@ import {
 	trafficSources,
 	type WebProperty,
 	webProperties,
-} from "@company/server/db/schema";
+} from "@intranet/server/db/schema";
 import {
 	aggregateHttpEvents,
 	emptyLatencyHistogram,
 	type HttpAggregateRow,
 	LATENCY_BUCKET_COUNT,
-} from "@company/server/utils/traffic/aggregate";
+} from "@intranet/server/utils/traffic/aggregate";
 import {
 	type AudienceIngestPayload,
 	normalizeAudienceEvents,
-} from "@company/server/utils/traffic/audience";
+} from "@intranet/server/utils/traffic/audience";
 import {
 	bucketStartFor,
 	DEFAULT_BUCKET_SECONDS,
@@ -37,7 +37,7 @@ import {
 	parseTraefikAccessLog,
 	resolvePropertyId,
 	type TrafficHttpEvent,
-} from "@company/server/utils/traffic/parse";
+} from "@intranet/server/utils/traffic/parse";
 import {
 	and,
 	asc,
@@ -474,16 +474,16 @@ export const upsertTrafficSource = async (
 };
 
 /**
- * The four web properties of an SGE instance, declared with the sources Company
+ * The four web properties of an SGE instance, declared with the sources Intranet
  * knows how to feed. Declaring a property only says "we watch this domain":
  * every source starts in `not-configured`, and the dashboard keeps showing the
  * absence of data until a collector actually receives something.
  */
 export const RECOMMENDED_SGE_PROPERTIES = [
-	{ platform: "website", domain: "company.com", name: "Company Website" },
-	{ platform: "docs", domain: "docs.company.com", name: "Company Docs" },
-	{ platform: "app", domain: "dash.company.com", name: "Company Cloud" },
-	{ platform: "api", domain: "api.company.com", name: "Company API" },
+	{ platform: "website", domain: "intranet.com", name: "Intranet Website" },
+	{ platform: "docs", domain: "docs.intranet.com", name: "Intranet Docs" },
+	{ platform: "app", domain: "dash.intranet.com", name: "Intranet Cloud" },
+	{ platform: "api", domain: "api.intranet.com", name: "Intranet API" },
 ] as const;
 
 export const declareRecommendedProperties = async (

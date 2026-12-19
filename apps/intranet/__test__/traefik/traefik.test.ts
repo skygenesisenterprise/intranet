@@ -1,5 +1,5 @@
-import type { ApplicationNested, Domain, Redirect } from "@company/server";
-import { createRouterConfig } from "@company/server";
+import type { ApplicationNested, Domain, Redirect } from "@intranet/server";
+import { createRouterConfig } from "@intranet/server";
 import { expect, test } from "vitest";
 
 const baseApp: ApplicationNested = {
@@ -8,7 +8,7 @@ const baseApp: ApplicationNested = {
 	applicationId: "",
 	previewLabels: [],
 	networkIds: [],
-	detachNotployNetwork: false,
+	detachIntranetNetwork: false,
 	isolatedNetwork: false,
 	createEnvFile: true,
 	bitbucketRepositorySlug: "",

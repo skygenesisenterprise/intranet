@@ -109,9 +109,9 @@ const packEntries = {
   ),
   "components/empty": resolve(__dirname, "src/components/empty/index.ts"),
   "components/grid": resolve(__dirname, "src/components/grid/index.ts"),
-  "components/company-logo": resolve(
+  "components/intranet-logo": resolve(
     __dirname,
-    "src/components/company-logo/index.ts",
+    "src/components/intranet-logo/index.ts",
   ),
   "components/date-picker": resolve(
     __dirname,

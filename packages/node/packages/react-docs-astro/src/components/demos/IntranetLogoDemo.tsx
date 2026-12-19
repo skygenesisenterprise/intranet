@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import {
-  CompanyLogo,
-  PoweredByCompany,
+  IntranetLogo,
+  PoweredByIntranet,
   DropdownMenu,
-  generateCompanyLogoSvg,
-} from "@company/kumo";
+  generateIntranetLogoSvg,
+} from "@intranet/kumo";
 import {
   CloudIcon,
   CodeIcon,
@@ -14,53 +14,53 @@ import {
 
 const COPIED_FEEDBACK_MS = 2000;
 
-export function CompanyLogoBasicDemo() {
-  return <CompanyLogo className="w-72" />;
+export function IntranetLogoBasicDemo() {
+  return <IntranetLogo className="w-72" />;
 }
 
-export function CompanyLogoGlyphDemo() {
-  return <CompanyLogo variant="glyph" className="w-24" />;
+export function IntranetLogoGlyphDemo() {
+  return <IntranetLogo variant="glyph" className="w-24" />;
 }
 
-export function CompanyLogoColorVariantsDemo() {
+export function IntranetLogoColorVariantsDemo() {
   return (
     <div className="flex flex-wrap items-center gap-8">
-      <CompanyLogo className="w-28" color="color" />
+      <IntranetLogo className="w-28" color="color" />
       <div className="rounded-lg bg-white p-4">
-        <CompanyLogo className="w-28" color="black" />
+        <IntranetLogo className="w-28" color="black" />
       </div>
       <div className="rounded-lg bg-black p-4">
-        <CompanyLogo className="w-28" color="white" />
+        <IntranetLogo className="w-28" color="white" />
       </div>
     </div>
   );
 }
 
-export function CompanyLogoGlyphVariantsDemo() {
+export function IntranetLogoGlyphVariantsDemo() {
   return (
     <div className="flex flex-wrap items-center gap-8">
-      <CompanyLogo variant="glyph" className="w-12" color="color" />
+      <IntranetLogo variant="glyph" className="w-12" color="color" />
       <div className="rounded-lg bg-white p-4">
-        <CompanyLogo variant="glyph" className="w-12" color="black" />
+        <IntranetLogo variant="glyph" className="w-12" color="black" />
       </div>
       <div className="rounded-lg bg-black p-4">
-        <CompanyLogo variant="glyph" className="w-12" color="white" />
+        <IntranetLogo variant="glyph" className="w-12" color="white" />
       </div>
     </div>
   );
 }
 
-export function CompanyLogoSizesDemo() {
+export function IntranetLogoSizesDemo() {
   return (
     <div className="flex flex-wrap items-end gap-6">
-      <CompanyLogo className="w-20" />
-      <CompanyLogo className="w-28" />
-      <CompanyLogo className="w-44" />
+      <IntranetLogo className="w-20" />
+      <IntranetLogo className="w-28" />
+      <IntranetLogo className="w-44" />
     </div>
   );
 }
 
-export function CompanyLogoCopyDemo() {
+export function IntranetLogoCopyDemo() {
   const [copied, setCopied] = useState<string | null>(null);
   const resetTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const copyAttemptRef = useRef(0);
@@ -108,7 +108,7 @@ export function CompanyLogoCopyDemo() {
             type="button"
             className="flex items-center gap-2 rounded-lg bg-black px-4 py-3 text-white transition-opacity hover:opacity-80"
           >
-            <CompanyLogo variant="glyph" color="white" className="w-8" />
+            <IntranetLogo variant="glyph" color="white" className="w-8" />
             <span className="font-medium">Logo</span>
           </button>
         </DropdownMenu.Trigger>
@@ -117,7 +117,7 @@ export function CompanyLogoCopyDemo() {
             icon={CloudIcon}
             onClick={() =>
               copyToClipboard(
-                generateCompanyLogoSvg({ variant: "glyph" }),
+                generateIntranetLogoSvg({ variant: "glyph" }),
                 "glyph",
               )
             }
@@ -128,7 +128,7 @@ export function CompanyLogoCopyDemo() {
             icon={CodeIcon}
             onClick={() =>
               copyToClipboard(
-                generateCompanyLogoSvg({ variant: "full" }),
+                generateIntranetLogoSvg({ variant: "full" }),
                 "full",
               )
             }
@@ -139,7 +139,7 @@ export function CompanyLogoCopyDemo() {
             icon={DownloadSimpleIcon}
             onClick={() =>
               window.open(
-                "https://github.com/skygenesisenterprise/company",
+                "https://github.com/skygenesisenterprise/intranet",
                 "_blank",
                 "noopener",
               )
@@ -152,7 +152,7 @@ export function CompanyLogoCopyDemo() {
             icon={ArrowSquareOutIcon}
             onClick={() =>
               window.open(
-                "https://github.com/skygenesisenterprise/company",
+                "https://github.com/skygenesisenterprise/intranet",
                 "_blank",
                 "noopener",
               )
@@ -171,32 +171,32 @@ export function CompanyLogoCopyDemo() {
 }
 
 // =============================================================================
-// PoweredByCompany Demos
+// PoweredByIntranet Demos
 // =============================================================================
 
-export function PoweredByCompanyBasicDemo() {
-  return <PoweredByCompany />;
+export function PoweredByIntranetBasicDemo() {
+  return <PoweredByIntranet />;
 }
 
-export function PoweredByCompanyVariantsDemo() {
+export function PoweredByIntranetVariantsDemo() {
   return (
     <div className="flex flex-wrap items-center gap-4">
-      <PoweredByCompany />
-      <PoweredByCompany color="black" />
+      <PoweredByIntranet />
+      <PoweredByIntranet color="black" />
       <div className="rounded-lg bg-black p-3">
-        <PoweredByCompany color="white" />
+        <PoweredByIntranet color="white" />
       </div>
     </div>
   );
 }
 
-export function PoweredByCompanyFooterDemo() {
+export function PoweredByIntranetFooterDemo() {
   return (
     <footer className="flex w-full items-center justify-between rounded-lg border border-kumo-hairline bg-kumo-elevated px-6 py-4">
       <span className="text-sm text-kumo-subtle">
-        &copy; 2026 Your Company. All rights reserved.
+        &copy; 2026 Your Intranet. All rights reserved.
       </span>
-      <PoweredByCompany />
+      <PoweredByIntranet />
     </footer>
   );
 }

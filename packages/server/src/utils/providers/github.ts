@@ -1,8 +1,8 @@
 import { join } from "node:path";
-import { paths } from "@company/server/constants";
-import type { apiFindGithubBranches } from "@company/server/db/schema";
-import { findGithubById, type Github } from "@company/server/services/github";
-import type { InferResultType } from "@company/server/types/with";
+import { paths } from "@intranet/server/constants";
+import type { apiFindGithubBranches } from "@intranet/server/db/schema";
+import { findGithubById, type Github } from "@intranet/server/services/github";
+import type { InferResultType } from "@intranet/server/types/with";
 import { createAppAuth } from "@octokit/auth-app";
 import { TRPCError } from "@trpc/server";
 import { Octokit } from "octokit";
@@ -320,7 +320,7 @@ export const getGithubBranches = async (
  * Auth is a GitHub App installation, so the identity is the account the app is
  * installed on (fetched with a JWT, since installation tokens cannot read
  * `/app/installations`). Repositories come from the installation, which is
- * exactly the set Company is allowed to deploy from.
+ * exactly the set Intranet is allowed to deploy from.
  */
 export const githubGitProviderAdapter: GitProviderAdapter<Github> = {
 	providerType: "github",

@@ -45,16 +45,16 @@ jobs:
           cache: pnpm
 
       - name: Install MCP dependencies
-        run: pnpm install --frozen-lockfile --filter "@company/mcp..."
+        run: pnpm install --frozen-lockfile --filter "@intranet/mcp..."
 
       - name: Check generated catalog is current
-        run: pnpm --filter @company/mcp run generate:check
+        run: pnpm --filter @intranet/mcp run generate:check
 
       - name: Lint and format check
-        run: pnpm --filter @company/mcp run lint:ci
+        run: pnpm --filter @intranet/mcp run lint:ci
 
       - name: Type-check
-        run: pnpm --filter @company/mcp run typecheck
+        run: pnpm --filter @intranet/mcp run typecheck
 
       - name: Test
-        run: pnpm --filter @company/mcp run test
+        run: pnpm --filter @intranet/mcp run test

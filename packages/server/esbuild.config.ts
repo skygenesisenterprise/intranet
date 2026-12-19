@@ -17,7 +17,7 @@ build({
 	format: "esm",
 	plugins: [
 		alias({
-			"@company/server": path.resolve(__dirname, "src"),
+			"@intranet/server": path.resolve(__dirname, "src"),
 		}),
 	],
 	packages: "external",

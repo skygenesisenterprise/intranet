@@ -3,9 +3,9 @@ import {
 	deriveGithubApiUrl,
 	parseGithubBaseUrl,
 	validateRequest,
-} from "@company/server";
-import { db } from "@company/server/db";
-import { hasPermission } from "@company/server/services/permission";
+} from "@intranet/server";
+import { db } from "@intranet/server/db";
+import { hasPermission } from "@intranet/server/services/permission";
 import { eq } from "drizzle-orm";
 import type { NextApiRequest, NextApiResponse } from "next";
 import { Octokit } from "octokit";

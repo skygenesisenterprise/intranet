@@ -1,5 +1,5 @@
-import type { bindDnsConfigSchema } from "@company/server/db/schema";
-import { execAsyncRemote } from "@company/server/utils/process/execAsync";
+import type { bindDnsConfigSchema } from "@intranet/server/db/schema";
+import { execAsyncRemote } from "@intranet/server/utils/process/execAsync";
 import type { z } from "zod";
 import type { DnsClient, DnsRecord, DnsZone } from "./types";
 

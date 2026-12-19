@@ -1,4 +1,4 @@
-import type { Redirect } from "@company/server/services/redirect";
+import type { Redirect } from "@intranet/server/services/redirect";
 import type { ApplicationNested } from "../builders";
 import {
 	loadOrCreateConfig,

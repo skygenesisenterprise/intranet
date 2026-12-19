@@ -9,7 +9,7 @@ import {
  * Branded application name of the current environment.
  *
  * A whitelabel app name wins when set; otherwise the product decides — so the
- * three environments read "Notploy", "Notploy Cloud" and "Notploy Console".
+ * three environments read "Intranet", "Intranet Cloud" and "Intranet Console".
  * Used for the browser tab, page titles and branded surfaces.
  */
 export function useAppName(): string {
@@ -18,7 +18,7 @@ export function useAppName(): string {
 		const { data: product } = api.settings.getProduct.useQuery();
 		return config?.appName || productBrandName(product);
 	} catch {
-		return config?.appName || "Company";
+		return config?.appName || "Intranet";
 	}
 }
 
@@ -29,6 +29,6 @@ export function useAppNamePublic(): string {
 		const { data: product } = api.settings.getProduct.useQuery();
 		return config?.appName || productBrandName(product);
 	} catch {
-		return config?.appName || "Company";
+		return config?.appName || "Intranet";
 	}
 }

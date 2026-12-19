@@ -4,19 +4,19 @@ import { promisify } from "node:util";
 
 const execAsync = promisify(exec);
 
-import { setupDirectories } from "@company/server/setup/config-paths";
-import { initializePostgres } from "@company/server/setup/postgres-setup";
+import { setupDirectories } from "@intranet/server/setup/config-paths";
+import { initializePostgres } from "@intranet/server/setup/postgres-setup";
 import {
 	initializeNetwork,
 	initializeSwarm,
-} from "@company/server/setup/setup";
+} from "@intranet/server/setup/setup";
 import {
 	createDefaultMiddlewares,
 	createDefaultServerTraefikConfig,
 	createDefaultTraefikConfig,
 	initializeStandaloneTraefik,
 	TRAEFIK_VERSION,
-} from "@company/server/setup/traefik-setup";
+} from "@intranet/server/setup/traefik-setup";
 
 (async () => {
 	try {
@@ -29,9 +29,9 @@ import {
 		await execAsync(`docker pull traefik:v${TRAEFIK_VERSION}`);
 		await initializeStandaloneTraefik();
 		await initializePostgres();
-		console.log("Notploy setup completed");
+		console.log("Intranet setup completed");
 		exit(0);
 	} catch (e) {
-		console.error("Error in notploy setup", e);
+		console.error("Error in intranet setup", e);
 	}
 })();

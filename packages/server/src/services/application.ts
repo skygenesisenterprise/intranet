@@ -1,38 +1,38 @@
-import { docker } from "@company/server/constants";
-import { db } from "@company/server/db";
+import { docker } from "@intranet/server/constants";
+import { db } from "@intranet/server/db";
 import {
 	type apiCreateApplication,
 	applications,
 	buildAppName,
-} from "@company/server/db/schema";
-import { getAdvancedStats } from "@company/server/monitoring/utils";
+} from "@intranet/server/db/schema";
+import { getAdvancedStats } from "@intranet/server/monitoring/utils";
 import {
 	getBuildCommand,
 	mechanizeDockerContainer,
-} from "@company/server/utils/builders";
-import { sendBuildErrorNotifications } from "@company/server/utils/notifications/build-error";
-import { sendBuildSuccessNotifications } from "@company/server/utils/notifications/build-success";
+} from "@intranet/server/utils/builders";
+import { sendBuildErrorNotifications } from "@intranet/server/utils/notifications/build-error";
+import { sendBuildSuccessNotifications } from "@intranet/server/utils/notifications/build-success";
 import {
 	ExecError,
 	execAsync,
 	execAsyncRemote,
-} from "@company/server/utils/process/execAsync";
-import { cloneBitbucketRepository } from "@company/server/utils/providers/bitbucket";
-import { buildRemoteDocker } from "@company/server/utils/providers/docker";
+} from "@intranet/server/utils/process/execAsync";
+import { cloneBitbucketRepository } from "@intranet/server/utils/providers/bitbucket";
+import { buildRemoteDocker } from "@intranet/server/utils/providers/docker";
 import {
 	cloneGitRepository,
 	getGitCommitInfo,
-} from "@company/server/utils/providers/git";
-import { cloneGiteaRepository } from "@company/server/utils/providers/gitea";
-import { cloneGithubRepository } from "@company/server/utils/providers/github";
-import { cloneGitlabRepository } from "@company/server/utils/providers/gitlab";
-import { redactSecrets } from "@company/server/utils/security/redact";
-import { createTraefikConfig } from "@company/server/utils/traefik/application";
+} from "@intranet/server/utils/providers/git";
+import { cloneGiteaRepository } from "@intranet/server/utils/providers/gitea";
+import { cloneGithubRepository } from "@intranet/server/utils/providers/github";
+import { cloneGitlabRepository } from "@intranet/server/utils/providers/gitlab";
+import { redactSecrets } from "@intranet/server/utils/security/redact";
+import { createTraefikConfig } from "@intranet/server/utils/traefik/application";
 import { TRPCError } from "@trpc/server";
 import { eq } from "drizzle-orm";
 import type { z } from "zod";
 import { encodeBase64 } from "../utils/docker/utils";
-import { getCompanyUrl } from "./admin";
+import { getIntranetUrl } from "./admin";
 import {
 	createDeployment,
 	createDeploymentPreview,
@@ -194,7 +194,7 @@ export const updateApplicationStatus = async (
 };
 
 /**
- * Company Cloud: assign and provision the generated *.company.app hostname
+ * Intranet Cloud: assign and provision the generated *.intranet.app hostname
  * once a deployment is live. Imported lazily because `cloud-domain` imports
  * this module; the cycle stays safe, and domain provisioning must never turn a
  * successful deployment into a failure (the ledger records the error instead).
@@ -239,7 +239,7 @@ export const deployApplication = async ({
 		serverId: serverId,
 	};
 
-	const buildLink = `${await getCompanyUrl()}/dashboard/project/${application.environment.projectId}/environment/${application.environmentId}/services/application/${application.applicationId}?tab=deployments`;
+	const buildLink = `${await getIntranetUrl()}/dashboard/project/${application.environment.projectId}/environment/${application.environmentId}/services/application/${application.applicationId}?tab=deployments`;
 	const deployment = deploymentId
 		? await findDeploymentById(deploymentId)
 		: await createDeployment({
@@ -358,7 +358,7 @@ export const rebuildApplication = async ({
 }) => {
 	const application = await findApplicationById(applicationId);
 	const serverId = application.buildServerId || application.serverId;
-	const buildLink = `${await getCompanyUrl()}/dashboard/project/${application.environment.projectId}/environment/${application.environmentId}/services/application/${application.applicationId}?tab=deployments`;
+	const buildLink = `${await getIntranetUrl()}/dashboard/project/${application.environment.projectId}/environment/${application.environmentId}/services/application/${application.applicationId}?tab=deployments`;
 
 	const deployment = await createDeployment({
 		applicationId: applicationId,
@@ -477,12 +477,12 @@ export const deployPreviewApplication = async ({
 		);
 		await updateIssueComment({
 			...issueParams,
-			body: `### Company Preview Deployment\n\n${buildingComment}`,
+			body: `### Intranet Preview Deployment\n\n${buildingComment}`,
 		});
 		application.appName = previewDeployment.appName;
-		application.env = `${application.previewEnv}\nCOMPANY_DEPLOY_URL=${previewDeployment?.domain?.host}`;
-		application.buildArgs = `${application.previewBuildArgs}\nCOMPANY_DEPLOY_URL=${previewDeployment?.domain?.host}`;
-		application.buildSecrets = `${application.previewBuildSecrets}\nCOMPANY_DEPLOY_URL=${previewDeployment?.domain?.host}`;
+		application.env = `${application.previewEnv}\nINTRANET_DEPLOY_URL=${previewDeployment?.domain?.host}`;
+		application.buildArgs = `${application.previewBuildArgs}\nINTRANET_DEPLOY_URL=${previewDeployment?.domain?.host}`;
+		application.buildSecrets = `${application.previewBuildSecrets}\nINTRANET_DEPLOY_URL=${previewDeployment?.domain?.host}`;
 		application.rollbackActive = false;
 		application.buildRegistry = null;
 		application.rollbackRegistry = null;
@@ -512,7 +512,7 @@ export const deployPreviewApplication = async ({
 		);
 		await updateIssueComment({
 			...issueParams,
-			body: `### Company Preview Deployment\n\n${successComment}`,
+			body: `### Intranet Preview Deployment\n\n${successComment}`,
 		});
 		await updateDeploymentStatus(deployment.deploymentId, "done");
 		await updatePreviewDeployment(previewDeploymentId, {
@@ -522,7 +522,7 @@ export const deployPreviewApplication = async ({
 		const comment = getIssueComment(application.name, "error", previewDomain);
 		await updateIssueComment({
 			...issueParams,
-			body: `### Company Preview Deployment\n\n${comment}`,
+			body: `### Intranet Preview Deployment\n\n${comment}`,
 		});
 		await updateDeploymentStatus(deployment.deploymentId, "error");
 		await updatePreviewDeployment(previewDeploymentId, {
@@ -594,14 +594,14 @@ export const rebuildPreviewApplication = async ({
 		);
 		await updateIssueComment({
 			...issueParams,
-			body: `### Company Preview Deployment\n\n${buildingComment}`,
+			body: `### Intranet Preview Deployment\n\n${buildingComment}`,
 		});
 
 		// Set application properties for preview deployment
 		application.appName = previewDeployment.appName;
-		application.env = `${application.previewEnv}\nCOMPANY_DEPLOY_URL=${previewDeployment?.domain?.host}`;
-		application.buildArgs = `${application.previewBuildArgs}\nCOMPANY_DEPLOY_URL=${previewDeployment?.domain?.host}`;
-		application.buildSecrets = `${application.previewBuildSecrets}\nCOMPANY_DEPLOY_URL=${previewDeployment?.domain?.host}`;
+		application.env = `${application.previewEnv}\nINTRANET_DEPLOY_URL=${previewDeployment?.domain?.host}`;
+		application.buildArgs = `${application.previewBuildArgs}\nINTRANET_DEPLOY_URL=${previewDeployment?.domain?.host}`;
+		application.buildSecrets = `${application.previewBuildSecrets}\nINTRANET_DEPLOY_URL=${previewDeployment?.domain?.host}`;
 		application.rollbackActive = false;
 		application.buildRegistry = null;
 		application.rollbackRegistry = null;
@@ -626,7 +626,7 @@ export const rebuildPreviewApplication = async ({
 		);
 		await updateIssueComment({
 			...issueParams,
-			body: `### Company Preview Deployment\n\n${successComment}`,
+			body: `### Intranet Preview Deployment\n\n${successComment}`,
 		});
 		await updateDeploymentStatus(deployment.deploymentId, "done");
 		await updatePreviewDeployment(previewDeploymentId, {
@@ -653,7 +653,7 @@ export const rebuildPreviewApplication = async ({
 		const comment = getIssueComment(application.name, "error", previewDomain);
 		await updateIssueComment({
 			...issueParams,
-			body: `### Company Preview Deployment\n\n${comment}`,
+			body: `### Intranet Preview Deployment\n\n${comment}`,
 		});
 		await updateDeploymentStatus(deployment.deploymentId, "error");
 		await updatePreviewDeployment(previewDeploymentId, {
@@ -666,7 +666,7 @@ export const rebuildPreviewApplication = async ({
 };
 
 export const getApplicationStats = async (appName: string) => {
-	if (appName === "company") {
+	if (appName === "intranet") {
 		return await getAdvancedStats(appName);
 	}
 	const filter = {

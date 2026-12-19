@@ -1,8 +1,8 @@
 import path from "node:path";
-import { paths } from "@company/server/constants";
-import { findComposeById } from "@company/server/services/compose";
-import { findDestinationById } from "@company/server/services/destination";
-import type { findVolumeBackupById } from "@company/server/services/volume-backups";
+import { paths } from "@intranet/server/constants";
+import { findComposeById } from "@intranet/server/services/compose";
+import { findDestinationById } from "@intranet/server/services/destination";
+import type { findVolumeBackupById } from "@intranet/server/services/volume-backups";
 import {
 	getBackupTimestamp,
 	getS3Credentials,
@@ -27,21 +27,21 @@ export const createRestartSafeBackupCommand = ({
 	(
 		${backupCommand}
 	)
-	COMPANY_VOLUME_BACKUP_STATUS=$?
+	INTRANET_VOLUME_BACKUP_STATUS=$?
 	(
 		set -e
 		${startCommand}
 	)
-	COMPANY_VOLUME_RESTART_STATUS=$?
+	INTRANET_VOLUME_RESTART_STATUS=$?
 	set -e
-	if [ "$COMPANY_VOLUME_BACKUP_STATUS" -ne 0 ]; then
-		if [ "$COMPANY_VOLUME_RESTART_STATUS" -ne 0 ]; then
-			echo "Service restart also failed with exit code $COMPANY_VOLUME_RESTART_STATUS"
+	if [ "$INTRANET_VOLUME_BACKUP_STATUS" -ne 0 ]; then
+		if [ "$INTRANET_VOLUME_RESTART_STATUS" -ne 0 ]; then
+			echo "Service restart also failed with exit code $INTRANET_VOLUME_RESTART_STATUS"
 		fi
-		exit "$COMPANY_VOLUME_BACKUP_STATUS"
+		exit "$INTRANET_VOLUME_BACKUP_STATUS"
 	fi
-	if [ "$COMPANY_VOLUME_RESTART_STATUS" -ne 0 ]; then
-		exit "$COMPANY_VOLUME_RESTART_STATUS"
+	if [ "$INTRANET_VOLUME_RESTART_STATUS" -ne 0 ]; then
+		exit "$INTRANET_VOLUME_RESTART_STATUS"
 	fi
 	${uploadCommand}
 `;

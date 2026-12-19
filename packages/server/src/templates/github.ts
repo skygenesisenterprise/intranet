@@ -36,7 +36,7 @@ export interface CompleteTemplate {
 	};
 }
 
-export const TEMPLATES_BASE_URL = "https://templates.company.com";
+export const TEMPLATES_BASE_URL = "https://templates.intranet.com";
 
 export interface TemplateMetadata {
 	id: string;

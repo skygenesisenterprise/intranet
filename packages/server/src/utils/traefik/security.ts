@@ -1,4 +1,4 @@
-import type { Security } from "@company/server/services/security";
+import type { Security } from "@intranet/server/services/security";
 import * as bcrypt from "bcrypt";
 import type { ApplicationNested } from "../builders";
 import {

@@ -36,21 +36,21 @@ interface Fixture {
  * entries in sync with the fixture IDs used by the artifact contract.
  */
 const FIXTURE_ENTRIES = {
-  "root-button": `export { Button } from "@company/kumo";`,
-  "subpath-button": `export { Button } from "@company/kumo/components/button";`,
-  "root-trio": `export { Button, Dialog, Select } from "@company/kumo";`,
+  "root-button": `export { Button } from "@intranet/kumo";`,
+  "subpath-button": `export { Button } from "@intranet/kumo/components/button";`,
+  "root-trio": `export { Button, Dialog, Select } from "@intranet/kumo";`,
   "subpath-trio": `
-      export { Button } from "@company/kumo/components/button";
-      export { Dialog } from "@company/kumo/components/dialog";
-      export { Select } from "@company/kumo/components/select";
+      export { Button } from "@intranet/kumo/components/button";
+      export { Dialog } from "@intranet/kumo/components/dialog";
+      export { Select } from "@intranet/kumo/components/select";
     `,
-  "root-chart": `export { Chart } from "@company/kumo";`,
-  "subpath-chart": `export { Chart } from "@company/kumo/components/chart";`,
-  "subpath-badge": `export { Badge } from "@company/kumo/components/badge";`,
-  "subpath-flow": `export { Flow } from "@company/kumo/components/flow";`,
-  "primitive-button": `export * from "@company/kumo/primitives/button";`,
-  "primitives-barrel": `export * from "@company/kumo/primitives";`,
-  code: `export { ShikiProvider, CodeHighlighted } from "@company/kumo/code";`,
+  "root-chart": `export { Chart } from "@intranet/kumo";`,
+  "subpath-chart": `export { Chart } from "@intranet/kumo/components/chart";`,
+  "subpath-badge": `export { Badge } from "@intranet/kumo/components/badge";`,
+  "subpath-flow": `export { Flow } from "@intranet/kumo/components/flow";`,
+  "primitive-button": `export * from "@intranet/kumo/primitives/button";`,
+  "primitives-barrel": `export * from "@intranet/kumo/primitives";`,
+  code: `export { ShikiProvider, CodeHighlighted } from "@intranet/kumo/code";`,
 } satisfies Record<BundleSizeFixtureId, string>;
 
 /** Peer dependencies stay external — consumers always provide these. */

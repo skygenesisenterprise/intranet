@@ -1,5 +1,5 @@
-import { docker } from "@company/server/constants";
-import { findServerById } from "@company/server/services/server";
+import { docker } from "@intranet/server/constants";
+import { findServerById } from "@intranet/server/services/server";
 import Dockerode from "dockerode";
 
 export const getRemoteDocker = async (serverId?: string | null) => {

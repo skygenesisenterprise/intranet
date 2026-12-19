@@ -23,10 +23,10 @@ import {
 	setupMonitoring,
 	updateServerById,
 	verifySshKeyConnection,
-} from "@company/server";
-import { db } from "@company/server/db";
-import { findMemberByUserId } from "@company/server/services/permission";
-import { getWebServerSettings } from "@company/server/services/web-server-settings";
+} from "@intranet/server";
+import { db } from "@intranet/server/db";
+import { findMemberByUserId } from "@intranet/server/services/permission";
+import { getWebServerSettings } from "@intranet/server/services/web-server-settings";
 import { TRPCError } from "@trpc/server";
 import { observable } from "@trpc/server/observable";
 import { and, desc, eq, getTableColumns, isNotNull, sql } from "drizzle-orm";
@@ -131,8 +131,8 @@ const toServerOnboardingError = (
 		code: "BAD_REQUEST",
 		message:
 			phase === "provision"
-				? "Could not connect to the server or install Notploy's SSH key. Check the address, port, credentials, and that this account has root or passwordless sudo access."
-				: "Notploy's SSH key was installed but could not be verified. Ensure public key authentication is enabled for this account.",
+				? "Could not connect to the server or install Intranet's SSH key. Check the address, port, credentials, and that this account has root or passwordless sudo access."
+				: "Intranet's SSH key was installed but could not be verified. Ensure public key authentication is enabled for this account.",
 		cause: error,
 	});
 };
@@ -220,7 +220,7 @@ export const serverRouter = createTRPCRouter({
 				}
 			};
 
-			// 1. Reach the server, authenticate, and install Notploy's public key.
+			// 1. Reach the server, authenticate, and install Intranet's public key.
 			// Connectivity, authentication, authorization and host-key failures are
 			// distinguished so the error shown to the user is actionable.
 			try {
@@ -546,8 +546,8 @@ export const serverRouter = createTRPCRouter({
 				const webServerSettings = await getWebServerSettings();
 				if (webServerSettings) {
 					metricTargets.unshift({
-						serverId: "notploy-instance",
-						name: "Notploy instance",
+						serverId: "intranet-instance",
+						name: "Intranet instance",
 						ipAddress: webServerSettings.serverIp ?? "",
 						metricsConfig: webServerSettings.metricsConfig,
 					});
@@ -691,7 +691,7 @@ export const serverRouter = createTRPCRouter({
 						enabled: boolean;
 						version: string;
 					};
-					isNotployNetworkInstalled: boolean;
+					isIntranetNetworkInstalled: boolean;
 					isSwarmInstalled: boolean;
 					isMainDirectoryInstalled: boolean;
 					privilegeMode: string;

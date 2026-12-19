@@ -1,5 +1,5 @@
-import { db } from "@company/server/db";
-import { gitProvider, member } from "@company/server/db/schema";
+import { db } from "@intranet/server/db";
+import { gitProvider, member } from "@intranet/server/db/schema";
 import {
 	type GitProviderAdapter,
 	type GitProviderCapabilityMatrix,
@@ -12,7 +12,7 @@ import {
 	getGitProviderAdapter,
 	gitProviderAuthorizationMessages,
 	gitProviderLabels,
-} from "@company/server/utils/providers";
+} from "@intranet/server/utils/providers";
 import { TRPCError } from "@trpc/server";
 import { and, eq } from "drizzle-orm";
 

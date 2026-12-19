@@ -1,5 +1,5 @@
-import type { ComposeSpecification } from "@company/server";
-import { addSuffixToSecretsRoot, generateRandomHash } from "@company/server";
+import type { ComposeSpecification } from "@intranet/server";
+import { addSuffixToSecretsRoot, generateRandomHash } from "@intranet/server";
 import { expect, test } from "vitest";
 import { parse } from "yaml";
 

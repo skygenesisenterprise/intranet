@@ -32,7 +32,7 @@ export const contactSalesSchema = z.object({
 		.toLowerCase()
 		.email("Enter a valid email address")
 		.max(200, "Email is too long"),
-	company: z
+	intranet: z
 		.string()
 		.trim()
 		.min(2, "Enter your organisation")
@@ -62,7 +62,7 @@ export type ContactSalesFormValues = Omit<ContactSalesInput, "consent" | "websit
 export const EMPTY_CONTACT_FORM: ContactSalesFormValues = {
 	fullName: "",
 	email: "",
-	company: "",
+	intranet: "",
 	interest: "Public Cloud",
 	region: "not-sure",
 	message: "",

@@ -1,13 +1,13 @@
 /**
- * @module @company/react
+ * @module @intranet/react
  *
- * Company's React component library built on Base UI and Tailwind CSS v4.
+ * Intranet's React component library built on Base UI and Tailwind CSS v4.
  *
  * **Key rules:**
  * - Use **semantic tokens only** (`bg-zenth-base`, `text-zenth-default`, etc.) — never raw Tailwind colors.
  * - **No `dark:` variant** — light/dark mode is handled automatically via CSS `light-dark()`.
  * - Merge custom classes with the `cn()` utility exported from this package.
- * - Import the precompiled stylesheet once: `import "@company/react/styles.css"`.
+ * - Import the precompiled stylesheet once: `import "@intranet/react/styles.css"`.
  *   Tailwind is not required in the consuming application.
  *
  * **Component categories:**
@@ -21,12 +21,12 @@
  * - **Other:** Label, Link
  *
  * **Blocks** (composite page-level components) are NOT exported here.
- * Install them via the CLI: `npx @company/react add <block-name>`.
+ * Install them via the CLI: `npx @intranet/react add <block-name>`.
  *
- * **AI resources:** See `@company/react/ai/component-registry.json` for full
+ * **AI resources:** See `@intranet/react/ai/component-registry.json` for full
  * component metadata including prop descriptions, variant values, and examples.
  *
- * @see {@link https://github.com/skygenesisenterprise/company} — Documentation
+ * @see {@link https://github.com/skygenesisenterprise/intranet} — Documentation
  */
 
 // Components
@@ -232,21 +232,21 @@ export {
   type KumoGridGap,
 } from "./components/grid";
 export {
-  CompanyLogo,
-  KUMO_COMPANY_LOGO_VARIANTS,
-  KUMO_COMPANY_LOGO_DEFAULT_VARIANTS,
-  type CompanyLogoProps,
-  type CompanyLogoVariant,
-  type CompanyLogoColor,
-  // PoweredByCompany component
-  PoweredByCompany,
-  type PoweredByCompanyProps,
+  IntranetLogo,
+  KUMO_INTRANET_LOGO_VARIANTS,
+  KUMO_INTRANET_LOGO_DEFAULT_VARIANTS,
+  type IntranetLogoProps,
+  type IntranetLogoVariant,
+  type IntranetLogoColor,
+  // PoweredByIntranet component
+  PoweredByIntranet,
+  type PoweredByIntranetProps,
   // SVG generation helper
-  generateCompanyLogoSvg,
-  type GenerateCompanyLogoSvgOptions,
-  type CompanyLogoSvgVariant,
-  type CompanyLogoSvgColor,
-} from "./components/company-logo";
+  generateIntranetLogoSvg,
+  type GenerateIntranetLogoSvgOptions,
+  type IntranetLogoSvgVariant,
+  type IntranetLogoSvgColor,
+} from "./components/intranet-logo";
 // DatePicker
 export {
   DatePicker,

@@ -1,4 +1,4 @@
-import { execAsync } from "@company/server";
+import { execAsync } from "@intranet/server";
 
 /** Returns if the current operating system is Windows Subsystem for Linux (WSL). */
 export const isWSL = async () => {

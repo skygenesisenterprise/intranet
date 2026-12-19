@@ -1,18 +1,18 @@
-import { db } from "@company/server/db";
+import { db } from "@intranet/server/db";
 import {
 	type apiCreateMongo,
 	backups,
 	buildAppName,
 	compose,
 	mongo,
-} from "@company/server/db/schema";
-import { generatePassword } from "@company/server/templates";
-import { buildMongo } from "@company/server/utils/databases/mongo";
+} from "@intranet/server/db/schema";
+import { generatePassword } from "@intranet/server/templates";
+import { buildMongo } from "@intranet/server/utils/databases/mongo";
 import {
 	pullImage,
 	waitForSwarmServiceConvergence,
-} from "@company/server/utils/docker/utils";
-import { execAsyncRemote } from "@company/server/utils/process/execAsync";
+} from "@intranet/server/utils/docker/utils";
+import { execAsyncRemote } from "@intranet/server/utils/process/execAsync";
 import { TRPCError } from "@trpc/server";
 import { eq, getTableColumns } from "drizzle-orm";
 import { quote } from "shell-quote";

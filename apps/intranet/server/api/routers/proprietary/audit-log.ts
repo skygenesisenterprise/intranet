@@ -1,4 +1,4 @@
-import { getAuditLogs } from "@company/server/services/proprietary/audit-log";
+import { getAuditLogs } from "@intranet/server/services/proprietary/audit-log";
 import { z } from "zod";
 import { createTRPCRouter, withPermission } from "../../trpc";
 

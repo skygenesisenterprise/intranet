@@ -3,26 +3,26 @@ import { docker } from "../constants";
 import { pullImage } from "../utils/docker/utils";
 export const initializePostgres = async () => {
 	const imageName = "postgres:16";
-	const containerName = "company-postgres";
+	const containerName = "intranet-postgres";
 	const settings: CreateServiceOptions = {
 		Name: containerName,
 		TaskTemplate: {
 			ContainerSpec: {
 				Image: imageName,
 				Env: [
-					"POSTGRES_USER=company",
-					"POSTGRES_DB=company",
+					"POSTGRES_USER=intranet",
+					"POSTGRES_DB=intranet",
 					"POSTGRES_PASSWORD=amukds4wi9001583845717ad2",
 				],
 				Mounts: [
 					{
 						Type: "volume",
-						Source: "company-postgres",
+						Source: "intranet-postgres",
 						Target: "/var/lib/postgresql/data",
 					},
 				],
 			},
-			Networks: [{ Target: "company-network" }],
+			Networks: [{ Target: "intranet-network" }],
 			Placement: {
 				Constraints: ["node.role==manager"],
 			},

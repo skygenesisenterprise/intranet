@@ -1,5 +1,5 @@
 import { spawnSync } from "node:child_process";
-import { createRestartSafeBackupCommand } from "@company/server/utils/volume-backups/backup";
+import { createRestartSafeBackupCommand } from "@intranet/server/utils/volume-backups/backup";
 import { describe, expect, it } from "vitest";
 
 const runCommand = (command: string) =>

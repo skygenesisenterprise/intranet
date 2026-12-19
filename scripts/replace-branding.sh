@@ -1,10 +1,10 @@
 #!/bin/bash
 
-# Script to replace company, discord, and company references with company
+# Script to replace intranet, discord, and intranet references with intranet
 
 set -euo pipefail
 
-REPO_ROOT="/home/liam/Bureau/enterprise/company"
+REPO_ROOT="/home/liam/Bureau/enterprise/intranet"
 cd "$REPO_ROOT"
 
 # Files to exclude
@@ -53,40 +53,40 @@ replace_in_files() {
     done <<< "$files"
 }
 
-# Replace company with company
-replace_in_files "company" "company"
-replace_in_files "COMPANY" "COMPANY"
-replace_in_files "company" "company"
+# Replace intranet with intranet
+replace_in_files "intranet" "intranet"
+replace_in_files "INTRANET" "INTRANET"
+replace_in_files "intranet" "intranet"
 
-# Replace company with company
-replace_in_files "company" "company"
-replace_in_files "Notploy" "Company"
-replace_in_files "NOTPLOY" "COMPANY"
+# Replace intranet with intranet
+replace_in_files "intranet" "intranet"
+replace_in_files "Intranet" "Intranet"
+replace_in_files "INTRANET" "INTRANET"
 
 # Replace discord references (but be careful with URLs)
 # We'll handle URLs separately
 
-# Replace discord webhook URLs with company equivalents
-replace_in_files "discord.gg/GUkDugVh34" "company.com/community"
-replace_in_files "discord.com/api/webhooks" "company.com/api/webhooks"
+# Replace discord webhook URLs with intranet equivalents
+replace_in_files "discord.gg/GUkDugVh34" "intranet.com/community"
+replace_in_files "discord.com/api/webhooks" "intranet.com/api/webhooks"
 
-# Replace discord notification type with company
-replace_in_files 'notificationType: z.literal("discord")' 'notificationType: z.literal("company")'
-replace_in_files 'type: z.literal("discord")' 'type: z.literal("company")'
+# Replace discord notification type with intranet
+replace_in_files 'notificationType: z.literal("discord")' 'notificationType: z.literal("intranet")'
+replace_in_files 'type: z.literal("discord")' 'type: z.literal("intranet")'
 
 # Replace discord table references
-replace_in_files 'discord: true,' 'company: true,'
-replace_in_files 'discordId' 'companyId'
+replace_in_files 'discord: true,' 'intranet: true,'
+replace_in_files 'discordId' 'intranetId'
 
 # Replace package names
-replace_in_files "@company/server" "@company/server"
-replace_in_files "@company/status" "@company/status"
+replace_in_files "@intranet/server" "@intranet/server"
+replace_in_files "@intranet/status" "@intranet/status"
 
 # Replace directory names in comments
-replace_in_files "apps/astron" "apps/company"
+replace_in_files "apps/astron" "apps/intranet"
 
 # Replace in Docker image names
-replace_in_files "skygenesisenterprise/company" "skygenesisenterprise/company"
+replace_in_files "skygenesisenterprise/intranet" "skygenesisenterprise/intranet"
 
 echo ""
 echo "Replacement complete!"

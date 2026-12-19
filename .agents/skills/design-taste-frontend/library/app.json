@@ -209,7 +209,7 @@
       "id": "accent-ladder",
       "name": "Accent ladder",
       "theme": "light",
-      "basis": "3 screens: a newsletter home, a network analytics overview, a cap-table company home",
+      "basis": "3 screens: a newsletter home, a network analytics overview, a cap-table intranet home",
       "suits": [
         "creator",
         "smb-admin",

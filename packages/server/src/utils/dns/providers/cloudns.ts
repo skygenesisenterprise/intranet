@@ -1,4 +1,4 @@
-import type { cloudnsDnsConfigSchema } from "@company/server/db/schema";
+import type { cloudnsDnsConfigSchema } from "@intranet/server/db/schema";
 import type { z } from "zod";
 import { createDnsHttp, stripTrailingDot, toSubdomain } from "../http";
 import type { DnsClient } from "../types";

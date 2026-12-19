@@ -1,5 +1,5 @@
-import type { AuditResourceType } from "@company/server/db/schema";
-import { ProjectQuotaExceededError } from "@company/server/services/project-quota";
+import type { AuditResourceType } from "@intranet/server/db/schema";
+import { ProjectQuotaExceededError } from "@intranet/server/services/project-quota";
 import { audit } from "./audit";
 
 interface QuotaAuditCtx {

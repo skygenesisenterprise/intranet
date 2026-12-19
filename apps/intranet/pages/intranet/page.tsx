@@ -1,30 +1,30 @@
 import { CtaBand, Section } from "@/components/site/Sections";
 import { PageHeader } from "@/components/site/PageHeader";
-import { companyPages } from "@/lib/content/pages";
+import { intranetPages } from "@/lib/content/pages";
 import { pageMetadata } from "@/lib/domain/queries";
 import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = pageMetadata({
-	title: "Company",
+	title: "Intranet",
 	description:
-		"About Company and Sky Genesis Enterprise: company information, careers, partners, contact and newsroom.",
-	path: "/company",
+		"About Intranet and Sky Genesis Enterprise: intranet information, careers, partners, contact and newsroom.",
+	path: "/intranet",
 });
 
-export default function CompanyPage() {
+export default function IntranetPage() {
 	return (
 		<>
 			<PageHeader
-				eyebrow="Company"
-				title="Company, built by Sky Genesis Enterprise"
-				description="A cloud infrastructure brand with European roots and global ambitions. This section covers the company, the partnership model and how to reach the right team."
-				breadcrumbs={[{ name: "Company", path: "/company" }]}
+				eyebrow="Intranet"
+				title="Intranet, built by Sky Genesis Enterprise"
+				description="A cloud infrastructure brand with European roots and global ambitions. This section covers the intranet, the partnership model and how to reach the right team."
+				breadcrumbs={[{ name: "Intranet", path: "/intranet" }]}
 			/>
 
-			<Section title="Company information">
+			<Section title="Intranet information">
 				<div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-					{companyPages.map((page) => (
+					{intranetPages.map((page) => (
 						<Link
 							key={page.path}
 							href={page.path}
@@ -67,7 +67,7 @@ export default function CompanyPage() {
 				title="Talk to the right team"
 				description="Commercial, technical and partnership requests take different routes. Choose the one that matches your question."
 				primary={{ href: "/contact-sales", label: "Contact sales" }}
-				secondary={{ href: "/company/contact", label: "All contact routes" }}
+				secondary={{ href: "/intranet/contact", label: "All contact routes" }}
 			/>
 		</>
 	);

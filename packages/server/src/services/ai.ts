@@ -1,13 +1,13 @@
-import { db } from "@company/server/db";
-import { ai, organization } from "@company/server/db/schema";
-import { aiCustomProviderSchema } from "@company/server/db/schema/ai";
+import { db } from "@intranet/server/db";
+import { ai, organization } from "@intranet/server/db/schema";
+import { aiCustomProviderSchema } from "@intranet/server/db/schema/ai";
 import {
 	type AiCapabilities,
 	getAiProviderLabel,
 	getAiProviderPreset,
 	getModelCapabilities,
 	resolveAiProviderId,
-} from "@company/server/utils/ai/contracts";
+} from "@intranet/server/utils/ai/contracts";
 import {
 	type AiConnectionTestResult,
 	type AiModelInfo,
@@ -16,7 +16,7 @@ import {
 	normalizeAiError,
 	testAiConnection,
 	validateAiEndpointUrl,
-} from "@company/server/utils/ai/runtime";
+} from "@intranet/server/utils/ai/runtime";
 import { TRPCError } from "@trpc/server";
 import { and, desc, eq } from "drizzle-orm";
 import { z } from "zod";

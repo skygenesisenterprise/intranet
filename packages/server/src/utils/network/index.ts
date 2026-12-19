@@ -1,4 +1,4 @@
-import type { NetworkProviderConfig } from "@company/server/db/schema";
+import type { NetworkProviderConfig } from "@intranet/server/db/schema";
 import {
 	type NetworkCapabilityMatrix,
 	networkProviderCategory,

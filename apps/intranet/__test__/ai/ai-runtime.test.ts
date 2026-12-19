@@ -4,13 +4,13 @@ import {
 	getCapabilityWarnings,
 	getModelCapabilities,
 	resolveAiProviderId,
-} from "@company/server/utils/ai/contracts";
-import { toAiSettingView } from "@company/server/services/ai";
+} from "@intranet/server/utils/ai/contracts";
+import { toAiSettingView } from "@intranet/server/services/ai";
 import {
 	AiRuntimeError,
 	normalizeAiError,
 	validateAiEndpointUrl,
-} from "@company/server/utils/ai/runtime";
+} from "@intranet/server/utils/ai/runtime";
 
 describe("resolveAiProviderId", () => {
 	it("resolves known provider hostnames", () => {

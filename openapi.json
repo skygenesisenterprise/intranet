@@ -1,21 +1,21 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "company API",
-    "description": "Complete API documentation for company - Deploy applications, manage databases, and orchestrate your infrastructure. This API allows you to programmatically manage all aspects of your company instance.",
+    "title": "intranet API",
+    "description": "Complete API documentation for intranet - Deploy applications, manage databases, and orchestrate your infrastructure. This API allows you to programmatically manage all aspects of your intranet instance.",
     "version": "1.0.0",
     "contact": {
-      "name": "company Team",
-      "url": "https://company.com"
+      "name": "intranet Team",
+      "url": "https://intranet.com"
     },
     "license": {
       "name": "Apache 2.0",
-      "url": "https://github.com/skygenesisenterprise/company/blob/master/LICENSE"
+      "url": "https://github.com/skygenesisenterprise/intranet/blob/master/LICENSE"
     }
   },
   "servers": [
     {
-      "url": "https://your-company-instance.com/api"
+      "url": "https://your-intranet-instance.com/api"
     }
   ],
   "tags": [
@@ -214,7 +214,7 @@
   ],
   "externalDocs": {
     "description": "Full documentation",
-    "url": "https://docs.company.com"
+    "url": "https://docs.intranet.com"
   },
   "paths": {
     "/admin.setupMonitoring": {
@@ -3406,7 +3406,7 @@
                       }
                     ]
                   },
-                  "detachcompanyNetwork": {
+                  "detachintranetNetwork": {
                     "type": "boolean"
                   },
                   "isolatedNetwork": {
@@ -9871,7 +9871,7 @@
       "post": {
         "operationId": "cicd-deploy",
         "summary": "Deploy a commit",
-        "description": "Queues a deployment for an exact commit sha and returns the company deployment id, which can be polled with the status endpoint.",
+        "description": "Queues a deployment for an exact commit sha and returns the intranet deployment id, which can be polled with the status endpoint.",
         "tags": [
           "cicd"
         ],
@@ -10043,7 +10043,7 @@
       "get": {
         "operationId": "cicd-status",
         "summary": "Get a deployment status",
-        "description": "Returns the company status, the GitHub Deployments state to publish, and the links to the deployment and its logs.",
+        "description": "Returns the intranet status, the GitHub Deployments state to publish, and the links to the deployment and its logs.",
         "tags": [
           "cicd"
         ],
@@ -10133,7 +10133,7 @@
       "get": {
         "operationId": "cicd-logs",
         "summary": "Read deployment logs",
-        "description": "Returns the last lines of the build log, so a workflow can surface a failing build without asking the user to open company.",
+        "description": "Returns the last lines of the build log, so a workflow can surface a failing build without asking the user to open intranet.",
         "tags": [
           "cicd"
         ],
@@ -12737,14 +12737,14 @@
                                 "type": "string"
                               }
                             },
-                            "detachcompanyNetwork": {
+                            "detachintranetNetwork": {
                               "type": "boolean"
                             }
                           },
                           "required": [
                             "serviceName",
                             "networkIds",
-                            "detachcompanyNetwork"
+                            "detachintranetNetwork"
                           ]
                         }
                       },
@@ -17227,7 +17227,7 @@
                         "properties": {
                           "providerType": {
                             "type": "string",
-                            "const": "company"
+                            "const": "intranet"
                           },
                           "apiToken": {
                             "type": "string",
@@ -17779,7 +17779,7 @@
                         "properties": {
                           "providerType": {
                             "type": "string",
-                            "const": "company-internal"
+                            "const": "intranet-internal"
                           },
                           "defaultTtl": {
                             "default": 300,
@@ -17896,7 +17896,7 @@
                         "properties": {
                           "providerType": {
                             "type": "string",
-                            "const": "company"
+                            "const": "intranet"
                           },
                           "apiToken": {
                             "type": "string",
@@ -18448,7 +18448,7 @@
                         "properties": {
                           "providerType": {
                             "type": "string",
-                            "const": "company-internal"
+                            "const": "intranet-internal"
                           },
                           "defaultTtl": {
                             "default": 300,
@@ -18812,7 +18812,7 @@
                         "properties": {
                           "providerType": {
                             "type": "string",
-                            "const": "company"
+                            "const": "intranet"
                           },
                           "apiToken": {
                             "type": "string",
@@ -19364,7 +19364,7 @@
                         "properties": {
                           "providerType": {
                             "type": "string",
-                            "const": "company-internal"
+                            "const": "intranet-internal"
                           },
                           "defaultTtl": {
                             "default": 300,
@@ -28609,7 +28609,7 @@
                       }
                     ]
                   },
-                  "detachcompanyNetwork": {
+                  "detachintranetNetwork": {
                     "type": "boolean"
                   },
                   "createdAt": {
@@ -30489,7 +30489,7 @@
                       }
                     ]
                   },
-                  "detachcompanyNetwork": {
+                  "detachintranetNetwork": {
                     "type": "boolean"
                   }
                 },
@@ -32601,7 +32601,7 @@
                       }
                     ]
                   },
-                  "detachcompanyNetwork": {
+                  "detachintranetNetwork": {
                     "type": "boolean"
                   }
                 },
@@ -35389,7 +35389,7 @@
                       }
                     ]
                   },
-                  "detachcompanyNetwork": {
+                  "detachintranetNetwork": {
                     "type": "boolean"
                   }
                 },
@@ -36013,13 +36013,13 @@
                   "databaseBackup": {
                     "type": "boolean"
                   },
-                  "companyBackup": {
+                  "intranetBackup": {
                     "type": "boolean"
                   },
                   "volumeBackup": {
                     "type": "boolean"
                   },
-                  "companyRestart": {
+                  "intranetRestart": {
                     "type": "boolean"
                   },
                   "name": {
@@ -36045,9 +36045,9 @@
                 "required": [
                   "appBuildError",
                   "databaseBackup",
-                  "companyBackup",
+                  "intranetBackup",
                   "volumeBackup",
-                  "companyRestart",
+                  "intranetRestart",
                   "name",
                   "appDeploy",
                   "dockerCleanup",
@@ -36140,13 +36140,13 @@
                   "databaseBackup": {
                     "type": "boolean"
                   },
-                  "companyBackup": {
+                  "intranetBackup": {
                     "type": "boolean"
                   },
                   "volumeBackup": {
                     "type": "boolean"
                   },
-                  "companyRestart": {
+                  "intranetRestart": {
                     "type": "boolean"
                   },
                   "name": {
@@ -36359,13 +36359,13 @@
                   "databaseBackup": {
                     "type": "boolean"
                   },
-                  "companyBackup": {
+                  "intranetBackup": {
                     "type": "boolean"
                   },
                   "volumeBackup": {
                     "type": "boolean"
                   },
-                  "companyRestart": {
+                  "intranetRestart": {
                     "type": "boolean"
                   },
                   "name": {
@@ -36395,9 +36395,9 @@
                 "required": [
                   "appBuildError",
                   "databaseBackup",
-                  "companyBackup",
+                  "intranetBackup",
                   "volumeBackup",
-                  "companyRestart",
+                  "intranetRestart",
                   "name",
                   "appDeploy",
                   "dockerCleanup",
@@ -36491,13 +36491,13 @@
                   "databaseBackup": {
                     "type": "boolean"
                   },
-                  "companyBackup": {
+                  "intranetBackup": {
                     "type": "boolean"
                   },
                   "volumeBackup": {
                     "type": "boolean"
                   },
-                  "companyRestart": {
+                  "intranetRestart": {
                     "type": "boolean"
                   },
                   "name": {
@@ -36720,13 +36720,13 @@
                   "databaseBackup": {
                     "type": "boolean"
                   },
-                  "companyBackup": {
+                  "intranetBackup": {
                     "type": "boolean"
                   },
                   "volumeBackup": {
                     "type": "boolean"
                   },
-                  "companyRestart": {
+                  "intranetRestart": {
                     "type": "boolean"
                   },
                   "name": {
@@ -36752,9 +36752,9 @@
                 "required": [
                   "appBuildError",
                   "databaseBackup",
-                  "companyBackup",
+                  "intranetBackup",
                   "volumeBackup",
-                  "companyRestart",
+                  "intranetRestart",
                   "name",
                   "appDeploy",
                   "dockerCleanup",
@@ -36847,13 +36847,13 @@
                   "databaseBackup": {
                     "type": "boolean"
                   },
-                  "companyBackup": {
+                  "intranetBackup": {
                     "type": "boolean"
                   },
                   "volumeBackup": {
                     "type": "boolean"
                   },
-                  "companyRestart": {
+                  "intranetRestart": {
                     "type": "boolean"
                   },
                   "name": {
@@ -37066,13 +37066,13 @@
                   "databaseBackup": {
                     "type": "boolean"
                   },
-                  "companyBackup": {
+                  "intranetBackup": {
                     "type": "boolean"
                   },
                   "volumeBackup": {
                     "type": "boolean"
                   },
-                  "companyRestart": {
+                  "intranetRestart": {
                     "type": "boolean"
                   },
                   "name": {
@@ -37118,9 +37118,9 @@
                 "required": [
                   "appBuildError",
                   "databaseBackup",
-                  "companyBackup",
+                  "intranetBackup",
                   "volumeBackup",
-                  "companyRestart",
+                  "intranetRestart",
                   "name",
                   "appDeploy",
                   "dockerCleanup",
@@ -37217,13 +37217,13 @@
                   "databaseBackup": {
                     "type": "boolean"
                   },
-                  "companyBackup": {
+                  "intranetBackup": {
                     "type": "boolean"
                   },
                   "volumeBackup": {
                     "type": "boolean"
                   },
-                  "companyRestart": {
+                  "intranetRestart": {
                     "type": "boolean"
                   },
                   "name": {
@@ -37481,13 +37481,13 @@
                   "databaseBackup": {
                     "type": "boolean"
                   },
-                  "companyBackup": {
+                  "intranetBackup": {
                     "type": "boolean"
                   },
                   "volumeBackup": {
                     "type": "boolean"
                   },
-                  "companyRestart": {
+                  "intranetRestart": {
                     "type": "boolean"
                   },
                   "name": {
@@ -37521,9 +37521,9 @@
                 "required": [
                   "appBuildError",
                   "databaseBackup",
-                  "companyBackup",
+                  "intranetBackup",
                   "volumeBackup",
-                  "companyRestart",
+                  "intranetRestart",
                   "name",
                   "appDeploy",
                   "dockerCleanup",
@@ -37617,13 +37617,13 @@
                   "databaseBackup": {
                     "type": "boolean"
                   },
-                  "companyBackup": {
+                  "intranetBackup": {
                     "type": "boolean"
                   },
                   "volumeBackup": {
                     "type": "boolean"
                   },
-                  "companyRestart": {
+                  "intranetRestart": {
                     "type": "boolean"
                   },
                   "name": {
@@ -38101,10 +38101,10 @@
                 "type": "object",
                 "properties": {
                   "ServerType": {
-                    "default": "company",
+                    "default": "intranet",
                     "type": "string",
                     "enum": [
-                      "company",
+                      "intranet",
                       "Remote"
                     ]
                   },
@@ -38224,13 +38224,13 @@
                   "databaseBackup": {
                     "type": "boolean"
                   },
-                  "companyBackup": {
+                  "intranetBackup": {
                     "type": "boolean"
                   },
                   "volumeBackup": {
                     "type": "boolean"
                   },
-                  "companyRestart": {
+                  "intranetRestart": {
                     "type": "boolean"
                   },
                   "name": {
@@ -38264,9 +38264,9 @@
                 "required": [
                   "appBuildError",
                   "databaseBackup",
-                  "companyBackup",
+                  "intranetBackup",
                   "volumeBackup",
-                  "companyRestart",
+                  "intranetRestart",
                   "name",
                   "appDeploy",
                   "dockerCleanup",
@@ -38361,13 +38361,13 @@
                   "databaseBackup": {
                     "type": "boolean"
                   },
-                  "companyBackup": {
+                  "intranetBackup": {
                     "type": "boolean"
                   },
                   "volumeBackup": {
                     "type": "boolean"
                   },
-                  "companyRestart": {
+                  "intranetRestart": {
                     "type": "boolean"
                   },
                   "name": {
@@ -38598,13 +38598,13 @@
                   "databaseBackup": {
                     "type": "boolean"
                   },
-                  "companyBackup": {
+                  "intranetBackup": {
                     "type": "boolean"
                   },
                   "volumeBackup": {
                     "type": "boolean"
                   },
-                  "companyRestart": {
+                  "intranetRestart": {
                     "type": "boolean"
                   },
                   "name": {
@@ -38638,9 +38638,9 @@
                 "required": [
                   "appBuildError",
                   "databaseBackup",
-                  "companyBackup",
+                  "intranetBackup",
                   "volumeBackup",
-                  "companyRestart",
+                  "intranetRestart",
                   "name",
                   "appDeploy",
                   "dockerCleanup",
@@ -38735,13 +38735,13 @@
                   "databaseBackup": {
                     "type": "boolean"
                   },
-                  "companyBackup": {
+                  "intranetBackup": {
                     "type": "boolean"
                   },
                   "volumeBackup": {
                     "type": "boolean"
                   },
-                  "companyRestart": {
+                  "intranetRestart": {
                     "type": "boolean"
                   },
                   "name": {
@@ -38973,13 +38973,13 @@
                   "databaseBackup": {
                     "type": "boolean"
                   },
-                  "companyBackup": {
+                  "intranetBackup": {
                     "type": "boolean"
                   },
                   "volumeBackup": {
                     "type": "boolean"
                   },
-                  "companyRestart": {
+                  "intranetRestart": {
                     "type": "boolean"
                   },
                   "name": {
@@ -39008,9 +39008,9 @@
                 "required": [
                   "appBuildError",
                   "databaseBackup",
-                  "companyBackup",
+                  "intranetBackup",
                   "volumeBackup",
-                  "companyRestart",
+                  "intranetRestart",
                   "name",
                   "appDeploy",
                   "dockerCleanup",
@@ -39102,13 +39102,13 @@
                   "databaseBackup": {
                     "type": "boolean"
                   },
-                  "companyBackup": {
+                  "intranetBackup": {
                     "type": "boolean"
                   },
                   "volumeBackup": {
                     "type": "boolean"
                   },
-                  "companyRestart": {
+                  "intranetRestart": {
                     "type": "boolean"
                   },
                   "name": {
@@ -39327,13 +39327,13 @@
                   "databaseBackup": {
                     "type": "boolean"
                   },
-                  "companyBackup": {
+                  "intranetBackup": {
                     "type": "boolean"
                   },
                   "volumeBackup": {
                     "type": "boolean"
                   },
-                  "companyRestart": {
+                  "intranetRestart": {
                     "type": "boolean"
                   },
                   "name": {
@@ -39451,13 +39451,13 @@
                   "databaseBackup": {
                     "type": "boolean"
                   },
-                  "companyBackup": {
+                  "intranetBackup": {
                     "type": "boolean"
                   },
                   "volumeBackup": {
                     "type": "boolean"
                   },
-                  "companyRestart": {
+                  "intranetRestart": {
                     "type": "boolean"
                   },
                   "name": {
@@ -39682,13 +39682,13 @@
                   "databaseBackup": {
                     "type": "boolean"
                   },
-                  "companyBackup": {
+                  "intranetBackup": {
                     "type": "boolean"
                   },
                   "volumeBackup": {
                     "type": "boolean"
                   },
-                  "companyRestart": {
+                  "intranetRestart": {
                     "type": "boolean"
                   },
                   "name": {
@@ -39711,9 +39711,9 @@
                 "required": [
                   "appBuildError",
                   "databaseBackup",
-                  "companyBackup",
+                  "intranetBackup",
                   "volumeBackup",
-                  "companyRestart",
+                  "intranetRestart",
                   "name",
                   "appDeploy",
                   "dockerCleanup",
@@ -39805,13 +39805,13 @@
                   "databaseBackup": {
                     "type": "boolean"
                   },
-                  "companyBackup": {
+                  "intranetBackup": {
                     "type": "boolean"
                   },
                   "volumeBackup": {
                     "type": "boolean"
                   },
-                  "companyRestart": {
+                  "intranetRestart": {
                     "type": "boolean"
                   },
                   "name": {
@@ -40018,13 +40018,13 @@
                   "databaseBackup": {
                     "type": "boolean"
                   },
-                  "companyBackup": {
+                  "intranetBackup": {
                     "type": "boolean"
                   },
                   "volumeBackup": {
                     "type": "boolean"
                   },
-                  "companyRestart": {
+                  "intranetRestart": {
                     "type": "boolean"
                   },
                   "name": {
@@ -40047,9 +40047,9 @@
                 "required": [
                   "appBuildError",
                   "databaseBackup",
-                  "companyBackup",
+                  "intranetBackup",
                   "volumeBackup",
-                  "companyRestart",
+                  "intranetRestart",
                   "name",
                   "appDeploy",
                   "dockerCleanup",
@@ -40141,13 +40141,13 @@
                   "databaseBackup": {
                     "type": "boolean"
                   },
-                  "companyBackup": {
+                  "intranetBackup": {
                     "type": "boolean"
                   },
                   "volumeBackup": {
                     "type": "boolean"
                   },
-                  "companyRestart": {
+                  "intranetRestart": {
                     "type": "boolean"
                   },
                   "name": {
@@ -40354,13 +40354,13 @@
                   "databaseBackup": {
                     "type": "boolean"
                   },
-                  "companyBackup": {
+                  "intranetBackup": {
                     "type": "boolean"
                   },
                   "volumeBackup": {
                     "type": "boolean"
                   },
-                  "companyRestart": {
+                  "intranetRestart": {
                     "type": "boolean"
                   },
                   "name": {
@@ -40550,13 +40550,13 @@
                   "databaseBackup": {
                     "type": "boolean"
                   },
-                  "companyBackup": {
+                  "intranetBackup": {
                     "type": "boolean"
                   },
                   "volumeBackup": {
                     "type": "boolean"
                   },
-                  "companyRestart": {
+                  "intranetRestart": {
                     "type": "boolean"
                   },
                   "name": {
@@ -40863,7 +40863,7 @@
                     "type": "string",
                     "enum": [
                       "aws",
-                      "company-r2",
+                      "intranet-r2",
                       "scaleway",
                       "wasabi",
                       "digitalocean",
@@ -40878,7 +40878,7 @@
                       "seaweedfs",
                       "garage",
                       "s3-compatible",
-                      "company-internal"
+                      "intranet-internal"
                     ]
                   },
                   "category": {
@@ -41028,7 +41028,7 @@
                     "type": "string",
                     "enum": [
                       "aws",
-                      "company-r2",
+                      "intranet-r2",
                       "scaleway",
                       "wasabi",
                       "digitalocean",
@@ -41043,7 +41043,7 @@
                       "seaweedfs",
                       "garage",
                       "s3-compatible",
-                      "company-internal"
+                      "intranet-internal"
                     ]
                   },
                   "category": {
@@ -41613,7 +41613,7 @@
                     "type": "string",
                     "enum": [
                       "aws",
-                      "company-r2",
+                      "intranet-r2",
                       "scaleway",
                       "wasabi",
                       "digitalocean",
@@ -41628,7 +41628,7 @@
                       "seaweedfs",
                       "garage",
                       "s3-compatible",
-                      "company-internal"
+                      "intranet-internal"
                     ]
                   },
                   "category": {
@@ -45344,7 +45344,7 @@
                       }
                     ]
                   },
-                  "detachcompanyNetwork": {
+                  "detachintranetNetwork": {
                     "type": "boolean"
                   }
                 },
@@ -49152,7 +49152,7 @@
                       }
                     ]
                   },
-                  "detachcompanyNetwork": {
+                  "detachintranetNetwork": {
                     "type": "boolean"
                   }
                 },
@@ -56491,9 +56491,9 @@
         }
       }
     },
-    "/settings.getcompanyVersion": {
+    "/settings.getintranetVersion": {
       "get": {
-        "operationId": "settings-getcompanyVersion",
+        "operationId": "settings-getintranetVersion",
         "tags": [
           "settings"
         ],
@@ -58590,9 +58590,9 @@
         }
       }
     },
-    "/settings.getcompanyCloudIps": {
+    "/settings.getintranetCloudIps": {
       "get": {
-        "operationId": "settings-getcompanyCloudIps",
+        "operationId": "settings-getintranetCloudIps",
         "tags": [
           "settings"
         ],
@@ -74125,7 +74125,7 @@
                       "application",
                       "compose",
                       "server",
-                      "company-server"
+                      "intranet-server"
                     ]
                   },
                   "command": {
@@ -74296,7 +74296,7 @@
                       "application",
                       "compose",
                       "server",
-                      "company-server"
+                      "intranet-server"
                     ]
                   },
                   "command": {
@@ -74526,7 +74526,7 @@
                 "application",
                 "compose",
                 "server",
-                "company-server"
+                "intranet-server"
               ]
             },
             "required": true
@@ -79983,7 +79983,7 @@
         "type": "apiKey",
         "in": "header",
         "name": "x-api-key",
-        "description": "API key authentication. Generate an API key from your company dashboard under Settings > API Keys."
+        "description": "API key authentication. Generate an API key from your intranet dashboard under Settings > API Keys."
       }
     }
   },

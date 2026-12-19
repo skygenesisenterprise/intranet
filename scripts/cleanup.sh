@@ -2,7 +2,7 @@
 set -e
 
 # Uninstall helper
-echo "This will remove Company containers and networks."
+echo "This will remove Intranet containers and networks."
 echo "Persistent volumes (postgres data, config) will NOT be removed unless specified."
 echo ""
 read -p "Continue? [y/N]: " -n 1 -r
@@ -10,5 +10,5 @@ echo
 if [[ $REPLY =~ ^[Yy]$ ]]; then
     docker compose down --remove-orphans
     echo "Application removed. Data volumes preserved."
-    echo "To remove data volumes, run: docker volume rm company-postgres-data company-config company-docker"
+    echo "To remove data volumes, run: docker volume rm intranet-postgres-data intranet-config intranet-docker"
 fi

@@ -1,11 +1,11 @@
-import { db } from "@company/server/db";
-import { type apiCreateRegistry, registry } from "@company/server/db/schema";
-import { execAsync } from "@company/server/utils/process/execAsync";
+import { db } from "@intranet/server/db";
+import { type apiCreateRegistry, registry } from "@intranet/server/db/schema";
+import { execAsync } from "@intranet/server/utils/process/execAsync";
 import {
 	createOciRegistryAdapter,
 	normalizeRegistryEndpoint,
 	type RegistryCredentials,
-} from "@company/server/utils/registry";
+} from "@intranet/server/utils/registry";
 import { TRPCError } from "@trpc/server";
 import { eq } from "drizzle-orm";
 import type { z } from "zod";

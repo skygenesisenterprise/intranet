@@ -5,7 +5,7 @@ import {
 	createRouterConfig,
 	type ApplicationNested,
 	type Domain,
-} from "@company/server";
+} from "@intranet/server";
 import { describe, expect, test } from "vitest";
 
 const app = {
@@ -46,28 +46,28 @@ describe("buildGatewayErrorsConfig", () => {
 		expect(http?.middlewares?.[GATEWAY_ERRORS_MIDDLEWARE_NAME]).toEqual({
 			errors: {
 				status: ["500-599"],
-				service: "notploy-gateway-errors",
-				query: "/__notploy_error?status={status}",
+				service: "intranet-gateway-errors",
+				query: "/__intranet_error?status={status}",
 			},
 		});
-		expect(http?.services?.["notploy-gateway-errors"]).toEqual({
+		expect(http?.services?.["intranet-gateway-errors"]).toEqual({
 			loadBalancer: {
-				servers: [{ url: "http://notploy-gateway-errors:8080" }],
+				servers: [{ url: "http://intranet-gateway-errors:8080" }],
 				passHostHeader: true,
 			},
 		});
-		expect(http?.routers?.["notploy-gateway-errors-web"]).toMatchObject({
+		expect(http?.routers?.["intranet-gateway-errors-web"]).toMatchObject({
 			rule: "PathPrefix(`/`)",
 			priority: 1,
-			service: "notploy-gateway-errors",
+			service: "intranet-gateway-errors",
 			entryPoints: ["web"],
 		});
 		expect(
-			http?.routers?.["notploy-gateway-errors-websecure"],
+			http?.routers?.["intranet-gateway-errors-websecure"],
 		).toMatchObject({
 			rule: "PathPrefix(`/`)",
 			priority: 1,
-			service: "notploy-gateway-errors",
+			service: "intranet-gateway-errors",
 			entryPoints: ["websecure"],
 		});
 	});

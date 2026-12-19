@@ -1,19 +1,19 @@
 # syntax=docker/dockerfile:1
 #
-# Company — single canonical Dockerfile for the platform.
+# Intranet — single canonical Dockerfile for the platform.
 #
 # Built from the repository root: the whole monorepo is one pnpm workspace with
 # a single `pnpm-lock.yaml`, so only the root context is ever used.
 #
-#   docker build -t company .                    # the platform image (default target)
-#   docker build --target dev -t company-dev .   # development image
-#   docker build --target status -t company-status .
+#   docker build -t intranet .                    # the platform image (default target)
+#   docker build --target dev -t intranet-dev .   # development image
+#   docker build --target status -t intranet-status .
 #   docker buildx build --target platform .
 #
 # Stages / targets
 #   base        Node + pnpm toolchain
 #   dev         dependencies only, runs `next dev` or the backend dev server
-#   builder     installs + compiles the app, deploys a pruned /prod/company
+#   builder     installs + compiles the app, deploys a pruned /prod/intranet
 #   status      standalone status page (separate product, not part of the stack)
 #   platform    client AND api in one artifact — LAST => default target
 #
@@ -21,9 +21,9 @@
 # publish a single image (.github/workflows/docker-publish.yml), and the role of a
 # container is chosen at runtime rather than at build time:
 #
-#   COMPANY_ROLE=client   `next start`                    (port 3000)
-#   COMPANY_ROLE=api      `node dist/server.mjs`          (port 4000)
-#   COMPANY_ROLE=migrate  one-shot migrations, then exit
+#   INTRANET_ROLE=client   `next start`                    (port 3000)
+#   INTRANET_ROLE=api      `node dist/server.mjs`          (port 4000)
+#   INTRANET_ROLE=migrate  one-shot migrations, then exit
 #
 # Client and API therefore always come from the same digest and can never drift
 # apart. The production images never run as root, never carry build tooling, and
@@ -50,9 +50,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates
 
 # ---------------------------------------------------------------------------
 # Development image (dependencies + sources, never a production build). The
-# `dev` Compose services synchronise apps/company and packages over this stage's
+# `dev` Compose services synchronise apps/intranet and packages over this stage's
 # sources, so the dev servers always run the code on the host and hot-reload it.
-# `COMPANY_ROLE` selects which one the entrypoint starts.
+# `INTRANET_ROLE` selects which one the entrypoint starts.
 # ---------------------------------------------------------------------------
 FROM base AS dev
 COPY . /usr/src/app
@@ -90,19 +90,19 @@ ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
 
 # Server bundle (esbuild: dist/server.mjs, dist/migration.mjs, …) and Next build.
-RUN pnpm --filter=./apps/company run build
+RUN pnpm --filter=./apps/intranet run build
 
 # Pruned production deployment: package.json + the node_modules subset the runtime
 # needs, with the workspace packages resolved. Every runtime artifact copies from here.
-RUN pnpm --filter=./apps/company --prod deploy --legacy /prod/company
+RUN pnpm --filter=./apps/intranet --prod deploy --legacy /prod/intranet
 
 # ---------------------------------------------------------------------------
-# Company Status — the standalone status page (apps/status + the
+# Intranet Status — the standalone status page (apps/status + the
 # packages/status engine). Deliberately independent from the platform: no
 # PostgreSQL, no Redis, no workers. The engine owns a dedicated SQLite file under
 # STATUS_DATA_DIR, so the whole product is one container and one volume.
 #
-#   docker build --target status -t company-status .
+#   docker build --target status -t intranet-status .
 #
 # Kept before `platform` so `platform` stays the default target (the last stage).
 # ---------------------------------------------------------------------------
@@ -113,8 +113,8 @@ RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
 # Status engine bundle (seed CLI included) and the Next status app.
-RUN pnpm --filter=@company/status run build
-RUN pnpm --filter=@company/status-app run build
+RUN pnpm --filter=@intranet/status run build
+RUN pnpm --filter=@intranet/status-app run build
 # Pruned production deployment of the status app.
 RUN pnpm --filter=./apps/status --prod deploy --legacy /prod/status
 
@@ -134,21 +134,21 @@ COPY --from=status-builder /usr/src/app/apps/status/next.config.mjs ./next.confi
 # Seed CLI (bundled): resolves its dependencies from the node_modules above.
 COPY --from=status-builder /usr/src/app/packages/status/dist ./engine-dist
 
-ARG COMPANY_VERSION=dev
-LABEL org.opencontainers.image.title="company-status" \
-      org.opencontainers.image.description="Company Status — status page, incidents and uptime history" \
-      org.opencontainers.image.source="https://github.com/skygenesisenterprise/company" \
-      org.opencontainers.image.version="${COMPANY_VERSION}" \
+ARG INTRANET_VERSION=dev
+LABEL org.opencontainers.image.title="intranet-status" \
+      org.opencontainers.image.description="Intranet Status — status page, incidents and uptime history" \
+      org.opencontainers.image.source="https://github.com/skygenesisenterprise/intranet" \
+      org.opencontainers.image.version="${INTRANET_VERSION}" \
       org.opencontainers.image.licenses="Apache-2.0"
 
 EXPOSE 4200
 
-# The probe is role-aware (entrypoint.sh healthcheck reads COMPANY_ROLE).
+# The probe is role-aware (entrypoint.sh healthcheck reads INTRANET_ROLE).
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=5 \
   CMD ["/usr/local/bin/entrypoint.sh", "healthcheck"]
 
 COPY --chmod=0755 entrypoint.sh /usr/local/bin/entrypoint.sh
-ENV COMPANY_ROLE=status
+ENV INTRANET_ROLE=status
 ENTRYPOINT ["/usr/bin/tini", "--", "/usr/local/bin/entrypoint.sh"]
 
 # ---------------------------------------------------------------------------
@@ -164,8 +164,8 @@ ENTRYPOINT ["/usr/bin/tini", "--", "/usr/local/bin/entrypoint.sh"]
 #                 jobs. It is the only role that receives database and Redis
 #                 credentials, and the only one that applies migrations.
 #
-# The edition is baked in as a default (`COMPANY_FLAVOR` /
-# `COMPANY_PRODUCT`, the values docker-publish.yml passes) and can be
+# The edition is baked in as a default (`INTRANET_FLAVOR` /
+# `INTRANET_PRODUCT`, the values docker-publish.yml passes) and can be
 # overridden at runtime, which is what `make docker-up self|cloud|console` does.
 # ---------------------------------------------------------------------------
 FROM base AS platform
@@ -179,30 +179,30 @@ RUN apt-get update && apt-get install -y --no-install-recommends tini \
     && rm -rf /var/lib/apt/lists/*
 
 # --- Backend artifacts ------------------------------------------------------
-COPY --from=builder /prod/company/package.json ./package.json
-COPY --from=builder /prod/company/node_modules ./node_modules
-COPY --from=builder /prod/company/drizzle ./drizzle
-COPY --from=builder /usr/src/app/apps/company/dist ./dist
+COPY --from=builder /prod/intranet/package.json ./package.json
+COPY --from=builder /prod/intranet/node_modules ./node_modules
+COPY --from=builder /prod/intranet/drizzle ./drizzle
+COPY --from=builder /usr/src/app/apps/intranet/dist ./dist
 
 # --- Frontend artifacts -----------------------------------------------------
-COPY --from=builder /prod/company/next.config.mjs ./next.config.mjs
-COPY --from=builder /prod/company/public ./public
-COPY --from=builder /usr/src/app/apps/company/.next ./.next
+COPY --from=builder /prod/intranet/next.config.mjs ./next.config.mjs
+COPY --from=builder /prod/intranet/public ./public
+COPY --from=builder /usr/src/app/apps/intranet/.next ./.next
 
 # Unprivileged runtime: neither role writes outside its temp directory.
-RUN groupadd --system --gid 1001 company \
-    && useradd --system --uid 1001 --gid company --home-dir /app company \
-    && chown -R company:company /app
+RUN groupadd --system --gid 1001 intranet \
+    && useradd --system --uid 1001 --gid intranet --home-dir /app intranet \
+    && chown -R intranet:intranet /app
 
-ARG COMPANY_VERSION=dev
-ARG COMPANY_FLAVOR=selfhosted
-ARG COMPANY_PRODUCT=self
-ENV COMPANY_FLAVOR=${COMPANY_FLAVOR}
-ENV COMPANY_PRODUCT=${COMPANY_PRODUCT}
-LABEL org.opencontainers.image.title="company" \
-      org.opencontainers.image.description="Company platform — client and API in one image" \
-      org.opencontainers.image.source="https://github.com/skygenesisenterprise/company" \
-      org.opencontainers.image.version="${COMPANY_VERSION}" \
+ARG INTRANET_VERSION=dev
+ARG INTRANET_FLAVOR=selfhosted
+ARG INTRANET_PRODUCT=self
+ENV INTRANET_FLAVOR=${INTRANET_FLAVOR}
+ENV INTRANET_PRODUCT=${INTRANET_PRODUCT}
+LABEL org.opencontainers.image.title="intranet" \
+      org.opencontainers.image.description="Intranet platform — client and API in one image" \
+      org.opencontainers.image.source="https://github.com/skygenesisenterprise/intranet" \
+      org.opencontainers.image.version="${INTRANET_VERSION}" \
       org.opencontainers.image.licenses="Apache-2.0"
 
 # Both roles are served by this image; Compose publishes the one the service needs.
@@ -214,7 +214,7 @@ HEALTHCHECK --interval=30s --timeout=10s --start-period=90s --retries=5 \
 
 COPY --chmod=0755 entrypoint.sh /usr/local/bin/entrypoint.sh
 # Default role; every Compose service states its own explicitly.
-ENV COMPANY_ROLE=api
+ENV INTRANET_ROLE=api
 
-USER company
+USER intranet
 ENTRYPOINT ["/usr/bin/tini", "--", "/usr/local/bin/entrypoint.sh"]

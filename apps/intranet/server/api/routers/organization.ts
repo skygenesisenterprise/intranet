@@ -1,5 +1,5 @@
-import { db } from "@company/server/db";
-import { IS_CLOUD, sendInvitationEmail } from "@company/server/index";
+import { db } from "@intranet/server/db";
+import { IS_CLOUD, sendInvitationEmail } from "@intranet/server/index";
 import { TRPCError } from "@trpc/server";
 import { and, desc, eq, exists } from "drizzle-orm";
 import { nanoid } from "nanoid";
@@ -379,7 +379,7 @@ export const organizationRouter = createTRPCRouter({
 				const host =
 					process.env.NODE_ENV === "development"
 						? "http://localhost:3000"
-						: "https://app.notploy.com";
+						: "https://app.intranet.com";
 				const inviteLink = `${host}/invitation?token=${created.id}`;
 
 				const org = await db.query.organization.findFirst({

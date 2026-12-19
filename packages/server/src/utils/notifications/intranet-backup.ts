@@ -1,7 +1,7 @@
-import { db } from "@company/server/db";
-import { notifications } from "@company/server/db/schema";
-import CompanyBackupEmail from "@company/server/emails/emails/company-backup";
-import { redactSecrets } from "@company/server/utils/security/redact";
+import { db } from "@intranet/server/db";
+import { notifications } from "@intranet/server/db/schema";
+import IntranetBackupEmail from "@intranet/server/emails/emails/intranet-backup";
+import { redactSecrets } from "@intranet/server/utils/security/redact";
 import { render } from "@react-email/components";
 import { format } from "date-fns";
 import { eq } from "drizzle-orm";
@@ -20,7 +20,7 @@ import {
 	sendTelegramNotification,
 } from "./utils";
 
-export const sendCompanyBackupNotifications = async ({
+export const sendIntranetBackupNotifications = async ({
 	type,
 	errorMessage: rawErrorMessage,
 	backupSize,
@@ -35,10 +35,10 @@ export const sendCompanyBackupNotifications = async ({
 	const date = new Date();
 	const unixDate = ~~(Number(date) / 1000);
 	const notificationList = await db.query.notifications.findMany({
-		where: eq(notifications.companyBackup, true),
+		where: eq(notifications.intranetBackup, true),
 		with: {
 			email: true,
-			company: true,
+			intranet: true,
 			telegram: true,
 			slack: true,
 			resend: true,
@@ -55,7 +55,7 @@ export const sendCompanyBackupNotifications = async ({
 	for (const notification of notificationList) {
 		const {
 			email,
-			company,
+			intranet,
 			telegram,
 			slack,
 			resend,
@@ -71,7 +71,7 @@ export const sendCompanyBackupNotifications = async ({
 		try {
 			if (email || resend) {
 				const template = await render(
-					CompanyBackupEmail({
+					IntranetBackupEmail({
 						type,
 						errorMessage,
 						date: date.toLocaleString(),
@@ -82,7 +82,7 @@ export const sendCompanyBackupNotifications = async ({
 				if (email) {
 					await sendEmailNotification(
 						email,
-						"Company instance backup",
+						"Intranet instance backup",
 						template,
 					);
 				}
@@ -90,26 +90,26 @@ export const sendCompanyBackupNotifications = async ({
 				if (resend) {
 					await sendResendNotification(
 						resend,
-						"Company instance backup",
+						"Intranet instance backup",
 						template,
 					);
 				}
 			}
 
-			if (company) {
+			if (intranet) {
 				const decorate = (decoration: string, text: string) =>
-					`${company.decoration ? decoration : ""} ${text}`.trim();
+					`${intranet.decoration ? decoration : ""} ${text}`.trim();
 
-				await sendDiscordNotification(company, {
+				await sendDiscordNotification(intranet, {
 					title:
 						type === "success"
-							? decorate(">", "`✅` Company Backup Successful")
-							: decorate(">", "`❌` Company Backup Failed"),
+							? decorate(">", "`✅` Intranet Backup Successful")
+							: decorate(">", "`❌` Intranet Backup Failed"),
 					color: type === "success" ? 0x57f287 : 0xed4245,
 					fields: [
 						{
 							name: decorate("`📦`", "Backup Type"),
-							value: "Complete Company Instance",
+							value: "Complete Intranet Instance",
 							inline: true,
 						},
 						...(backupSize
@@ -149,7 +149,7 @@ export const sendCompanyBackupNotifications = async ({
 					],
 					timestamp: date.toISOString(),
 					footer: {
-						text: "Company Instance Backup Notification",
+						text: "Intranet Instance Backup Notification",
 					},
 				});
 			}
@@ -162,9 +162,9 @@ export const sendCompanyBackupNotifications = async ({
 					gotify,
 					decorate(
 						type === "success" ? "✅" : "❌",
-						`Company Backup ${type === "success" ? "Successful" : "Failed"}`,
+						`Intranet Backup ${type === "success" ? "Successful" : "Failed"}`,
 					),
-					`${decorate("📦", "Backup Type: Complete Company Instance")}` +
+					`${decorate("📦", "Backup Type: Complete Intranet Instance")}` +
 						`${backupSize ? decorate("💾", `Backup Size: ${backupSize}`) : ""}` +
 						`${decorate("🕒", `Date: ${date.toLocaleString()}`)}` +
 						`${type === "error" && errorMessage ? decorate("❌", `Error:\n${errorMessage}`) : ""}`,
@@ -174,10 +174,10 @@ export const sendCompanyBackupNotifications = async ({
 			if (ntfy) {
 				await sendNtfyNotification(
 					ntfy,
-					`Company Backup ${type === "success" ? "Successful" : "Failed"}`,
+					`Intranet Backup ${type === "success" ? "Successful" : "Failed"}`,
 					`${type === "success" ? "white_check_mark" : "x"}`,
 					"",
-					"📦Backup Type: Complete Company Instance\n" +
+					"📦Backup Type: Complete Intranet Instance\n" +
 						`${backupSize ? `💾Backup Size: ${backupSize}\n` : ""}` +
 						`🕒Date: ${date.toLocaleString()}\n` +
 						`${type === "error" && errorMessage ? `❌Error:\n${errorMessage}` : ""}`,
@@ -196,7 +196,7 @@ export const sendCompanyBackupNotifications = async ({
 					? `\n<b>Backup Size:</b> ${backupSize}`
 					: "";
 
-				const messageText = `<b>${statusEmoji} Company Backup ${typeStatus}</b>\n\n<b>Backup Type:</b> Complete Company Instance${sizeInfo}\n<b>Date:</b> ${format(date, "PP")}\n<b>Time:</b> ${format(date, "pp")}${isError ? errorMsg : ""}`;
+				const messageText = `<b>${statusEmoji} Intranet Backup ${typeStatus}</b>\n\n<b>Backup Type:</b> Complete Intranet Instance${sizeInfo}\n<b>Date:</b> ${format(date, "PP")}\n<b>Time:</b> ${format(date, "pp")}${isError ? errorMsg : ""}`;
 
 				await sendTelegramNotification(telegram, messageText);
 			}
@@ -210,8 +210,8 @@ export const sendCompanyBackupNotifications = async ({
 							color: type === "success" ? "#00FF00" : "#FF0000",
 							pretext:
 								type === "success"
-									? ":white_check_mark: *Company Backup Successful*"
-									: ":x: *Company Backup Failed*",
+									? ":white_check_mark: *Intranet Backup Successful*"
+									: ":x: *Intranet Backup Failed*",
 							fields: [
 								...(type === "error" && errorMessage
 									? [
@@ -224,7 +224,7 @@ export const sendCompanyBackupNotifications = async ({
 									: []),
 								{
 									title: "Backup Type",
-									value: "Complete Company Instance",
+									value: "Complete Intranet Instance",
 									short: true,
 								},
 								...(backupSize
@@ -280,8 +280,8 @@ export const sendCompanyBackupNotifications = async ({
 								tag: "plain_text",
 								content:
 									type === "success"
-										? "✅ Company Backup Successful"
-										: "❌ Company Backup Failed",
+										? "✅ Intranet Backup Successful"
+										: "❌ Intranet Backup Failed",
 							},
 							subtitle: {
 								tag: "plain_text",
@@ -304,7 +304,7 @@ export const sendCompanyBackupNotifications = async ({
 												{
 													tag: "markdown",
 													content:
-														"**Backup Type:**\nComplete Company Instance",
+														"**Backup Type:**\nComplete Intranet Instance",
 													text_align: "left",
 													text_size: "normal_v2",
 												},
@@ -364,43 +364,43 @@ export const sendCompanyBackupNotifications = async ({
 				const statusEmoji = type === "success" ? ":white_check_mark:" : ":x:";
 				const typeStatus = type === "success" ? "Successful" : "Failed";
 				await sendMattermostNotification(mattermost, {
-					text: `${statusEmoji} **Company Backup ${typeStatus}**
+					text: `${statusEmoji} **Intranet Backup ${typeStatus}**
 
-**Backup Type:** Complete Company Instance${backupSize ? `\n**Backup Size:** ${backupSize}` : ""}
+**Backup Type:** Complete Intranet Instance${backupSize ? `\n**Backup Size:** ${backupSize}` : ""}
 **Date:** ${date.toLocaleString()}
 **Status:** ${typeStatus}${type === "error" && errorMessage ? `\n\n**Error:**\n\`\`\`\n${errorMessage}\n\`\`\`` : ""}`,
 					channel: mattermost.channel,
-					username: mattermost.username || "Company Bot",
+					username: mattermost.username || "Intranet Bot",
 				});
 			}
 
 			if (custom) {
 				await sendCustomNotification(custom, {
-					title: `Company Backup ${type === "success" ? "Successful" : "Failed"}`,
-					message: `Company instance backup ${type === "success" ? "completed successfully" : "failed"}`,
-					backupType: "Complete Company Instance",
+					title: `Intranet Backup ${type === "success" ? "Successful" : "Failed"}`,
+					message: `Intranet instance backup ${type === "success" ? "completed successfully" : "failed"}`,
+					backupType: "Complete Intranet Instance",
 					...(backupSize ? { backupSize } : {}),
 					...(type === "error" && errorMessage ? { errorMessage } : {}),
 					timestamp: date.toISOString(),
 					date: date.toLocaleString(),
 					status: type,
-					type: "company-backup",
+					type: "intranet-backup",
 				});
 			}
 
 			if (pushover) {
 				await sendPushoverNotification(
 					pushover,
-					`Company Backup ${type === "success" ? "Successful" : "Failed"}`,
-					`Backup Type: Complete Company Instance${backupSize ? `\nBackup Size: ${backupSize}` : ""}\nDate: ${date.toLocaleString()}${type === "error" && errorMessage ? `\nError: ${errorMessage}` : ""}`,
+					`Intranet Backup ${type === "success" ? "Successful" : "Failed"}`,
+					`Backup Type: Complete Intranet Instance${backupSize ? `\nBackup Size: ${backupSize}` : ""}\nDate: ${date.toLocaleString()}${type === "error" && errorMessage ? `\nError: ${errorMessage}` : ""}`,
 				);
 			}
 
 			if (teams) {
 				await sendTeamsNotification(teams, {
-					title: `${type === "success" ? "✅" : "❌"} Company Backup ${type === "success" ? "Successful" : "Failed"}`,
+					title: `${type === "success" ? "✅" : "❌"} Intranet Backup ${type === "success" ? "Successful" : "Failed"}`,
 					facts: [
-						{ name: "Backup Type", value: "Complete Company Instance" },
+						{ name: "Backup Type", value: "Complete Intranet Instance" },
 						...(backupSize ? [{ name: "Backup Size", value: backupSize }] : []),
 						{ name: "Date", value: format(date, "PP pp") },
 						{

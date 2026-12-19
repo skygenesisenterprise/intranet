@@ -22,7 +22,7 @@ export type TemplateProps = {
 };
 
 export const DatabaseBackupEmail = ({
-	projectName = "company",
+	projectName = "intranet",
 	applicationName = "frontend",
 	databaseType = "postgres",
 	type = "success",
@@ -41,11 +41,11 @@ export const DatabaseBackupEmail = ({
 						<Section className="mt-[32px]">
 							<Img
 								src={
-									"https://raw.githubusercontent.com/skygenesisenterprise/company/refs/heads/master/apps/company/logo.png"
+									"https://raw.githubusercontent.com/skygenesisenterprise/intranet/refs/heads/master/apps/intranet/logo.png"
 								}
 								width="100"
 								height="50"
-								alt="Company"
+								alt="Intranet"
 								className="my-0 mx-auto"
 							/>
 						</Section>

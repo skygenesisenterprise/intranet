@@ -10,8 +10,8 @@
 		"baseUrl": ".",
 		"paths": {
 			"@/*": ["./*"],
-			"@notploy/server": ["../../packages/server/src/index.ts"],
-			"@notploy/server/*": ["../../packages/server/src/*"]
+			"@intranet/server": ["../../packages/server/src/index.ts"],
+			"@intranet/server/*": ["../../packages/server/src/*"]
 		}
 	},
 	"include": ["next-env.d.ts", "./server/**/*"]

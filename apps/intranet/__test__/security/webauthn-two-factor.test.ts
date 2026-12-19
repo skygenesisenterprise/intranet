@@ -2,18 +2,18 @@ import {
 	parseCredentialTransports,
 	resolveWebAuthnRequestContext,
 	toSecurityKeySummary,
-} from "@company/server/lib/plugins/webauthn-two-factor";
+} from "@intranet/server/lib/plugins/webauthn-two-factor";
 import { describe, expect, it } from "vitest";
 
 describe("resolveWebAuthnRequestContext", () => {
 	it("derives the relying party from the request origin", () => {
 		expect(
 			resolveWebAuthnRequestContext({
-				requestOrigin: "https://notploy.example.com",
+				requestOrigin: "https://intranet.example.com",
 			}),
 		).toEqual({
-			rpID: "notploy.example.com",
-			origin: "https://notploy.example.com",
+			rpID: "intranet.example.com",
+			origin: "https://intranet.example.com",
 		});
 	});
 
@@ -30,11 +30,11 @@ describe("resolveWebAuthnRequestContext", () => {
 		// runs the ceremony on that host, so it is the relying party.
 		expect(
 			resolveWebAuthnRequestContext({
-				requestOrigin: "https://notploy.ngrok-free.app",
+				requestOrigin: "https://intranet.ngrok-free.app",
 			}),
 		).toEqual({
-			rpID: "notploy.ngrok-free.app",
-			origin: "https://notploy.ngrok-free.app",
+			rpID: "intranet.ngrok-free.app",
+			origin: "https://intranet.ngrok-free.app",
 		});
 		expect(
 			resolveWebAuthnRequestContext({
@@ -46,31 +46,31 @@ describe("resolveWebAuthnRequestContext", () => {
 	it("keeps an explicitly configured relying party ID", () => {
 		expect(
 			resolveWebAuthnRequestContext({
-				configuredRpID: "notploy.example.com",
-				requestOrigin: "https://notploy.example.com",
+				configuredRpID: "intranet.example.com",
+				requestOrigin: "https://intranet.example.com",
 			}),
 		).toEqual({
-			rpID: "notploy.example.com",
-			origin: "https://notploy.example.com",
+			rpID: "intranet.example.com",
+			origin: "https://intranet.example.com",
 		});
 	});
 
 	it("accepts a pinned relying party that covers a subdomain", () => {
 		expect(
 			resolveWebAuthnRequestContext({
-				configuredRpID: "notploy.example.com",
-				requestOrigin: "https://app.notploy.example.com",
+				configuredRpID: "intranet.example.com",
+				requestOrigin: "https://app.intranet.example.com",
 			}),
 		).toEqual({
-			rpID: "notploy.example.com",
-			origin: "https://app.notploy.example.com",
+			rpID: "intranet.example.com",
+			origin: "https://app.intranet.example.com",
 		});
 	});
 
 	it("rejects a pinned relying party that does not cover the origin", () => {
 		expect(
 			resolveWebAuthnRequestContext({
-				configuredRpID: "notploy.example.com",
+				configuredRpID: "intranet.example.com",
 				requestOrigin: "https://evil.example.net",
 			}),
 		).toBeNull();
@@ -79,7 +79,7 @@ describe("resolveWebAuthnRequestContext", () => {
 	it("rejects plain HTTP outside loopback", () => {
 		expect(
 			resolveWebAuthnRequestContext({
-				requestOrigin: "http://notploy.example.com",
+				requestOrigin: "http://intranet.example.com",
 			}),
 		).toBeNull();
 	});

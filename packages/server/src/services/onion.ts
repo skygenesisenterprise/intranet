@@ -1,21 +1,21 @@
 import { existsSync, readFileSync } from "node:fs";
-import { IS_CLOUD, COMPANY_TOR_IMAGE } from "@company/server/constants";
-import { db } from "@company/server/db";
+import { IS_CLOUD, INTRANET_TOR_IMAGE } from "@intranet/server/constants";
+import { db } from "@intranet/server/db";
 import {
 	type apiCreateOnionService,
 	type apiDeleteOnionService,
 	type apiUpdateOnionService,
 	ONION_VIRTUAL_PORT_DEFAULT,
 	onionServices,
-} from "@company/server/db/schema";
-import { loadDockerCompose, loadDockerComposeRemote } from "@company/server/utils/docker/domain";
-import { toDockerHostPath } from "@company/server/utils/docker/host-path";
-import { getComposeContainer } from "@company/server/utils/docker/utils";
+} from "@intranet/server/db/schema";
+import { loadDockerCompose, loadDockerComposeRemote } from "@intranet/server/utils/docker/domain";
+import { toDockerHostPath } from "@intranet/server/utils/docker/host-path";
+import { getComposeContainer } from "@intranet/server/utils/docker/utils";
 import {
 	generateOnionIdentity,
 	isOnionHostname,
 	onionIdentityFiles,
-} from "@company/server/utils/onion/address";
+} from "@intranet/server/utils/onion/address";
 import {
 	assertDockerNetworkName,
 	assertOnionRuntimeInputs,
@@ -29,7 +29,7 @@ import {
 	getRestartOnionServiceCommand,
 	getStartOnionServiceCommand,
 	getStopOnionServiceCommand,
-} from "@company/server/utils/onion/commands";
+} from "@intranet/server/utils/onion/commands";
 import {
 	assertOnionPort,
 	assertOnionServiceName,
@@ -38,8 +38,8 @@ import {
 	onionStatusFromDockerState,
 	renderTorrc,
 	sanitizeOnionError,
-} from "@company/server/utils/onion/config";
-import { execAsync, execAsyncRemote } from "@company/server/utils/process/execAsync";
+} from "@intranet/server/utils/onion/config";
+import { execAsync, execAsyncRemote } from "@intranet/server/utils/process/execAsync";
 import { TRPCError } from "@trpc/server";
 import { and, desc, eq } from "drizzle-orm";
 import { nanoid } from "nanoid";
@@ -60,7 +60,7 @@ import { findComposeById } from "./compose";
  * never published on a host port.
  *
  * Managed Onion Services stay opt-in on hosted Cloud: `IS_CLOUD` refuses them
- * unless the operator deliberately sets `COMPANY_ALLOW_CLOUD_ONION_SERVICES`.
+ * unless the operator deliberately sets `INTRANET_ALLOW_CLOUD_ONION_SERVICES`.
  */
 
 export type OnionService = typeof onionServices.$inferSelect;
@@ -71,7 +71,7 @@ export type OnionCompose = OnionServiceWithCompose["compose"];
 
 const cloudOnionServicesOptIn = () =>
 	["1", "true", "yes"].includes(
-		(process.env.COMPANY_ALLOW_CLOUD_ONION_SERVICES ?? "").toLowerCase(),
+		(process.env.INTRANET_ALLOW_CLOUD_ONION_SERVICES ?? "").toLowerCase(),
 	);
 
 /**
@@ -84,7 +84,7 @@ export const assertManagedOnionServicesEnabled = () => {
 		throw new TRPCError({
 			code: "FORBIDDEN",
 			message:
-				"Managed Tor Onion Services are disabled on Company Cloud. Enable them deliberately with COMPANY_ALLOW_CLOUD_ONION_SERVICES after a security review.",
+				"Managed Tor Onion Services are disabled on Intranet Cloud. Enable them deliberately with INTRANET_ALLOW_CLOUD_ONION_SERVICES after a security review.",
 		});
 	}
 };
@@ -109,7 +109,7 @@ const assertComposeSupportsOnionServices = (compose: OnionCompose) => {
 
 /**
  * Service names of a Compose project. Raw projects keep their file in the
- * database; every other source is read from disk (or over SSH) because Company
+ * database; every other source is read from disk (or over SSH) because Intranet
  * never parses the file it deployed from memory.
  */
 export const listComposeServiceNames = async (
@@ -140,7 +140,7 @@ const ensureTargetServiceExists = async (
 		throw new TRPCError({
 			code: "BAD_REQUEST",
 			message:
-				"The Compose file of this project could not be read. Deploy the project once so Company can inspect its services, then try again",
+				"The Compose file of this project could not be read. Deploy the project once so Intranet can inspect its services, then try again",
 		});
 	}
 
@@ -369,7 +369,7 @@ export const createOnionService = async (
 		targetPort,
 		virtualPort,
 	});
-	const image = COMPANY_TOR_IMAGE;
+	const image = INTRANET_TOR_IMAGE;
 
 	try {
 		assertOnionRuntimeInputs({
@@ -570,7 +570,7 @@ export const startOnionService = async (onionServiceId: string) => {
 			getStartOnionServiceCommand({
 				paths,
 				bindSources,
-				image: COMPANY_TOR_IMAGE,
+				image: INTRANET_TOR_IMAGE,
 				network,
 				onionServiceId: onionService.onionServiceId,
 				composeId: compose.composeId,

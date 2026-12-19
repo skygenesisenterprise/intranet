@@ -1,1 +1,1 @@
-export * from "@company/server/db/schema";
+export * from "@intranet/server/db/schema";

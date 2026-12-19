@@ -1,15 +1,15 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
-import type { ApplicationNested } from "@company/server";
-import { paths } from "@company/server/constants";
-import { execAsync } from "@company/server/utils/process/execAsync";
+import type { ApplicationNested } from "@intranet/server";
+import { paths } from "@intranet/server/constants";
+import { execAsync } from "@intranet/server/utils/process/execAsync";
 import { format } from "date-fns";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const REAL_TEST_TIMEOUT = 180000; // 3 minutes
 
 // Mock ONLY database and notifications
-vi.mock("@company/server/db", () => {
+vi.mock("@intranet/server/db", () => {
 	const createChainableMock = (): any => {
 		const chain: any = {
 			set: vi.fn(() => chain),
@@ -45,10 +45,10 @@ vi.mock("@company/server/db", () => {
 	};
 });
 
-vi.mock("@company/server/services/application", async () => {
+vi.mock("@intranet/server/services/application", async () => {
 	const actual = await vi.importActual<
-		typeof import("@company/server/services/application")
-	>("@company/server/services/application");
+		typeof import("@intranet/server/services/application")
+	>("@intranet/server/services/application");
 	return {
 		...actual,
 		findApplicationById: vi.fn(),
@@ -56,25 +56,25 @@ vi.mock("@company/server/services/application", async () => {
 	};
 });
 
-vi.mock("@company/server/services/admin", () => ({
-	getNotployUrl: vi.fn().mockResolvedValue("http://localhost:3000"),
+vi.mock("@intranet/server/services/admin", () => ({
+	getIntranetUrl: vi.fn().mockResolvedValue("http://localhost:3000"),
 }));
 
-vi.mock("@company/server/services/deployment", () => ({
+vi.mock("@intranet/server/services/deployment", () => ({
 	createDeployment: vi.fn(),
 	updateDeploymentStatus: vi.fn(),
 	updateDeployment: vi.fn(),
 }));
 
-vi.mock("@company/server/utils/notifications/build-success", () => ({
+vi.mock("@intranet/server/utils/notifications/build-success", () => ({
 	sendBuildSuccessNotifications: vi.fn(),
 }));
 
-vi.mock("@company/server/utils/notifications/build-error", () => ({
+vi.mock("@intranet/server/utils/notifications/build-error", () => ({
 	sendBuildErrorNotifications: vi.fn(),
 }));
 
-vi.mock("@company/server/services/rollbacks", () => ({
+vi.mock("@intranet/server/services/rollbacks", () => ({
 	createRollback: vi.fn(),
 }));
 
@@ -84,11 +84,11 @@ vi.mock("@company/server/services/rollbacks", () => ({
 // - getBuildCommand
 // - mechanizeDockerContainer (requires Docker Swarm)
 
-import { db } from "@company/server/db";
-import * as adminService from "@company/server/services/admin";
-import * as applicationService from "@company/server/services/application";
-import { deployApplication } from "@company/server/services/application";
-import * as deploymentService from "@company/server/services/deployment";
+import { db } from "@intranet/server/db";
+import * as adminService from "@intranet/server/services/admin";
+import * as applicationService from "@intranet/server/services/application";
+import { deployApplication } from "@intranet/server/services/application";
+import * as deploymentService from "@intranet/server/services/deployment";
 
 const createMockApplication = (
 	overrides: Partial<ApplicationNested> = {},
@@ -98,7 +98,7 @@ const createMockApplication = (
 		name: "Real Test App",
 		appName: `real-test-${Date.now()}`,
 		sourceType: "git" as const,
-		customGitUrl: "https://github.com/skygenesisenterprise/notploy.git",
+		customGitUrl: "https://github.com/skygenesisenterprise/intranet.git",
 		customGitBranch: "main",
 		customGitSSHKeyId: null,
 		customGitBuildPath: "/astro",
@@ -192,7 +192,7 @@ describe(
 			vi.mocked(applicationService.findApplicationById).mockResolvedValue(
 				mockApp as any,
 			);
-			vi.mocked(adminService.getNotployUrl).mockResolvedValue(
+			vi.mocked(adminService.getIntranetUrl).mockResolvedValue(
 				"http://localhost:3000",
 			);
 			vi.mocked(deploymentService.createDeployment).mockResolvedValue(

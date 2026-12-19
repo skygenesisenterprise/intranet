@@ -53,16 +53,16 @@ jobs:
           case "$suffix" in
             cli)
               # CLI patch releases (`vX.Y.Z-cli`) go to npmjs only.
-              matrix="$(jq -cn '{include:[{package:"@company/cli",dir:"packages/cli"}]}')"
+              matrix="$(jq -cn '{include:[{package:"@intranet/cli",dir:"packages/cli"}]}')"
               ;;
             sdk)
-              matrix="$(jq -cn '{include:[{package:"@company/sdk",dir:"packages/sdk"}]}')"
+              matrix="$(jq -cn '{include:[{package:"@intranet/sdk",dir:"packages/sdk"}]}')"
               ;;
             trpc-openapi)
-              matrix="$(jq -cn '{include:[{package:"@company/trpc-openapi",dir:"packages/trpc-openapi"}]}')"
+              matrix="$(jq -cn '{include:[{package:"@intranet/trpc-openapi",dir:"packages/trpc-openapi"}]}')"
               ;;
             node)
-              matrix="$(jq -cn '{include:[{package:"@company/cli",dir:"packages/cli"},{package:"@company/sdk",dir:"packages/sdk"},{package:"@company/trpc-openapi",dir:"packages/trpc-openapi"}]}')"
+              matrix="$(jq -cn '{include:[{package:"@intranet/cli",dir:"packages/cli"},{package:"@intranet/sdk",dir:"packages/sdk"},{package:"@intranet/trpc-openapi",dir:"packages/trpc-openapi"}]}')"
               ;;
           esac
 
@@ -98,23 +98,23 @@ jobs:
       - name: Enable npm trusted publishing
         run: npm install --global npm@^11.5.1
 
-      - name: Pin the @company scope to npmjs
+      - name: Pin the @intranet scope to npmjs
         env:
           NPMJS_REGISTRY: ${{ env.NPMJS_REGISTRY }}
         run: |
           set -euo pipefail
 
           # `npm publish --registry` changes only the default registry: a scoped
-          # `@company:registry` entry takes precedence. Pin the scope explicitly
+          # `@intranet:registry` entry takes precedence. Pin the scope explicitly
           # so a CLI patch cannot be redirected to GitHub Packages by an
           # inherited npm configuration.
           npmrc="${NPM_CONFIG_USERCONFIG:-$HOME/.npmrc}"
           registry="${NPMJS_REGISTRY%/}"
           touch "$npmrc"
-          if grep -q '^@company:registry=' "$npmrc"; then
-            sed -i "s|^@company:registry=.*|@company:registry=${registry}/|" "$npmrc"
+          if grep -q '^@intranet:registry=' "$npmrc"; then
+            sed -i "s|^@intranet:registry=.*|@intranet:registry=${registry}/|" "$npmrc"
           else
-            printf '\n@company:registry=%s/\n' "$registry" >> "$npmrc"
+            printf '\n@intranet:registry=%s/\n' "$registry" >> "$npmrc"
           fi
 
       - name: Install dependencies

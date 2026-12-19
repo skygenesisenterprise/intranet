@@ -1,4 +1,4 @@
-import { Breadcrumbs } from "@company/kumo";
+import { Breadcrumbs } from "@intranet/kumo";
 import { House } from "@phosphor-icons/react";
 
 export function BreadcrumbsDemo() {

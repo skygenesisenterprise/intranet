@@ -1,14 +1,14 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import type { ApplicationNested } from "@company/server";
-import { unzipDrop } from "@company/server";
-import { paths } from "@company/server/constants";
+import type { ApplicationNested } from "@intranet/server";
+import { unzipDrop } from "@intranet/server";
+import { paths } from "@intranet/server/constants";
 import AdmZip from "adm-zip";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
 const OUTPUT_BASE = "./__test__/drop/zips/output";
 const { APPLICATIONS_PATH } = paths();
-vi.mock("@company/server/constants", async (importOriginal) => {
+vi.mock("@intranet/server/constants", async (importOriginal) => {
 	const actual = await importOriginal();
 	return {
 		// @ts-ignore
@@ -39,7 +39,7 @@ const baseApp: ApplicationNested = {
 	previewLabels: [],
 	isolatedNetwork: false,
 	networkIds: [],
-	detachNotployNetwork: false,
+	detachIntranetNetwork: false,
 	createEnvFile: true,
 	bitbucketRepositorySlug: "",
 	herokuVersion: "",

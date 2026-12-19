@@ -1,4 +1,4 @@
-import { Meter } from "@company/kumo";
+import { Meter } from "@intranet/kumo";
 
 export function MeterBasicDemo() {
   return <Meter label="Storage used" value={65} />;

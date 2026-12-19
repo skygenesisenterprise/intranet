@@ -1,10 +1,10 @@
-import { db } from "@company/server/db";
+import { db } from "@intranet/server/db";
 import {
 	invitation,
 	member,
 	organization,
 	user,
-} from "@company/server/db/schema";
+} from "@intranet/server/db/schema";
 import { TRPCError } from "@trpc/server";
 import { eq } from "drizzle-orm";
 import { IS_CLOUD } from "../constants";
@@ -104,9 +104,9 @@ export const removeUserById = async (userId: string) => {
 		.then((res) => res[0]);
 };
 
-export const getCompanyUrl = async () => {
+export const getIntranetUrl = async () => {
 	if (IS_CLOUD) {
-		return "https://dash.company.com";
+		return "https://dash.intranet.com";
 	}
 	const settings = await getWebServerSettings();
 

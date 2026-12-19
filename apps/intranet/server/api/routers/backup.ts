@@ -28,18 +28,18 @@ import {
 	runWebServerBackup,
 	scheduleBackup,
 	updateBackupById,
-} from "@company/server";
-import { findDestinationById } from "@company/server/services/destination";
-import { checkServicePermissionAndAccess } from "@company/server/services/permission";
-import { runComposeBackup } from "@company/server/utils/backups/compose";
+} from "@intranet/server";
+import { findDestinationById } from "@intranet/server/services/destination";
+import { checkServicePermissionAndAccess } from "@intranet/server/services/permission";
+import { runComposeBackup } from "@intranet/server/utils/backups/compose";
 import {
 	getS3Credentials,
 	normalizeS3Path,
-} from "@company/server/utils/backups/utils";
+} from "@intranet/server/utils/backups/utils";
 import {
 	execAsync,
 	execAsyncRemote,
-} from "@company/server/utils/process/execAsync";
+} from "@intranet/server/utils/process/execAsync";
 import {
 	restoreComposeBackup,
 	restoreLibsqlBackup,
@@ -48,7 +48,7 @@ import {
 	restoreMySqlBackup,
 	restorePostgresBackup,
 	restoreWebServerBackup,
-} from "@company/server/utils/restore";
+} from "@intranet/server/utils/restore";
 import { TRPCError } from "@trpc/server";
 import { quote } from "shell-quote";
 import { z } from "zod";

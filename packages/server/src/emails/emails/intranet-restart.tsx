@@ -16,10 +16,10 @@ export type TemplateProps = {
 	date: string;
 };
 
-export const CompanyRestartEmail = ({
+export const IntranetRestartEmail = ({
 	date = "2023-05-01T00:00:00.000Z",
 }: TemplateProps) => {
-	const previewText = "Your company server was restarted";
+	const previewText = "Your intranet server was restarted";
 	return (
 		<Html>
 			<Preview>{previewText}</Preview>
@@ -31,22 +31,22 @@ export const CompanyRestartEmail = ({
 						<Section className="mt-[32px]">
 							<Img
 								src={
-									"https://raw.githubusercontent.com/skygenesisenterprise/company/refs/heads/master/apps/company/logo.png"
+									"https://raw.githubusercontent.com/skygenesisenterprise/intranet/refs/heads/master/apps/intranet/logo.png"
 								}
 								width="100"
 								height="50"
-								alt="Company"
+								alt="Intranet"
 								className="my-0 mx-auto"
 							/>
 						</Section>
 						<Heading className="text-black text-[24px] font-normal text-center p-0 my-[30px] mx-0">
-							Company Server Restart
+							Intranet Server Restart
 						</Heading>
 						<Text className="text-black text-[14px] leading-[24px]">
 							Hello,
 						</Text>
 						<Text className="text-black text-[14px] leading-[24px]">
-							Your company server was restarted ✅
+							Your intranet server was restarted ✅
 						</Text>
 
 						<Section className="flex text-black text-[14px]  leading-[24px] bg-[#F4F4F5] rounded-lg p-2">
@@ -62,4 +62,4 @@ export const CompanyRestartEmail = ({
 	);
 };
 
-export default CompanyRestartEmail;
+export default IntranetRestartEmail;

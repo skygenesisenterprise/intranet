@@ -1,22 +1,22 @@
 #!/bin/bash
 
-# Notploy 1.1.5 Security Migration Script
+# Intranet 1.1.5 Security Migration Script
 # Moves BETTER_AUTH_SECRET into Docker Secrets and re-encrypts existing 2FA data.
 #
 # Usage:
-#   curl -sSL https://company.com/security/1.1.5.sh | sudo bash
+#   curl -sSL https://intranet.com/security/1.1.5.sh | sudo bash
 #
 # Idempotent: if the service already reads BETTER_AUTH_SECRET_FILE, nothing is
 # changed. If a previous run created the Docker secret but failed before
 # updating the service, the script refuses to guess whether the 2FA migration
-# completed. Re-run with NOTPLOY_ASSUME_MIGRATED=1 only if it did; otherwise
+# completed. Re-run with INTRANET_ASSUME_MIGRATED=1 only if it did; otherwise
 # remove the leftover secret first so a fresh migration can run.
 
 set -eu
 
-SERVICE_NAME="company"
-SECRET_NAME="company_auth_secret"
-SECRET_TARGET="/run/secrets/company_auth_secret"
+SERVICE_NAME="intranet"
+SECRET_NAME="intranet_auth_secret"
+SECRET_TARGET="/run/secrets/intranet_auth_secret"
 LEGACY_SECRET="better-auth-secret-123456789"
 
 # Check if running as root
@@ -25,9 +25,9 @@ if [ "$(id -u)" != "0" ]; then
     exit 1
 fi
 
-# Check if Notploy is installed
+# Check if Intranet is installed
 if ! docker service ls --format '{{.Name}}' 2>/dev/null | grep -qx "$SERVICE_NAME"; then
-    echo "Error: Notploy service not found. Is Notploy installed?" >&2
+    echo "Error: Intranet service not found. Is Intranet installed?" >&2
     exit 1
 fi
 
@@ -48,24 +48,24 @@ if service_env | grep -q "^BETTER_AUTH_SECRET_FILE="; then
 fi
 
 echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
-echo "  Notploy Auth Secret Migration"
+echo "  Intranet Auth Secret Migration"
 echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
 echo ""
 echo "👋 This script will generate a unique auth secret for your"
-echo "   Notploy installation and migrate any existing 2FA data."
+echo "   Intranet installation and migrate any existing 2FA data."
 echo ""
 
 SECRET_CREATED=0
 NEW_SECRET=""
 
 if docker secret ls --format '{{.Name}}' 2>/dev/null | grep -qx "$SECRET_NAME"; then
-    if [ "${NOTPLOY_ASSUME_MIGRATED:-0}" != "1" ]; then
+    if [ "${INTRANET_ASSUME_MIGRATED:-0}" != "1" ]; then
         echo "⚠️  Found '$SECRET_NAME' from a previous run, but the service does" >&2
         echo "   not use it yet. The 2FA migration may or may not have run." >&2
         echo "" >&2
         echo "   If the previous run reported a successful migration, finish the" >&2
         echo "   update with:" >&2
-        echo "     NOTPLOY_ASSUME_MIGRATED=1 bash 1.1.5.sh" >&2
+        echo "     INTRANET_ASSUME_MIGRATED=1 bash 1.1.5.sh" >&2
         echo "" >&2
         echo "   Otherwise the secret is unused and can be removed before a fresh" >&2
         echo "   run (this is safe only if the migration did not complete):" >&2
@@ -91,17 +91,17 @@ else
         OLD_SECRET="$LEGACY_SECRET"
     fi
 
-    # Run 2FA migration inside the Notploy container. Match the Swarm service
-    # label rather than a name prefix: "company-postgres" and "company-status"
-    # also start with "company".
+    # Run 2FA migration inside the Intranet container. Match the Swarm service
+    # label rather than a name prefix: "intranet-postgres" and "intranet-status"
+    # also start with "intranet".
     echo "🔄 Migrating existing 2FA records..."
-    NOTPLOY_CONTAINER=$(docker ps \
+    INTRANET_CONTAINER=$(docker ps \
         --filter "label=com.docker.swarm.service.name=$SERVICE_NAME" \
         --format "{{.ID}}" | head -n1)
 
-    if [ -z "$NOTPLOY_CONTAINER" ]; then
+    if [ -z "$INTRANET_CONTAINER" ]; then
         echo "Error: no '$SERVICE_NAME' container found on this node." >&2
-        echo "Notploy runs its task on a manager node; run this script from that" >&2
+        echo "Intranet runs its task on a manager node; run this script from that" >&2
         echo "node. The newly created secret is removed so the next run can start" >&2
         echo "cleanly (no 2FA record was touched)." >&2
         docker secret rm "$SECRET_NAME" >/dev/null 2>&1 || true
@@ -114,7 +114,7 @@ else
     timeout 120 docker exec \
         -e OLD_SECRET="$OLD_SECRET" \
         -e NEW_SECRET="$NEW_SECRET" \
-        "$NOTPLOY_CONTAINER" \
+        "$INTRANET_CONTAINER" \
         sh -c "cd /app && pnpm run migrate-auth-secret"
     MIGRATE_STATUS=$?
     set -e
@@ -140,8 +140,8 @@ HAS_SECRET=$(docker service inspect "$SERVICE_NAME" \
     --format '{{range .Spec.TaskTemplate.ContainerSpec.Secrets}}{{println .SecretName}}{{end}}' \
     2>/dev/null | grep -cx "$SECRET_NAME" || true)
 
-# Update Notploy service to use the Docker Secret
-echo "🔄 Updating Notploy service..."
+# Update Intranet service to use the Docker Secret
+echo "🔄 Updating Intranet service..."
 if [ "$HAS_SECRET" -gt 0 ]; then
     docker service update \
         --env-add BETTER_AUTH_SECRET_FILE="$SECRET_TARGET" \
@@ -175,7 +175,7 @@ echo "📋 What was configured:"
 echo "   • Unique auth secret generated with openssl rand -hex 32"
 echo "   • Secret stored in Docker Secrets (encrypted, in-memory only)"
 echo "   • Existing 2FA records re-encrypted with the new secret"
-echo "   • Notploy service updated to use the new secret"
+echo "   • Intranet service updated to use the new secret"
 echo ""
 echo "💡 Next steps:"
 echo "   • All active sessions have been invalidated — users will need to log in again"

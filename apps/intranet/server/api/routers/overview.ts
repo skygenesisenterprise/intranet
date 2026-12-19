@@ -2,11 +2,11 @@ import {
 	getAllBackupsForOrganization,
 	getAllDomainsForOrganization,
 	getAllServicesForOrganization,
-} from "@company/server";
+} from "@intranet/server";
 import {
 	findMemberByUserId,
 	hasPermission,
-} from "@company/server/services/permission";
+} from "@intranet/server/services/permission";
 import { TRPCError } from "@trpc/server";
 import { createTRPCRouter, protectedProcedure, withPermission } from "../trpc";
 

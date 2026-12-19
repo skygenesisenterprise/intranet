@@ -13,12 +13,12 @@ import {
 	findRedisById,
 	getServiceContainer,
 	updateMount,
-} from "@company/server";
-import type { ServiceType } from "@company/server/db/schema/mount";
+} from "@intranet/server";
+import type { ServiceType } from "@intranet/server/db/schema/mount";
 import {
 	checkServiceAccess,
 	checkServicePermissionAndAccess,
-} from "@company/server/services/permission";
+} from "@intranet/server/services/permission";
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
 import { audit } from "@/server/api/utils/audit";

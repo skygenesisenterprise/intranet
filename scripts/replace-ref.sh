@@ -1,9 +1,9 @@
 #!/bin/bash
 set -e
 
-# Script to replace company, company, and discord references with company
+# Script to replace intranet, intranet, and discord references with intranet
 
-REPO_ROOT="/home/liam/Bureau/enterprise/company"
+REPO_ROOT="/home/liam/Bureau/enterprise/intranet"
 cd "$REPO_ROOT"
 
 echo "Starting replacements..."
@@ -34,57 +34,57 @@ replace_in_files() {
     echo ""
 }
 
-# Step 1: Replace company (case-insensitive)
-echo "=== Step 1: Replacing company ==="
+# Step 1: Replace intranet (case-insensitive)
+echo "=== Step 1: Replacing intranet ==="
 find . -type f \( -name "*.ts" -o -name "*.tsx" -o -name "*.js" -o -name "*.jsx" -o -name "*.json" -o -name "*.md" -o -name "*.yaml" -o -name "*.yml" -o -name "*.txt" -o -name "*.html" -o -name "*.css" \) \
     ! -path "./node_modules/*" \
     ! -path "./.git/*" \
     ! -path "./.pnpm-store/*" \
-    -exec grep -l "company" {} + | while read -r file; do
+    -exec grep -l "intranet" {} + | while read -r file; do
     echo "  Processing: $file"
-    sed -i 's/company/company/gi' "$file"
+    sed -i 's/intranet/intranet/gi' "$file"
 done
 
 echo "Step 1 completed"
 echo ""
 
-# Step 2: Replace Company (with space)
-echo "=== Step 2: Replacing Company ==="
+# Step 2: Replace Intranet (with space)
+echo "=== Step 2: Replacing Intranet ==="
 find . -type f \( -name "*.ts" -o -name "*.tsx" -o -name "*.js" -o -name "*.jsx" -o -name "*.json" -o -name "*.md" -o -name "*.yaml" -o -name "*.yml" -o -name "*.txt" -o -name "*.html" -o -name "*.css" \) \
     ! -path "./node_modules/*" \
     ! -path "./.git/*" \
     ! -path "./.pnpm-store/*" \
-    -exec grep -l "Company" {} + | while read -r file; do
+    -exec grep -l "Intranet" {} + | while read -r file; do
     echo "  Processing: $file"
-    sed -i 's/Company/Company/g' "$file"
+    sed -i 's/Intranet/Intranet/g' "$file"
 done
 
 echo "Step 2 completed"
 echo ""
 
-# Step 3: Replace company (case-insensitive)
-echo "=== Step 3: Replacing company ==="
+# Step 3: Replace intranet (case-insensitive)
+echo "=== Step 3: Replacing intranet ==="
 find . -type f \( -name "*.ts" -o -name "*.tsx" -o -name "*.js" -o -name "*.jsx" -o -name "*.json" -o -name "*.md" -o -name "*.yaml" -o -name="*.yml" -o -name "*.txt" -o -name "*.html" -o -name "*.css" \) \
     ! -path "./node_modules/*" \
     ! -path "./.git/*" \
     ! -path "./.pnpm-store/*" \
-    -exec grep -l "company" {} + | while read -r file; do
+    -exec grep -l "intranet" {} + | while read -r file; do
     echo "  Processing: $file"
-    sed -i 's/company/company/gi' "$file"
+    sed -i 's/intranet/intranet/gi' "$file"
 done
 
 echo "Step 3 completed"
 echo ""
 
-# Step 4: Replace Notploy (with capital N)
-echo "=== Step 4: Replacing Notploy ==="
+# Step 4: Replace Intranet (with capital N)
+echo "=== Step 4: Replacing Intranet ==="
 find . -type f \( -name "*.ts" -o -name "*.tsx" -o -name "*.js" -o -name "*.jsx" -o -name "*.json" -o -name "*.md" -o -name "*.yaml" -o -name "*.yml" -o -name "*.txt" -o -name "*.html" -o -name "*.css" \) \
     ! -path "./node_modules/*" \
     ! -path "./.git/*" \
     ! -path "./.pnpm-store/*" \
-    -exec grep -l "Notploy" {} + | while read -r file; do
+    -exec grep -l "Intranet" {} + | while read -r file; do
     echo "  Processing: $file"
-    sed -i 's/Notploy/Company/g' "$file"
+    sed -i 's/Intranet/Intranet/g' "$file"
 done
 
 echo "Step 4 completed"

@@ -1,6 +1,6 @@
 import { join } from "node:path";
-import { paths } from "@company/server/constants";
-import type { Compose } from "@company/server/services/compose";
+import { paths } from "@intranet/server/constants";
+import type { Compose } from "@intranet/server/services/compose";
 import { encodeBase64 } from "../docker/utils";
 
 export const getCreateComposeFileCommand = (compose: Compose) => {

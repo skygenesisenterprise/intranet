@@ -1,5 +1,5 @@
-import type { Registry } from "@company/server";
-import { getRegistryTag } from "@company/server";
+import type { Registry } from "@intranet/server";
+import { getRegistryTag } from "@intranet/server";
 import { describe, expect, it } from "vitest";
 
 describe("getRegistryTag", () => {
@@ -214,12 +214,12 @@ describe("getRegistryTag", () => {
 	});
 
 	describe("special characters in username", () => {
-		it("should handle Harbor robot account username with $ (e.g. robot$library+notploy)", () => {
+		it("should handle Harbor robot account username with $ (e.g. robot$library+intranet)", () => {
 			const registry = createMockRegistry({
-				username: "robot$library+notploy",
+				username: "robot$library+intranet",
 			});
 			const result = getRegistryTag(registry, "nginx");
-			expect(result).toBe("docker.io/robot$library+notploy/nginx");
+			expect(result).toBe("docker.io/robot$library+intranet/nginx");
 		});
 
 		it("should handle username with $ and other special characters", () => {

@@ -1,5 +1,5 @@
-import { dbUrl } from "@company/server/db/constants";
-import * as schema from "@company/server/db/schema";
+import { dbUrl } from "@intranet/server/db/constants";
+import * as schema from "@intranet/server/db/schema";
 import { and, eq } from "drizzle-orm";
 import { drizzle, type PostgresJsDatabase } from "drizzle-orm/postgres-js";
 import postgres from "postgres";
