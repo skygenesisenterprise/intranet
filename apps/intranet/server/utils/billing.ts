@@ -1,6 +1,9 @@
+import { createRequire } from "node:module";
 import { findUserById, IS_CLOUD } from "@intranet/server";
 import { getOrganizationOwnerId } from "@intranet/server/services/proprietary/sso";
-import Stripe from "stripe";
+import type Stripe from "stripe";
+
+const _require = createRequire(import.meta.url);
 import {
 	HOBBY_PRICE_ANNUAL_ID,
 	HOBBY_PRICE_MONTHLY_ID,
@@ -11,10 +14,13 @@ import {
 
 export type BillingPlan = "legacy" | "hobby" | "startup";
 
-export const getStripeClient = () =>
-	new Stripe(process.env.STRIPE_SECRET_KEY!, {
+export const getStripeClient = () => {
+	// Lazy load so non-cloud/self-hosted dev doesn't need the stripe package installed.
+	const StripeCtor = _require("stripe") as typeof import("stripe").default;
+	return new StripeCtor(process.env.STRIPE_SECRET_KEY!, {
 		apiVersion: "2024-09-30.acacia",
 	});
+};
 
 export const planFromPriceIds = (priceIds: string[]): BillingPlan | null => {
 	if (

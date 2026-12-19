@@ -23,6 +23,7 @@
 @source "../pages";
 @source "../components";
 @source "../lib";
+@source not "../__test__";
 
 /* ---------------------------------------------------------------------------
  * Tailwind theme mapping

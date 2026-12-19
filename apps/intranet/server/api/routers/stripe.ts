@@ -8,7 +8,7 @@ import { db } from "@intranet/server/db";
 import { member, organization } from "@intranet/server/db/schema";
 import { TRPCError } from "@trpc/server";
 import { eq } from "drizzle-orm";
-import Stripe from "stripe";
+import type Stripe from "stripe";
 import { z } from "zod";
 import {
 	getBillingStatus,
@@ -323,9 +323,7 @@ export const stripeRouter = createTRPCRouter({
 		const user = await findUserById(ctx.user.ownerId);
 		const stripeCustomerId = user.stripeCustomerId;
 
-		const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
-			apiVersion: "2024-09-30.acacia",
-		});
+		const stripe = getStripeClient();
 
 		const products = await stripe.products.list({
 			expand: ["data.default_price"],
@@ -433,9 +431,7 @@ export const stripeRouter = createTRPCRouter({
 				}),
 		)
 		.mutation(async ({ ctx, input }) => {
-			const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
-				apiVersion: "2024-09-30.acacia",
-			});
+			const stripe = getStripeClient();
 
 			const items = getStripeItems(
 				input.tier as BillingTier,
@@ -492,9 +488,7 @@ export const stripeRouter = createTRPCRouter({
 		}
 		const stripeCustomerId = owner.stripeCustomerId;
 
-		const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
-			apiVersion: "2024-09-30.acacia",
-		});
+		const stripe = getStripeClient();
 
 		try {
 			const session = await stripe.billingPortal.sessions.create({
@@ -524,9 +518,7 @@ export const stripeRouter = createTRPCRouter({
 				}),
 		)
 		.mutation(async ({ ctx, input }) => {
-			const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
-				apiVersion: "2024-09-30.acacia",
-			});
+			const stripe = getStripeClient();
 			const owner = await findUserById(ctx.user.ownerId);
 
 			if (!owner.stripeSubscriptionId) {
@@ -631,9 +623,7 @@ export const stripeRouter = createTRPCRouter({
 			return [];
 		}
 
-		const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
-			apiVersion: "2024-09-30.acacia",
-		});
+		const stripe = getStripeClient();
 
 		try {
 			const invoices = await stripe.invoices.list({
