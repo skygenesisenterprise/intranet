@@ -1,6 +1,6 @@
-# Astron Collection — root Docker Compose stack.
+# Company — root Docker Compose stack.
 #
-# This is the single entry point for running Astron Collection from the repository root.
+# This is the single entry point for running Company from the repository root.
 # It builds the root `Dockerfile` and exposes the dashboard in the browser.
 #
 # Exactly four services:
@@ -18,26 +18,31 @@
 # Profiles and environments
 # ---------------------------------------------------------------------------
 #   prod   docker compose --profile prod up -d --build    (default, COMPOSE_PROFILES)
-#   dev    ASTRON_COLLECTION_MODE=development ASTRON_COLLECTION_BUILD_TARGET=dev \
+#   dev    COMPANY_MODE=development COMPANY_BUILD_TARGET=dev \
 #          NODE_ENV=development docker compose --profile dev up --build --watch
 #
-# `make docker-up [self|cloud|console]` and `make docker-dev [self|cloud|console]` set that whole
+# `make docker-up` (prod) and `make docker-dev` (dev) set that whole
 # environment for you — they are the supported entry points, because a Compose file
 # cannot switch a service's build target from a profile.
 #
 # Each service belongs to both profiles and reads its mode from the environment:
 #
-#   ASTRON_COLLECTION_MODE          production | development (entrypoint behaviour)
-#   ASTRON_COLLECTION_BUILD_TARGET  api | client (prod) or dev (hot reload)
+#   COMPANY_MODE          production | development (entrypoint behaviour)
+#   COMPANY_BUILD_TARGET  api | client (prod) or dev (hot reload)
 #   NODE_ENV                        production | development
 #
-# `ASTRON_COLLECTION_BUILD_TARGET` therefore has a different default per service:
+# `COMPANY_BUILD_TARGET` therefore has a different default per service:
 # unset means "build this service's production target", `dev` means "build the
 # development stage", which ships the sources and dependencies the dev servers need.
 #
-# In development the sources are synchronised into the running container
-# (`develop.watch`, no bind mounts), so the image keeps its node_modules and a
-# plain `docker compose up` never accidentally mounts host files over a build.
+# In development the client bind-mounts `apps/company` and `packages` over the
+# sources baked into the dev image, exactly like web/docker-compose.yml does for
+# the website: `next dev` sees an edit the moment it is saved, with no `compose
+# watch` process required and no copy delay. The image keeps its own node_modules
+# and `.next/dev` (the Next 16 development output), so host dependencies never
+# shadow the Linux ones it installed.
+# The API keeps `develop.watch` sync (`tsx watch` reloads it in place). Only a
+# lockfile change rebuilds the image.
 #
 # Both modes publish the same two ports, so they are mutually exclusive: stop one
 # before starting the other with `make docker-down`.
@@ -52,9 +57,9 @@
 # NEXT_PUBLIC_API_URL (baked into the browser bundle at build time).
 #
 # Only these two ports are published. PostgreSQL and Redis are reachable exclusively on
-# the `astron-collection-internal` network.
+# the `company-internal` network.
 
-name: astron-collection
+name: company
 
 # Shared backend configuration: the `api` service owns the credentials and the
 # migrations, in both modes.
@@ -63,7 +68,7 @@ x-api-environment: &api-environment
   TZ: ${TZ:-UTC}
   # --- PostgreSQL ----------------------------------------------------------
   # `postgres` is the internal service name — never localhost from inside a container.
-  DATABASE_URL: postgres://${POSTGRES_USER:-astron-collection}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required — see .env.example}@postgres:5432/${POSTGRES_DB:-astron-collection}
+  DATABASE_URL: postgres://${POSTGRES_USER:-company}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required — see .env.example}@postgres:5432/${POSTGRES_DB:-company}
   POSTGRES_HOST: postgres
   POSTGRES_PORT: "5432"
   # --- Redis ---------------------------------------------------------------
@@ -73,17 +78,14 @@ x-api-environment: &api-environment
   # placeholder copied from .env.example stops the stack instead of shipping a
   # forgeable session cookie.
   BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?BETTER_AUTH_SECRET is required — see .env.example}
-  BETTER_AUTH_URL: ${BETTER_AUTH_URL:-http://localhost:3000}
-  BETTER_AUTH_TRUSTED_ORIGINS: ${BETTER_AUTH_TRUSTED_ORIGINS:-http://localhost:3000,http://127.0.0.1:3000}
-  # --- Environment (self | cloud | console) --------------------------------
-  # `self` is the self-hosted platform, `cloud` is Astron Collection Cloud and
-  # `console` is Astron Collection Console (the cloud-side fleet manager). All three
-  # run the exact same images and services: the environment only changes runtime
-  # behaviour (IS_CLOUD and ASTRON_COLLECTION_PRODUCT), never the container
-  # topology. Selected by the Makefile:
-  #   make docker-up self | make docker-up cloud | make docker-up console
-  ASTRON_COLLECTION_FLAVOR: ${ASTRON_COLLECTION_FLAVOR:-selfhosted}
-  ASTRON_COLLECTION_PRODUCT: ${ASTRON_COLLECTION_PRODUCT:-self}
+  # Auth callbacks and cookies must use the origin the browser actually visits.
+  # localhost:3000 stays trusted for direct access.
+  BETTER_AUTH_URL: ${BETTER_AUTH_URL:-http://dash.company.localhost}
+  BETTER_AUTH_TRUSTED_ORIGINS: ${BETTER_AUTH_TRUSTED_ORIGINS:-http://dash.company.localhost,http://localhost:3000,http://127.0.0.1:3000}
+  # --- Runtime environment -------------------------------------------------
+  # Single image and stack. Makefile sets the mode-specific values.
+  COMPANY_FLAVOR: ${COMPANY_FLAVOR:-company}
+  COMPANY_PRODUCT: ${COMPANY_PRODUCT:-company}
   IS_CLOUD: ${IS_CLOUD:-false}
   # Browser-facing origin of the API, used for the WebSocket connection.
   NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:4000}
@@ -100,21 +102,21 @@ services:
   # GROUP 1 — DATABASE
   #
   # PostgreSQL 16, official image. No host port is published: only the services
-  # attached to `astron-collection-internal` can reach it.
+  # attached to `company-internal` can reach it.
   # -------------------------------------------------------------------------
   postgres:
     profiles: ["prod", "dev"]
     image: postgres:16-alpine
-    container_name: astron-collection-postgres
+    container_name: company-postgres
     restart: unless-stopped
     environment:
-      POSTGRES_USER: ${POSTGRES_USER:-astron-collection}
+      POSTGRES_USER: ${POSTGRES_USER:-company}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required — see .env.example}
-      POSTGRES_DB: ${POSTGRES_DB:-astron-collection}
+      POSTGRES_DB: ${POSTGRES_DB:-company}
       # Deterministic encoding, independent from the host locale.
       POSTGRES_INITDB_ARGS: ${POSTGRES_INITDB_ARGS:---encoding=UTF8}
     volumes:
-      - astron-collection-postgres-data:/var/lib/postgresql/data
+      - company-postgres-data:/var/lib/postgresql/data
     healthcheck:
       test:
         [
@@ -126,7 +128,7 @@ services:
       retries: 10
       start_period: 15s
     networks:
-      - astron-collection
+      - company
 
   # -------------------------------------------------------------------------
   # GROUP 2 — CACHE / QUEUE
@@ -138,7 +140,7 @@ services:
   redis:
     profiles: ["prod", "dev"]
     image: redis:7-alpine
-    container_name: astron-collection-redis
+    container_name: company-redis
     restart: unless-stopped
     environment:
       REDIS_PASSWORD: ${REDIS_PASSWORD:?REDIS_PASSWORD is required — see .env.example}
@@ -147,7 +149,7 @@ services:
       - -c
       - exec redis-server --appendonly yes --appendfsync everysec --requirepass "$${REDIS_PASSWORD}"
     volumes:
-      - astron-collection-redis-data:/data
+      - company-redis-data:/data
     healthcheck:
       test:
         [
@@ -159,7 +161,7 @@ services:
       retries: 10
       start_period: 10s
     networks:
-      - astron-collection
+      - company
 
   # -------------------------------------------------------------------------
   # GROUP 3 — FRONTEND
@@ -167,7 +169,7 @@ services:
   # Next.js dashboard. `next start` in production, `next dev` in development. Both
   # are the same platform image: `platform` is the production target, `dev` ships
   # the sources and dependencies the dev server watches. The target comes from
-  # ASTRON_COLLECTION_BUILD_TARGET, the mode from ASTRON_COLLECTION_MODE.
+  # COMPANY_BUILD_TARGET, the mode from COMPANY_MODE.
   #
   # Deliberately without DATABASE_URL or REDIS_URL — even a mistakenly reached API
   # route cannot run backend work in this container.
@@ -177,21 +179,24 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-      target: ${ASTRON_COLLECTION_BUILD_TARGET:-platform}
+      target: ${COMPANY_BUILD_TARGET:-platform}
       args:
         # Baked into the browser bundle: origin used for the WebSocket connection.
         NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:4000}
-        ASTRON_COLLECTION_VERSION: ${ASTRON_COLLECTION_VERSION:-latest}
-    # The same image as `api`: the edition (self | cloud | console) picks the tag,
-    # the role decides what the container runs.
-    image: ${ASTRON_COLLECTION_IMAGE:-ghcr.io/skygenesisenterprise/astron-collection}:${ASTRON_COLLECTION_VERSION:-latest}
-    container_name: astron-collection-client
+        COMPANY_VERSION: ${COMPANY_VERSION:-latest}
+    # Same image as `api`; role decides what the container runs.
+    image: ${COMPANY_IMAGE:-ghcr.io/skygenesisenterprise/company}:${COMPANY_VERSION:-latest}
+    container_name: company-client
     restart: unless-stopped
     environment:
+      # The dashboard renders pages server-side: getServerSideProps queries the
+      # database and better-auth validates sessions, so the client needs the same
+      # backend configuration as the API. It still runs no migrations/worker.
+      <<: *api-environment
       NODE_ENV: ${NODE_ENV:-production}
       # Selects the frontend role in the shared entrypoint.
-      ASTRON_COLLECTION_ROLE: client
-      ASTRON_COLLECTION_MODE: ${ASTRON_COLLECTION_MODE:-production}
+      COMPANY_ROLE: client
+      COMPANY_MODE: ${COMPANY_MODE:-production}
       PORT: 3000
       HOST: 0.0.0.0
       TZ: ${TZ:-UTC}
@@ -199,52 +204,77 @@ services:
       API_INTERNAL_URL: http://api:4000
       NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:4000}
       NEXT_TELEMETRY_DISABLED: "1"
-      # Inotify works through the synchronised sources on Linux. On Docker Desktop
-      # (macOS/Windows) set DEV_POLLING=true to use polling instead.
-      CHOKIDAR_USEPOLLING: ${DEV_POLLING:-false}
-      WATCHPACK_POLLING: ${DEV_POLLING:-false}
+      # Polling, not inotify: file events raised on the host do not reach the
+      # container's watcher through the bind mount, so `next dev` kept serving its
+      # first compilation after every edit. Polling is inert in production.
+      CHOKIDAR_USEPOLLING: "true"
+      WATCHPACK_POLLING: "true"
     ports:
       # Host port is configurable; the container always listens on 3000.
-      - "${ASTRON_COLLECTION_PORT:-3000}:3000"
+      - "${COMPANY_PORT:-3000}:3000"
+      # Also served on port 80 so the dashboard is reachable at
+      # http://dash.company.localhost: browsers resolve every *.localhost
+      # name to loopback (RFC 6761), so no /etc/hosts entry is needed.
+      - "${COMPANY_DASH_PORT:-80}:3000"
     depends_on:
       api:
-        condition: service_healthy
+        # The client is an independent Next.js process: in development it must
+        # not wait for the API healthcheck, which stays pending while Next
+        # compiles its first route. It proxies /api/* once the API is up.
+        condition: service_started
     healthcheck:
       # Role-aware probe baked into the image (entrypoint.sh healthcheck): the
       # client checks `/`, the API checks `/api/health`.
       test: ["CMD", "/usr/local/bin/entrypoint.sh", "healthcheck"]
       interval: 30s
-      timeout: 10s
+      # Development roles compile Next.js routes on first request, which can
+      # exceed 10s on a cold container and kept the client from ever starting.
+      timeout: 30s
       retries: 10
-      start_period: 90s
+      start_period: 180s
+    volumes:
+      # Development hot reload — the same mechanism as web/docker-compose.yml: the
+      # sources are bind-mounted from the host, so `next dev` sees a saved edit
+      # immediately. `develop.watch` + `sync` copied files on its own schedule and
+      # only while `--watch` was running, which is why the preview lagged or stayed
+      # stale. A bind mount needs no extra process: a plain `up` is enough.
+      #
+      # These paths only exist in the `dev` build target; the production target
+      # runs from `/app` and never reads `/usr/src/app`, so the mounts are inert
+      # there.
+      - ./apps/company:/usr/src/app/apps/company
+      - ./packages:/usr/src/app/packages
+      # Dependencies and dev build state stay owned by the image: the host
+      # node_modules holds native modules built for another platform. Anonymous
+      # volumes are initialised from the image, so pnpm's symlinks keep
+      # resolving in it.
+      - /usr/src/app/apps/company/node_modules
+      # Next 16 separates the outputs: `next dev` writes to `.next/dev` while
+      # `next build` keeps `.next`. Mount exactly the development subtree, so the
+      # dev server owns its compilation cache and never picks up a stale host
+      # `.next` (or another platform's production build) through the bind mount.
+      - /usr/src/app/apps/company/.next/dev
     develop:
-      # Development only (`make docker-dev`, which runs `up --watch`): the sources
-      # are synchronised into the container instead of being bind-mounted, so the
-      # image keeps its node_modules and a plain `up` never mounts host files over a
-      # production build.
+      # Code changes are live through the bind mount above; only a lockfile change
+      # needs a rebuild of the dev image.
       watch:
-        - action: sync+restart
-          path: ./apps/astron
-          target: /usr/src/app/apps/astron
-        - action: sync+restart
-          path: ./packages
-          target: /usr/src/app/packages
         - action: rebuild
           path: pnpm-lock.yaml
     networks:
-      - astron-collection
+      - company
 
   # -------------------------------------------------------------------------
   # GROUP 4 — BACKEND
   #
   # Node server: tRPC and OpenAPI routes, better-auth, WebSockets, BullMQ workers
   # and cron jobs. It owns both dependency connections and closes them on SIGTERM.
-  # Same image as `client` (`ASTRON_COLLECTION_IMAGE`), role `api`: `node
-  # dist/server.mjs` in production, `tsx server/server.ts` in development, chosen
-  # by ASTRON_COLLECTION_BUILD_TARGET.
+  # Same image as `client` (`COMPANY_IMAGE`), role `api`: `node
+  # dist/server.mjs` in production, `tsx watch server/server.ts` in development
+  # (reloads in place on source changes, `packages/server` included), chosen by
+  # COMPANY_BUILD_TARGET.
   #
   # It is the only service with PostgreSQL and Redis credentials, and the only one
-  # that applies migrations: once at startup (ASTRON_COLLECTION_RUN_MIGRATIONS=1,
+  # that applies migrations: once at startup (COMPANY_RUN_MIGRATIONS=1,
   # the default) so a deployment never starts against a stale schema. Scaling the
   # API horizontally means setting that to 0 and running `make migrate` once.
   # -------------------------------------------------------------------------
@@ -253,21 +283,21 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-      target: ${ASTRON_COLLECTION_BUILD_TARGET:-platform}
+      target: ${COMPANY_BUILD_TARGET:-platform}
       args:
-        ASTRON_COLLECTION_VERSION: ${ASTRON_COLLECTION_VERSION:-latest}
-        ASTRON_COLLECTION_FLAVOR: ${ASTRON_COLLECTION_FLAVOR:-selfhosted}
-        ASTRON_COLLECTION_PRODUCT: ${ASTRON_COLLECTION_PRODUCT:-self}
-    image: ${ASTRON_COLLECTION_IMAGE:-ghcr.io/skygenesisenterprise/astron-collection}:${ASTRON_COLLECTION_VERSION:-latest}
-    container_name: astron-collection-api
+        COMPANY_VERSION: ${COMPANY_VERSION:-latest}
+        COMPANY_FLAVOR: ${COMPANY_FLAVOR:-company}
+        COMPANY_PRODUCT: ${COMPANY_PRODUCT:-company}
+    image: ${COMPANY_IMAGE:-ghcr.io/skygenesisenterprise/company}:${COMPANY_VERSION:-latest}
+    container_name: company-api
     restart: unless-stopped
     environment:
       <<: *api-environment
       # Selects the backend role in the shared entrypoint.
-      ASTRON_COLLECTION_ROLE: api
-      ASTRON_COLLECTION_MODE: ${ASTRON_COLLECTION_MODE:-production}
+      COMPANY_ROLE: api
+      COMPANY_MODE: ${COMPANY_MODE:-production}
       # Single API instance: it owns the migrations of this deployment.
-      ASTRON_COLLECTION_RUN_MIGRATIONS: ${ASTRON_COLLECTION_RUN_MIGRATIONS:-1}
+      COMPANY_RUN_MIGRATIONS: ${COMPANY_RUN_MIGRATIONS:-1}
       PORT: 4000
       HOST: 0.0.0.0
       NEXT_TELEMETRY_DISABLED: "1"
@@ -275,7 +305,7 @@ services:
       WATCHPACK_POLLING: ${DEV_POLLING:-false}
     ports:
       # Published so the browser can open the WebSocket connection (and for API clients).
-      - "${ASTRON_COLLECTION_API_PORT:-4000}:4000"
+      - "${COMPANY_API_PORT:-4000}:4000"
     depends_on:
       postgres:
         condition: service_healthy
@@ -285,35 +315,54 @@ services:
       # Role-aware probe baked into the image (entrypoint.sh healthcheck).
       test: ["CMD", "/usr/local/bin/entrypoint.sh", "healthcheck"]
       interval: 30s
-      timeout: 10s
+      # Development roles compile Next.js routes on first request, which can
+      # exceed 10s on a cold container and kept the client from ever starting.
+      timeout: 30s
       retries: 10
-      start_period: 90s
+      start_period: 180s
     develop:
-      # Development only (see the client service above).
+      # Development only (see the client service above). The API runs under
+      # `tsx watch` in development (`pnpm dev:api`), so synchronised changes are
+      # reloaded in place — including `packages/server`, which is imported from
+      # source. Only a lockfile change requires a rebuild. Host artifacts are
+      # excluded here for the same reason as the client: the container owns its
+      # node_modules and its build output.
       watch:
-        - action: sync+restart
-          path: ./apps/astron
-          target: /usr/src/app/apps/astron
-        - action: sync+restart
+        - action: sync
+          path: ./apps/company
+          target: /usr/src/app/apps/company
+          ignore:
+            - .next/
+            - node_modules/
+            - dist/
+            - .turbo/
+            - electron/release/
+            - electron/out/
+        - action: sync
           path: ./packages
           target: /usr/src/app/packages
+          ignore:
+            - "**/node_modules/"
+            - "**/.next/"
+            - "**/.turbo/"
+            - "**/coverage/"
         - action: rebuild
           path: pnpm-lock.yaml
     networks:
-      - astron-collection
+      - company
 
 volumes:
   # Application data. Deleting these volumes destroys the database and the queued
   # jobs; `docker compose down` alone preserves them.
-  astron-collection-postgres-data:
-    name: astron-collection-postgres-data
-  astron-collection-redis-data:
-    name: astron-collection-redis-data
+  company-postgres-data:
+    name: company-postgres-data
+  company-redis-data:
+    name: company-redis-data
 
 networks:
   # Single internal bridge network. PostgreSQL and Redis are reachable only through
   # it; it is not `internal: true` because the API needs outbound access (git
   # providers, OAuth, AI providers, notifications).
-  astron-collection:
-    name: astron-collection-internal
+  company:
+    name: company-internal
     driver: bridge
