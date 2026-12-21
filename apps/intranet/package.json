@@ -75,7 +75,7 @@
 		"@trpc/react-query": "11.19.0",
 		"@trpc/server": "11.19.0",
 		"superjson": "^2.2.2",
-		"@types/node": "20.4.6",
+		"@types/node": "26.6.12",
 		"autoprefixer": "^10.4.12",
 		"axios": "^1.8.1",
 		"class-variance-authority": "^0.7.0",
